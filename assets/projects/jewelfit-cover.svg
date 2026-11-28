@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="t">
+  <title id="t">Illustrative cover for JewelFit 3D virtual try-on</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#141029"/><stop offset="1" stop-color="#0a0d1c"/></linearGradient>
+    <linearGradient id="acc" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7c5cff"/><stop offset="1" stop-color="#4dd8ff"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#8b5cf6" stop-opacity=".45"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <circle cx="400" cy="220" r="210" fill="url(#glow)"/>
+  <g opacity=".25" stroke="url(#acc)" fill="none">
+    <circle cx="400" cy="205" r="170"/><circle cx="400" cy="205" r="130"/><path d="M230 205h340M400 35v340"/>
+  </g>
+  <ellipse cx="400" cy="205" rx="116" ry="146" fill="#1b1c36" stroke="url(#acc)" stroke-width="2"/>
+  <g fill="url(#acc)" opacity=".85">
+    <circle cx="360" cy="168" r="4"/><circle cx="440" cy="168" r="4"/><circle cx="400" cy="210" r="4"/>
+    <circle cx="350" cy="230" r="3"/><circle cx="450" cy="230" r="3"/><circle cx="372" cy="270" r="3"/>
+    <circle cx="428" cy="270" r="3"/><circle cx="400" cy="300" r="3"/>
+  </g>
+  <path d="M340 260 Q400 330 460 260" fill="none" stroke="#4dd8ff" stroke-width="3" stroke-dasharray="5 7" opacity=".8"/>
+  <path d="M400 300 l-16 -22 h32 z" fill="url(#acc)"/>
+  <circle cx="400" cy="278" r="9" fill="#4dd8ff" opacity=".9"/>
+  <g fill="#6b7390" font-family="monospace" font-size="11" opacity=".5">
+    <text x="24" y="34">ILLUSTRATIVE COVER / CV PIPELINE</text>
+  </g>
+</svg>
