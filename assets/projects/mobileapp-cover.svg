@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="FLUTTER APP cover">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0ea5e9"/><stop offset="1" stop-color="#6366f1"/></linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="2" fill="#fff" opacity=".12"/></pattern>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect width="800" height="450" fill="url(#dots)"/>
+  <rect width="800" height="450" fill="url(#fade)"/>
+  <g opacity=".95"><rect x="355" y="115" width="90" height="180" rx="16" fill="none" stroke="#fff" stroke-width="5"/><path d="M385 135 h30" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="400" cy="270" r="8" fill="none" stroke="#fff" stroke-width="4"/></g>
+  <text x="36" y="392" fill="#fff" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="34" letter-spacing="1">FLUTTER APP</text>
+  <text x="38" y="424" fill="#fff" font-family="monospace" font-size="15" opacity=".85" letter-spacing="2">CROSS-PLATFORM MOBILE</text>
+</svg>

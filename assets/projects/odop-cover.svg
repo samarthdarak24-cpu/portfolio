@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="ODOP cover">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#be185d"/><stop offset="1" stop-color="#f472b6"/></linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="2" fill="#fff" opacity=".12"/></pattern>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect width="800" height="450" fill="url(#dots)"/>
+  <rect width="800" height="450" fill="url(#fade)"/>
+  <g opacity=".95"><path d="M330 200 l15 -60 h110 l15 60" fill="none" stroke="#fff" stroke-width="5"/><rect x="335" y="200" width="130" height="95" fill="none" stroke="#fff" stroke-width="5"/><path d="M370 295 v-50 h60 v50" fill="none" stroke="#fff" stroke-width="5"/></g>
+  <text x="36" y="392" fill="#fff" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="34" letter-spacing="1">ODOP</text>
+  <text x="38" y="424" fill="#fff" font-family="monospace" font-size="15" opacity=".85" letter-spacing="2">ONE DISTRICT ONE PRODUCT</text>
+</svg>
