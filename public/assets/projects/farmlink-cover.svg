@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="t">
+  <title id="t">Illustrative cover for Farmlink marketplace</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0d1c19"/><stop offset="1" stop-color="#0a1014"/></linearGradient>
+    <linearGradient id="acc" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#34d399"/><stop offset="1" stop-color="#7dd3fc"/></linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <g stroke="#1f3a32" stroke-width="2" opacity=".9">
+    <path d="M0 360 Q200 300 400 360 T800 360"/><path d="M0 390 Q200 330 400 390 T800 390"/><path d="M0 420 Q200 360 400 420 T800 420"/>
+  </g>
+  <g stroke="url(#acc)" stroke-width="2" fill="none" opacity=".7">
+    <path d="M180 210 L400 120 L620 210 M180 210 L400 300 L620 210 M180 210 L620 210"/>
+    <circle cx="180" cy="210" r="8" fill="#34d399"/><circle cx="400" cy="120" r="8" fill="#7dd3fc"/><circle cx="620" cy="210" r="8" fill="#34d399"/><circle cx="400" cy="300" r="8" fill="#7dd3fc"/>
+  </g>
+  <path d="M400 120 Q460 150 400 210 Q340 150 400 120Z" fill="#1e4b3d" stroke="#34d399"/>
+  <path d="M400 210 Q400 160 400 130" stroke="#7dd3fc" stroke-width="2"/>
+  <text x="24" y="34" fill="#6f8a80" font-family="monospace" font-size="11" opacity=".7">ILLUSTRATIVE COVER / MARKETPLACE</text>
+</svg>

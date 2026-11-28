@@ -1,0 +1,12 @@
+node_modules/
+dist/
+*.tsbuildinfo
+vite.config.d.ts
+vite.config.js
+shots/
+research/
+.DS_Store
+*.log
+
+# Keep these out of git (add back if needed)
+# public/assets/resume/*.pdf is kept (small resume file)
