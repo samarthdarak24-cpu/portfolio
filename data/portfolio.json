@@ -2446,86 +2446,14 @@
       "credentialUrl": "assets/certificates/icetcism-2026-best-paper.jpeg"
     },
     {
-      "id": "coursera-jpg1",
-      "category": "Certification",
-      "title": "Professional Certificate",
-      "issuer": "Coursera",
-      "date": "2026",
-      "description": "Completed professional coursework",
-      "credentialUrl": "https://wecodecoders.in/verify/CX48-N9C878",
-      "image": "assets/certificates/coursera-jpg1.svg"
-    },
-    {
-      "id": "coursera-jpg2",
-      "category": "Certification",
-      "title": "Professional Certificate",
-      "issuer": "Coursera",
-      "date": "2026",
-      "description": "Completed professional coursework",
-      "credentialUrl": "",
-      "image": "assets/certificates/coursera-jpg2.svg"
-    },
-    {
-      "id": "coursera-jpg3",
-      "category": "Publication",
-      "title": "Research Publication",
-      "issuer": "VIT Pune",
-      "date": "2026",
-      "description": "Published research paper",
-      "credentialUrl": "https://ictactjournals.in/IJIVP/ArticleDetails?id=23704",
-      "image": "assets/certificates/coursera-jpg3.svg"
-    },
-    {
-      "id": "coursera-pdf1",
-      "category": "Certification",
-      "title": "Financial Accounting Fundamentals",
-      "issuer": "University of Virginia · Coursera",
-      "date": "Sep 2026",
-      "description": "Completed the University of Virginia online course offered through Coursera.",
-      "image": "assets/certificates/coursera1-pages/page-0001.jpg",
-      "rotate": -90,
-      "credentialUrl": "assets/certificates/coursera1-pages/page-0001.jpg"
-    },
-    {
-      "id": "coursera-pdf2",
-      "category": "Certification",
-      "title": "Skills for Working as an AWS Cloud Consultant",
-      "issuer": "Amazon Web Services · Coursera",
-      "date": "Oct 2026",
-      "description": "Completed the AWS online course offered through Coursera.",
-      "image": "assets/certificates/coursera2-pages/page-0001.jpg",
-      "rotate": -90,
-      "credentialUrl": "assets/certificates/coursera2-pages/page-0001.jpg"
-    },
-    {
-      "id": "ictact-paper",
-      "category": "Publication",
-      "title": "Research Paper",
-      "issuer": "ICT Act Journals",
-      "date": "2026",
-      "description": "Published article on the Intelligent Journal of Information Technology and Physical Sciences.",
-      "credentialUrl": "https://ictactjournals.in/IJIVP/ArticleDetails?id=23704",
-      "image": "assets/certificates/ictact-paper.svg"
-    },
-    {
-      "id": "research-publication-recognition",
-      "category": "Publication",
-      "title": "Research Publication Recognition",
-      "issuer": "Dept. of Computer Engineering, VIT Pune",
-      "date": "2026",
-      "description": "",
-      "image": "assets/certificates/research-publication-recognition.svg",
-      "credentialUrl": "https://github.com/samarthdarak24-cpu/virtuall-jwellery-"
-    },
-    {
-      "id": "wecode-verify",
-      "category": "Certification",
-      "title": "CodeVerifier Certificate",
-      "issuer": "WeCode Coders",
-      "date": "2026",
-      "description": "Verified certificate issued through the WeCode verification portal.",
-      "credentialUrl": "https://wecodecoders.in/verify/CX48-N9C878",
-      "image": "assets/certificates/wecode-verify.svg"
+      "id": "edc-startup-connect-coordinator",
+      "category": "Leadership",
+      "title": "Certificate of Appreciation — Startup Connect Coordinator",
+      "issuer": "Entrepreneurship Development Cell, VIT Pune",
+      "date": "2025–26",
+      "description": "Recognised as Startup Connect Coordinator for promoting the E-Cell and inspiring innovation and entrepreneurship.",
+      "image": "assets/certificates/edc-startup-connect-coordinator.jpeg",
+      "credentialUrl": "assets/certificates/edc-startup-connect-coordinator.jpeg"
     },
     {
       "id": "winner-isih-2026",
@@ -2538,24 +2466,167 @@
       "credentialUrl": "assets/certificates/smart-india-hackathon-2026-winner.jpeg"
     },
     {
-      "id": "winner-mvpm-heera-hackathon",
-      "category": "Hackathon",
-      "title": "Winner — MVPM Heera Hackathon",
-      "issuer": "Heera Software Startup Hackathon",
-      "date": "2025",
-      "description": "",
-      "image": "assets/certificates/winner-mvpm-heera-hackathon.svg",
-      "credentialUrl": "https://github.com/samarthdarak24-cpu/Farmlink"
+      "id": "coursera-financial-accounting-fundamentals",
+      "category": "Certification",
+      "title": "Financial Accounting Fundamentals",
+      "issuer": "University of Virginia · Coursera",
+      "date": "2026",
+      "description": "Completed the online course authorised by the University of Virginia and offered through Coursera.",
+      "image": "assets/certificates/coursera1-pages/page-0001.jpg",
+      "rotate": -90,
+      "credentialUrl": "assets/certificates/coursera1-pages/page-0001.jpg"
     },
     {
-      "id": "edc-startup-connect-coordinator",
-      "category": "Leadership",
-      "title": "Certificate of Appreciation — Startup Connect Coordinator",
-      "issuer": "Entrepreneurship Development Cell, VIT Pune",
-      "date": "2025–26",
-      "description": "Recognised as Startup Connect Coordinator for promoting the E-Cell and inspiring innovation and entrepreneurship.",
-      "image": "assets/certificates/edc-startup-connect-coordinator.jpeg",
-      "credentialUrl": "assets/certificates/edc-startup-connect-coordinator.jpeg"
+      "id": "coursera-ethical-leadership-giving-voice-values",
+      "category": "Certification",
+      "title": "Ethical Leadership Through Giving Voice to Values",
+      "issuer": "University of Virginia · Coursera",
+      "date": "2026",
+      "description": "Completed the online course authorised by the University of Virginia and offered through Coursera.",
+      "image": "assets/certificates/coursera1-pages/page-0002.jpg",
+      "rotate": -90,
+      "credentialUrl": "assets/certificates/coursera1-pages/page-0002.jpg"
+    },
+    {
+      "id": "coursera-new-models-business-society",
+      "category": "Certification",
+      "title": "New Models of Business in Society",
+      "issuer": "University of Virginia · Coursera",
+      "date": "2026",
+      "description": "Completed the online course authorised by the University of Virginia and offered through Coursera.",
+      "image": "assets/certificates/coursera1-pages/page-0003.jpg",
+      "rotate": -90,
+      "credentialUrl": "assets/certificates/coursera1-pages/page-0003.jpg"
+    },
+    {
+      "id": "coursera-innovating-business-model-canvas",
+      "category": "Certification",
+      "title": "Innovating with the Business Model Canvas",
+      "issuer": "University of Virginia · Coursera",
+      "date": "2026",
+      "description": "Completed the online course authorised by the University of Virginia and offered through Coursera.",
+      "image": "assets/certificates/coursera1-pages/page-0004.jpg",
+      "rotate": -90,
+      "credentialUrl": "assets/certificates/coursera1-pages/page-0004.jpg"
+    },
+    {
+      "id": "coursera-aws-cloud-consultant",
+      "category": "Certification",
+      "title": "Skills for Working as an AWS Cloud Consultant",
+      "issuer": "Amazon Web Services · Coursera",
+      "date": "2026",
+      "description": "Completed the online course authorised by Amazon Web Services and offered through Coursera.",
+      "image": "assets/certificates/coursera2-pages/page-0001.jpg",
+      "rotate": -90,
+      "credentialUrl": "assets/certificates/coursera2-pages/page-0001.jpg"
+    },
+    {
+      "id": "coursera-devops-aws-project-management",
+      "category": "Certification",
+      "title": "DevOps on AWS and Project Management",
+      "issuer": "Amazon Web Services · Coursera",
+      "date": "2026",
+      "description": "Completed the online course authorised by Amazon Web Services and offered through Coursera.",
+      "image": "assets/certificates/coursera2-pages/page-0002.jpg",
+      "rotate": -90,
+      "credentialUrl": "assets/certificates/coursera2-pages/page-0002.jpg"
+    },
+    {
+      "id": "coursera-automation-aws-cloud",
+      "category": "Certification",
+      "title": "Automation in the AWS Cloud",
+      "issuer": "Amazon Web Services · Coursera",
+      "date": "2026",
+      "description": "Completed the online course authorised by Amazon Web Services and offered through Coursera.",
+      "image": "assets/certificates/coursera2-pages/page-0003.jpg",
+      "rotate": -90,
+      "credentialUrl": "assets/certificates/coursera2-pages/page-0003.jpg"
+    },
+    {
+      "id": "coursera-data-analytics-databases-aws",
+      "category": "Certification",
+      "title": "Data Analytics and Databases on AWS",
+      "issuer": "Amazon Web Services · Coursera",
+      "date": "2026",
+      "description": "Completed the online course authorised by Amazon Web Services and offered through Coursera.",
+      "image": "assets/certificates/coursera2-pages/page-0004.jpg",
+      "rotate": -90,
+      "credentialUrl": "assets/certificates/coursera2-pages/page-0004.jpg"
+    },
+    {
+      "id": "coursera-aws-well-architected-capstone",
+      "category": "Certification",
+      "title": "Capstone: Following the AWS Well Architected Framework",
+      "issuer": "Amazon Web Services · Coursera",
+      "date": "2026",
+      "description": "Completed the online capstone course authorised by Amazon Web Services and offered through Coursera.",
+      "image": "assets/certificates/coursera2-pages/page-0005.jpg",
+      "rotate": -90,
+      "credentialUrl": "assets/certificates/coursera2-pages/page-0005.jpg"
+    },
+    {
+      "id": "coursera-developing-applications-python-aws",
+      "category": "Certification",
+      "title": "Developing Applications in Python on AWS",
+      "issuer": "Amazon Web Services · Coursera",
+      "date": "2026",
+      "description": "Completed the online course authorised by Amazon Web Services and offered through Coursera.",
+      "image": "assets/certificates/coursera2-pages/page-0006.jpg",
+      "rotate": -90,
+      "credentialUrl": "assets/certificates/coursera2-pages/page-0006.jpg"
+    },
+    {
+      "id": "coursera-introduction-it-aws-cloud",
+      "category": "Certification",
+      "title": "Introduction to Information Technology and AWS Cloud",
+      "issuer": "Amazon Web Services · Coursera",
+      "date": "2026",
+      "description": "Completed the online course authorised by Amazon Web Services and offered through Coursera.",
+      "image": "assets/certificates/coursera2-pages/page-0007.jpg",
+      "rotate": -90,
+      "credentialUrl": "assets/certificates/coursera2-pages/page-0007.jpg"
+    },
+    {
+      "id": "coursera-aws-cloud-technical-essentials",
+      "category": "Certification",
+      "title": "AWS Cloud Technical Essentials",
+      "issuer": "Amazon Web Services · Coursera",
+      "date": "2026",
+      "description": "Completed the online course authorised by Amazon Web Services and offered through Coursera.",
+      "image": "assets/certificates/coursera2-pages/page-0009.jpg",
+      "rotate": -90,
+      "credentialUrl": "assets/certificates/coursera2-pages/page-0009.jpg"
+    },
+    {
+      "id": "coursera-technical-support-aws-workloads",
+      "category": "Certification",
+      "title": "Providing Technical Support for AWS Workloads",
+      "issuer": "Amazon Web Services · Coursera",
+      "date": "2026",
+      "description": "Completed the online course authorised by Amazon Web Services and offered through Coursera.",
+      "image": "assets/certificates/coursera2-pages/page-0010.jpg",
+      "rotate": -90,
+      "credentialUrl": "assets/certificates/coursera2-pages/page-0010.jpg"
+    },
+    {
+      "id": "research-publication",
+      "category": "Publication",
+      "title": "Research Publication",
+      "issuer": "ICT Act Journals",
+      "date": "2026",
+      "description": "Published research article with an available publication record.",
+      "image": "assets/certificates/ictact-paper.svg",
+      "credentialUrl": "https://ictactjournals.in/IJIVP/ArticleDetails?id=23704"
+    },
+    {
+      "id": "wecode-certificate-verification",
+      "category": "Certification",
+      "title": "Certificate Verification",
+      "issuer": "WeCode Coders",
+      "date": "2026",
+      "description": "Verified certificate record available through the WeCode verification portal.",
+      "image": "assets/certificates/wecode-verify.svg",
+      "credentialUrl": "https://wecodecoders.in/verify/CX48-N9C878"
     }
   ],
   "updatedAt": "2026-12-18T10:21:47.287Z"
