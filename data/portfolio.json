@@ -299,7 +299,7 @@
         "LSTM + XGBoost demand forecasting",
         "Multilingual voice-first PWA"
       ],
-      "deploymentStatus": "not-deployed"
+      "deploymentStatus": "blocked"
     },
     {
       "id": "we-duo",
@@ -566,7 +566,7 @@
         "Flashcard, quiz and result flow",
         "Provider-managed authentication"
       ],
-      "deploymentStatus": "not-deployed"
+      "deploymentStatus": "not-deployable"
     },
     {
       "id": "jwelleryfit",
@@ -692,7 +692,7 @@
         "3D jewellery overlays with Three.js",
         "Preserved JewelFit product identity"
       ],
-      "deploymentStatus": "not-deployed"
+      "deploymentStatus": "blocked"
     },
     {
       "id": "snackshield",
@@ -829,7 +829,7 @@
         "Solidity registry with Hardhat",
         "Four-role supply-chain workflow"
       ],
-      "deploymentStatus": "not-deployed"
+      "deploymentStatus": "blocked"
     },
     {
       "id": "verify-ai-blockchain-cp",
@@ -1228,7 +1228,7 @@
         "Company comparison and change history",
         "Corrected repository link in portfolio data"
       ],
-      "deploymentStatus": "not-deployed"
+      "deploymentStatus": "blocked"
     },
     {
       "id": "energy-simulation",
@@ -1486,16 +1486,19 @@
       ],
       "links": {
         "github": "https://github.com/samarthdarak24-cpu/document-verification",
-        "live": "",
-        "docs": "https://github.com/samarthdarak24-cpu/document-verification/blob/main/README.md"
+        "live": "https://wbapp-u9vrhdddv8cl974dz3mpey.apps.workbuddy.host/?sharecode=G7UF5IRB5O",
+        "docs": "https://github.com/samarthdarak24-cpu/document-verification/blob/main/README.md",
+        "apiDocs": "https://wbapp-u9vrhdddv8cl974dz3mpey.apps.workbuddy.host/docs?sharecode=G7UF5IRB5O",
+        "health": "https://wbapp-u9vrhdddv8cl974dz3mpey.apps.workbuddy.host/api/health?sharecode=G7UF5IRB5O"
       },
       "screenshots": [],
       "highlights": [
         "14 algorithms implemented from first principles",
         "Explainable validation and duplicate verdicts",
-        "309 backend tests documented"
+        "309 backend tests documented",
+        "Live deployment verified"
       ],
-      "deploymentStatus": "not-deployed"
+      "deploymentStatus": "verified"
     },
     {
       "id": "signalpost-build-agent",
@@ -1617,16 +1620,17 @@
       ],
       "links": {
         "github": "https://github.com/samarthdarak24-cpu/Signalpost-Build-An-Agent-That-Finds-Company-Information",
-        "live": "",
+        "live": "https://wbapp-rrace5gykvipi0fvdlcj8e.apps.workbuddy.host/?sharecode=QVWUD7ZZAE",
         "docs": "https://github.com/samarthdarak24-cpu/Signalpost-Build-An-Agent-That-Finds-Company-Information/blob/main/README.md"
       },
       "screenshots": [],
       "highlights": [
         "Proof-of-ownership gate",
         "Evidence quote on every fact",
-        "Delta log with change detection"
+        "Delta log with change detection",
+        "Live deployment verified"
       ],
-      "deploymentStatus": "not-deployed"
+      "deploymentStatus": "verified"
     },
     {
       "id": "heirlooms",
@@ -1760,7 +1764,7 @@
         "Shamir threshold key splitting",
         "Single canonical security decision point"
       ],
-      "deploymentStatus": "not-deployed"
+      "deploymentStatus": "blocked"
     },
     {
       "id": "1stsolo-hackathon",
@@ -2024,7 +2028,7 @@
         "Five-class quality grading",
         "Camera-to-JSON procurement flow"
       ],
-      "deploymentStatus": "not-deployed"
+      "deploymentStatus": "blocked"
     },
     {
       "id": "1clg-kolam",
@@ -2150,16 +2154,17 @@
       ],
       "links": {
         "github": "https://github.com/samarthdarak24-cpu/1clg-kolam",
-        "live": "",
+        "live": "https://wbapp-o9f1dmb1zzgt2vrdsf4cz7.apps.workbuddy.host/?sharecode=WBZ7U2UGJX",
         "docs": "https://github.com/samarthdarak24-cpu/1clg-kolam/blob/main/KOLAM_AI_RESEARCH_DOCUMENTATION.md"
       },
       "screenshots": [],
       "highlights": [
         "Eulerian one-stroke validation",
         "Dot-lattice reconstruction",
-        "Kolam genome and SVG chalk guide"
+        "Kolam genome and SVG chalk guide",
+        "Live deployment verified"
       ],
-      "deploymentStatus": "not-deployed"
+      "deploymentStatus": "verified"
     },
     {
       "id": "second-problem-statement",
@@ -2291,16 +2296,17 @@
       ],
       "links": {
         "github": "https://github.com/samarthdarak24-cpu/second-problem-statement",
-        "live": "",
+        "live": "https://wbapp-cnborgum0ljjlegdowzai3.apps.workbuddy.host/?sharecode=EI65ZDM2KE",
         "docs": "https://github.com/samarthdarak24-cpu/second-problem-statement/blob/main/README.md"
       },
       "screenshots": [],
       "highlights": [
         "Explainable climate-to-design pipeline",
         "Gated XGBoost surrogate",
-        "Five-site Climate Response Lab"
+        "Five-site Climate Response Lab",
+        "Live deployment verified"
       ],
-      "deploymentStatus": "not-deployed"
+      "deploymentStatus": "verified"
     },
     {
       "id": "razorpay",
@@ -2431,7 +2437,7 @@
         "Customer, seller and admin roles",
         "Complete catalog-to-invoice flow"
       ],
-      "deploymentStatus": "not-deployed"
+      "deploymentStatus": "not-deployable"
     }
   ],
   "certificates": [

@@ -139,6 +139,8 @@
         .mini-link:hover { text-decoration: underline; }
         .status-chip { font-size: .67rem; font-weight: 600; letter-spacing: .4px; padding: 3px 7px; border: 1px solid var(--line-2); color: var(--muted); }
         .status-chip.verified { color: var(--accent); border-color: var(--accent); }
+        .status-chip.blocked { color: #E0A83B; border-color: #E0A83B; }
+        .status-chip.not-deployable { color: var(--muted); }
         .screenshot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
         .screenshot-grid figure { border: 1px solid var(--line); background: var(--bg-alt); padding: 8px; }
         .screenshot-grid img { width: 100%; height: 180px; object-fit: cover; display: block; }
@@ -160,6 +162,8 @@
         .modal-sub { color: var(--muted); font-size: .95rem; }
         .modal-close { flex: 0 0 auto; width: 40px; height: 40px; border: 1px solid var(--line-2); background: transparent; color: var(--ink); cursor: pointer; font-size: 1rem; }
         .modal-close:hover { border-color: var(--accent); color: var(--accent); }
+        .modal-head-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
+        .modal-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
         .modal-body { padding: 8px 32px 36px; }
         .detail-section { padding: 26px 0; border-bottom: 1px solid var(--line); }
         .detail-section:last-child { border-bottom: none; }
@@ -219,6 +223,8 @@
             .project { padding: 24px 20px; }
             .modal-backdrop { padding: 18px 10px; }
             .modal-head, .modal-body { padding-left: 20px; padding-right: 20px; }
+            .modal-head { flex-wrap: wrap; }
+            .modal-head-right { width: 100%; justify-content: flex-start; }
         }
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -249,7 +255,7 @@
                 <a href="index.html#projects" class="back-link"><i class="fas fa-arrow-left"></i> Back to portfolio</a>
                 <span class="section-label">What I've built</span>
                 <h1 class="section-title">Projects</h1>
-                <p class="section-desc">Twenty products, prototypes and research systems. Every entry is based on an audit of the actual repository — source, dependencies, verified links and architecture — not a guessed label.</p>
+                <p class="section-desc">Eighteen products, prototypes and research systems. Every entry is based on an audit of the actual repository — source, dependencies, verified links and architecture — not a guessed label.</p>
             </div>
         </section>
 
@@ -294,7 +300,10 @@
                     <h2 id="modalTitle"></h2>
                     <p class="modal-sub" id="modalSubtitle"></p>
                 </div>
-                <button class="modal-close" id="modalClose" aria-label="Close project details"><i class="fas fa-xmark"></i></button>
+                <div class="modal-head-right">
+                    <div class="modal-actions" id="modalActions"></div>
+                    <button class="modal-close" id="modalClose" aria-label="Close project details"><i class="fas fa-xmark"></i></button>
+                </div>
             </div>
             <div class="modal-body" id="modalBody"></div>
         </div>
@@ -306,6 +315,14 @@
             var $ = function (s, r) { return (r || document).querySelector(s); };
             var catNames = { web: "Web / Full-Stack", ai: "AI & Data", backend: "Backend", hackathon: "Hackathons" };
             var catOrder = ["all", "web", "ai", "backend", "hackathon"];
+            var statusLabels = {
+                verified: "Verified deployment",
+                blocked: "Deployment blocked",
+                "not-deployable": "Not deployable",
+                "not-deployed": "Not deployed"
+            };
+            function statusLabel(s) { return statusLabels[s] || statusLabels["not-deployed"]; }
+            function statusClass(s) { return statusLabels[s] ? s : "not-deployed"; }
             var projects = [];
             var activeFilter = "all";
             var lastFocus = null;
@@ -397,15 +414,20 @@
                     ghMini.href = gh; ghMini.target = "_blank"; ghMini.rel = "noopener";
                     miniLinks.appendChild(ghMini);
                 }
-                miniLinks.appendChild(el("span", "status-chip" + (p.deploymentStatus === "verified" ? " verified" : ""), p.deploymentStatus === "verified" ? "Verified deployment" : "Not deployed"));
+                miniLinks.appendChild(el("span", "status-chip " + statusClass(p.deploymentStatus), statusLabel(p.deploymentStatus)));
                 art.appendChild(miniLinks);
 
                 var actions = el("div", "p-actions");
+                if (live) {
+                    var liveBtn = el("a", "btn btn-sm btn-solid", 'VIEW LIVE DEMO ↗');
+                    liveBtn.href = live; liveBtn.target = "_blank"; liveBtn.rel = "noopener";
+                    actions.appendChild(liveBtn);
+                }
                 var btn = el("button", "btn btn-sm", 'View Details <i class="fas fa-arrow-right"></i>');
                 btn.type = "button";
                 btn.addEventListener("click", function () { openModal(p, i + 1); });
                 actions.appendChild(btn);
-                actions.appendChild(el("span", "p-live-badge" + (live ? "" : " off"), live ? "● Live demo" : "Not deployed"));
+                if (!live) actions.appendChild(el("span", "p-live-badge off", statusLabel(p.deploymentStatus)));
                 art.appendChild(actions);
                 return art;
             }
@@ -572,7 +594,7 @@
                     a.href = live; a.target = "_blank"; a.rel = "noopener";
                     links.appendChild(a);
                 } else {
-                    links.appendChild(el("span", "not-deployed", "Live Demo — Not deployed"));
+                    links.appendChild(el("span", "not-deployed", "Live Demo — " + statusLabel(p.deploymentStatus)));
                 }
                 var gh = safeUrl(p.links && p.links.github);
                 if (gh) {
@@ -598,7 +620,7 @@
                     d.href = docs; d.target = "_blank"; d.rel = "noopener";
                     links.appendChild(d);
                 }
-                links.appendChild(el("span", "visual-note", p.deploymentStatus === "verified" ? "Deployment verified against the repository and rendered application." : "No verified user-facing deployment was found."));
+                links.appendChild(el("span", "visual-note", p.deploymentStatus === "verified" ? "Deployment verified against the repository and rendered application." : statusLabel(p.deploymentStatus) + " — no verified user-facing deployment is linked."));
                 body.appendChild(sectionBlock("07 · Project Links", "fas fa-link", links));
             }
 
@@ -609,6 +631,14 @@
                 $("#modalCat").textContent = catNames[p.category] || p.category;
                 $("#modalTitle").textContent = p.name;
                 $("#modalSubtitle").textContent = p.subtitle || "";
+                var topActions = $("#modalActions");
+                topActions.innerHTML = "";
+                var topLiveUrl = safeUrl(p.links && p.links.live);
+                if (topLiveUrl) {
+                    var topLive = el("a", "btn btn-sm btn-solid", 'VIEW LIVE DEMO ↗');
+                    topLive.href = topLiveUrl; topLive.target = "_blank"; topLive.rel = "noopener";
+                    topActions.appendChild(topLive);
+                }
                 buildModalBody(p, number);
                 backdrop.classList.add("open");
                 document.body.style.overflow = "hidden";
