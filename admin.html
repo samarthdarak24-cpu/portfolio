@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0d0d13">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Portfolio Admin — Samarth Darak</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' fill='%230d0d13' stroke='%237c63ff' stroke-width='6'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' text-anchor='middle' fill='%23f2f2f7'%3ESD%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #0d0d13; --bg-2: #13131b; --card: #181822; --card-2: #1d1d2a;
+            --line: #262634; --line-2: #2f2f40; --ink: #f2f2f7; --ink-2: #d4d5de; --muted: #9fa2b2;
+            --accent: #7c63ff; --accent-2: #a294ff; --accent-soft: rgba(124, 99, 255, .14);
+            --danger: #ff5c7a; --danger-soft: rgba(255, 92, 122, .14); --ok: #3ddc97;
+            --ease: cubic-bezier(.2, .65, .3, 1); --bounce: cubic-bezier(.34, 1.56, .64, 1);
+            color-scheme: dark;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        [hidden], .hidden { display: none !important; }
+        body {
+            min-height: 100vh; font-family: 'Inter', 'Segoe UI', sans-serif; color: var(--ink);
+            background:
+                radial-gradient(900px 500px at 85% -10%, rgba(124, 99, 255, .16), transparent 60%),
+                radial-gradient(700px 400px at 0% 100%, rgba(124, 99, 255, .08), transparent 60%),
+                var(--bg);
+            line-height: 1.55;
+        }
+        a { color: var(--accent-2); }
+        button, input, select, textarea { font-family: inherit; }
+        .muted { color: var(--muted); font-size: .92rem; }
+        .container { width: min(1120px, 92%); margin: 0 auto; }
+
+        /* Top bar */
+        .topbar { position: sticky; top: 0; z-index: 50; background: rgba(13, 13, 19, .86); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+        .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; flex-wrap: wrap; }
+        .brand { display: flex; align-items: center; gap: 14px; }
+        .logo-mark { width: 42px; height: 42px; display: grid; place-items: center; border: 2px solid var(--accent); color: var(--accent-2); font-family: 'Poppins', sans-serif; font-weight: 700; letter-spacing: .5px; font-size: .95rem; }
+        .brand strong { display: block; font-family: 'Poppins', sans-serif; font-size: 1.05rem; line-height: 1.2; }
+        .brand small { display: block; color: var(--muted); font-size: .78rem; }
+        .top-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+        /* Buttons */
+        .primary-btn, .ghost-btn, .danger-btn, .icon-btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            border-radius: 10px; cursor: pointer; font-weight: 600; font-size: .9rem;
+            transition: transform .2s var(--ease), background .25s, border-color .25s, color .25s, box-shadow .25s, opacity .25s;
+            text-decoration: none; white-space: nowrap;
+        }
+        .primary-btn { padding: 11px 18px; border: none; background: linear-gradient(135deg, #7c63ff, #5b3cf5); color: #fff; box-shadow: 0 10px 24px -10px rgba(124, 99, 255, .7); }
+        .primary-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 16px 30px -12px rgba(124, 99, 255, .85); }
+        .primary-btn:disabled { opacity: .6; cursor: wait; }
+        .ghost-btn { padding: 10px 16px; border: 1px solid var(--line-2); background: transparent; color: var(--ink-2); }
+        .ghost-btn:hover { border-color: var(--accent); color: var(--accent-2); }
+        .danger-btn { padding: 9px 14px; border: 1px solid rgba(255, 92, 122, .35); background: var(--danger-soft); color: #ff8ea3; }
+        .danger-btn:hover { background: var(--danger); border-color: var(--danger); color: #fff; }
+        .icon-btn { width: 36px; height: 36px; border: 1px solid var(--line-2); background: transparent; color: var(--ink-2); font-size: .95rem; }
+        .icon-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent-2); }
+        .icon-btn:disabled { opacity: .35; cursor: not-allowed; }
+        .small { padding: 7px 12px; font-size: .82rem; border-radius: 8px; }
+        .row-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+        /* Login */
+        .center-wrap { min-height: calc(100vh - 72px); display: grid; place-items: center; padding: 40px 0; }
+        .panel { background: var(--card); border: 1px solid var(--line); border-radius: 18px; }
+        .login-panel { width: min(420px, 92vw); padding: 38px 34px; text-align: center; box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .8); }
+        .lock-icon { width: 62px; height: 62px; margin: 0 auto 18px; display: grid; place-items: center; border-radius: 50%; background: var(--accent-soft); color: var(--accent-2); font-size: 1.5rem; border: 1px solid rgba(124, 99, 255, .35); }
+        .login-panel h1 { font-family: 'Poppins', sans-serif; font-size: 1.5rem; margin-bottom: 6px; }
+        .login-panel > p { color: var(--muted); font-size: .92rem; margin-bottom: 24px; }
+        .form-label { display: block; text-align: left; font-size: .8rem; font-weight: 600; color: var(--ink-2); margin: 0 0 7px; letter-spacing: .3px; }
+        .input, select.input, textarea.input {
+            width: 100%; padding: 12px 14px; border: 1px solid var(--line-2); border-radius: 10px;
+            background: var(--bg-2); color: var(--ink); font-size: .95rem; outline: none;
+            transition: border-color .25s, box-shadow .25s, background .25s;
+        }
+        .input::placeholder { color: #6f7285; }
+        .input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(124, 99, 255, .2); }
+        textarea.input { resize: vertical; min-height: 96px; line-height: 1.55; }
+        select.input { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; padding-right: 36px; }
+        .pw-wrap { position: relative; margin-bottom: 16px; }
+        .pw-wrap .input { padding-right: 48px; }
+        .pw-toggle { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; border: none; background: transparent; color: var(--muted); cursor: pointer; border-radius: 8px; }
+        .pw-toggle:hover { color: var(--accent-2); }
+        .login-panel .primary-btn { width: 100%; padding: 13px 18px; }
+        .hint { margin-top: 14px; color: var(--muted); font-size: .8rem; }
+        .alert { margin-top: 16px; padding: 11px 14px; border-radius: 10px; font-size: .87rem; text-align: left; line-height: 1.5; }
+        .alert.error { background: var(--danger-soft); border: 1px solid rgba(255, 92, 122, .35); color: #ffa9b9; }
+        .alert.ok { background: rgba(61, 220, 151, .1); border: 1px solid rgba(61, 220, 151, .3); color: #8ff0c6; }
+
+        /* Dashboard */
+        .dash { padding: 34px 0 80px; }
+        .dash-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 26px; }
+        .dash-head h1 { font-family: 'Poppins', sans-serif; font-size: clamp(1.6rem, 3vw, 2.1rem); margin-bottom: 4px; }
+        .dash-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+        .storage-pill { display: inline-flex; align-items: center; gap: 7px; font-size: .78rem; padding: 5px 11px; border-radius: 999px; background: var(--card); border: 1px solid var(--line-2); color: var(--muted); }
+        .storage-pill i { color: var(--ok); font-size: .55rem; }
+        .tabs { display: inline-flex; gap: 6px; padding: 6px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--card); margin-bottom: 26px; }
+        .tab { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border: none; border-radius: 8px; background: transparent; color: var(--ink-2); font-weight: 600; font-size: .92rem; cursor: pointer; transition: background .25s, color .25s; }
+        .tab:hover { color: var(--accent-2); }
+        .tab.active { background: var(--accent); color: #fff; }
+        .tab .count { font-size: .74rem; padding: 1px 7px; border-radius: 999px; background: rgba(255, 255, 255, .14); }
+        .tab:not(.active) .count { background: var(--accent-soft); color: var(--accent-2); }
+        .tab-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+        .items { display: flex; flex-direction: column; gap: 12px; }
+        .empty-state { padding: 46px 24px; text-align: center; border: 1px dashed var(--line-2); border-radius: 16px; color: var(--muted); }
+        .empty-state i { display: block; font-size: 1.7rem; color: var(--accent-2); margin-bottom: 12px; opacity: .8; }
+        .empty-state strong { display: block; color: var(--ink); font-family: 'Poppins', sans-serif; margin-bottom: 4px; }
+
+        .item { display: flex; align-items: center; gap: 16px; padding: 14px 16px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; transition: border-color .25s, transform .25s var(--ease), background .25s; }
+        .item:hover { border-color: rgba(124, 99, 255, .5); }
+        .item-thumb { flex: 0 0 112px; width: 112px; height: 72px; border-radius: 10px; overflow: hidden; background: var(--bg-2); border: 1px solid var(--line); display: grid; place-items: center; color: var(--accent-2); font-size: 1.3rem; }
+        .item-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .item-main { flex: 1 1 220px; min-width: 0; }
+        .item-title { font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 1rem; line-height: 1.35; word-break: break-word; }
+        .item-meta { display: flex; flex-wrap: wrap; gap: 6px 10px; margin-top: 6px; color: var(--muted); font-size: .8rem; align-items: center; }
+        .pill { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; border-radius: 999px; font-size: .72rem; font-weight: 600; background: var(--accent-soft); color: var(--accent-2); border: 1px solid rgba(124, 99, 255, .25); }
+        .pill.gray { background: var(--bg-2); color: var(--muted); border-color: var(--line-2); }
+        .pill.green { background: rgba(61, 220, 151, .1); color: #8ff0c6; border-color: rgba(61, 220, 151, .25); }
+        .item-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+
+        /* Modal */
+        .modal-backdrop { position: fixed; inset: 0; z-index: 200; background: rgba(5, 5, 12, .74); backdrop-filter: blur(5px); display: grid; place-items: center; padding: 20px; animation: fadeIn .2s ease; }
+        @keyframes fadeIn { from { opacity: 0; } }
+        .modal { width: min(680px, 96vw); max-height: 92vh; overflow-y: auto; background: var(--card); border: 1px solid var(--line-2); border-radius: 18px; box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .9); animation: modalIn .35s var(--ease); }
+        @keyframes modalIn { from { opacity: 0; transform: translateY(18px) scale(.98); } }
+        .modal-head { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 24px; background: var(--card); border-bottom: 1px solid var(--line); }
+        .modal-head h2 { font-family: 'Poppins', sans-serif; font-size: 1.2rem; }
+        .modal-body { padding: 22px 24px 24px; }
+        .fields { display: flex; flex-direction: column; gap: 16px; }
+        .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .field label { display: block; font-size: .82rem; font-weight: 600; color: var(--ink-2); margin-bottom: 6px; }
+        .field .req { color: var(--accent-2); }
+        .field small { display: block; margin-top: 5px; color: var(--muted); font-size: .76rem; }
+        .image-picker { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 14px; border: 1px dashed var(--line-2); border-radius: 12px; background: var(--bg-2); }
+        .image-preview { width: 148px; height: 94px; border-radius: 10px; overflow: hidden; background: var(--card-2); border: 1px solid var(--line); display: grid; place-items: center; color: var(--muted); font-size: .78rem; text-align: center; flex: 0 0 auto; }
+        .image-preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .image-preview i { font-size: 1.4rem; color: var(--accent-2); opacity: .8; }
+        .image-controls { display: flex; flex-direction: column; gap: 8px; flex: 1 1 200px; min-width: 0; }
+        .file-label { position: relative; display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 9px; border: 1px solid var(--line-2); background: var(--card); color: var(--ink-2); font-weight: 600; font-size: .84rem; cursor: pointer; width: fit-content; transition: border-color .25s, color .25s; }
+        .file-label:hover { border-color: var(--accent); color: var(--accent-2); }
+        .file-label input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+        .image-note { color: var(--muted); font-size: .76rem; word-break: break-word; }
+        .link-replace { align-self: flex-start; background: none; border: none; color: #ff8ea3; font-size: .8rem; font-weight: 600; cursor: pointer; padding: 0; }
+        .link-replace:hover { text-decoration: underline; }
+        .modal-foot { display: flex; justify-content: flex-end; gap: 10px; margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--line); flex-wrap: wrap; }
+
+        /* Toast & busy overlay */
+        .toast { position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 20px); z-index: 400; display: flex; align-items: center; gap: 10px; max-width: min(560px, 92vw); padding: 12px 18px; border-radius: 12px; background: #1c1c2b; border: 1px solid var(--line-2); color: var(--ink); font-size: .9rem; box-shadow: 0 24px 50px -18px rgba(0, 0, 0, .8); opacity: 0; visibility: hidden; transition: opacity .3s, transform .3s var(--ease), visibility .3s; }
+        .toast.show { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+        .toast.ok { border-color: rgba(61, 220, 151, .4); }
+        .toast.ok i { color: var(--ok); }
+        .toast.error { border-color: rgba(255, 92, 122, .45); }
+        .toast.error i { color: var(--danger); }
+        .busy { position: fixed; inset: 0; z-index: 500; background: rgba(5, 5, 12, .72); backdrop-filter: blur(4px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; color: var(--ink); font-weight: 600; font-size: .95rem; }
+        .spinner { width: 38px; height: 38px; border-radius: 50%; border: 3px solid rgba(124, 99, 255, .25); border-top-color: var(--accent); animation: spin .8s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        @media (max-width: 720px) {
+            .field-grid { grid-template-columns: 1fr; }
+            .item { flex-wrap: wrap; }
+            .item-main { flex-basis: calc(100% - 132px); }
+            .item-actions { width: 100%; justify-content: flex-start; padding-left: 128px; }
+            .dash-head { align-items: flex-start; }
+        }
+        @media (max-width: 520px) {
+            .item-actions { padding-left: 0; }
+            .item-main { flex-basis: calc(100% - 124px); }
+            .item-thumb { flex-basis: 96px; width: 96px; height: 64px; }
+            .modal-body { padding: 18px; }
+            .modal-head { padding: 16px 18px; }
+            .login-panel { padding: 30px 22px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <div class="brand">
+                <span class="logo-mark">SD</span>
+                <div>
+                    <strong>Portfolio Admin</strong>
+                    <small id="storageBadge">Checking backend…</small>
+                </div>
+            </div>
+            <div class="top-actions">
+                <a href="./" target="_blank" rel="noopener" class="ghost-btn"><i class="fas fa-arrow-up-right-from-square"></i> View site</a>
+                <button type="button" id="logoutBtn" class="ghost-btn hidden"><i class="fas fa-right-from-bracket"></i> Log out</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Login -->
+        <section id="loginView" class="center-wrap">
+            <form id="loginForm" class="panel login-panel" novalidate>
+                <div class="lock-icon"><i class="fas fa-lock"></i></div>
+                <h1>Admin Login</h1>
+                <p>Sign in to add, edit or remove projects and certificates on your portfolio.</p>
+                <label class="form-label" for="password">Admin password</label>
+                <div class="pw-wrap">
+                    <input class="input" id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+                    <button type="button" class="pw-toggle" id="pwToggle" aria-label="Show password"><i class="fas fa-eye"></i></button>
+                </div>
+                <button type="submit" class="primary-btn" id="loginBtn"><i class="fas fa-right-to-bracket"></i> <span>Log in</span></button>
+                <p class="hint" id="loginHint">The backend is on Render's free tier: the first request after a while can take 30–60 seconds to wake up.</p>
+                <div class="alert error hidden" id="loginError" role="alert"></div>
+            </form>
+        </section>
+
+        <!-- Dashboard -->
+        <section id="dashView" class="dash hidden">
+            <div class="container">
+                <div class="dash-head">
+                    <div>
+                        <h1>Content Manager</h1>
+                        <p class="muted">Changes are saved to your GitHub repo and go live on GitHub Pages in about 30–60 seconds.</p>
+                    </div>
+                    <div class="dash-actions">
+                        <span class="storage-pill" id="storagePill"><i class="fas fa-circle"></i><span>Backend</span></span>
+                        <button type="button" id="reloadBtn" class="ghost-btn"><i class="fas fa-rotate"></i> Reload</button>
+                    </div>
+                </div>
+
+                <div class="tabs" role="tablist">
+                    <button type="button" class="tab active" data-tab="projects" role="tab" aria-selected="true">Projects <span class="count" id="projCount">0</span></button>
+                    <button type="button" class="tab" data-tab="certificates" role="tab" aria-selected="false">Certificates <span class="count" id="certCount">0</span></button>
+                </div>
+
+                <section id="tab-projects" role="tabpanel">
+                    <div class="tab-bar">
+                        <p class="muted">Cover photo, tech tags, highlights, GitHub link and live demo link.</p>
+                        <button type="button" class="primary-btn" id="addProjectBtn"><i class="fas fa-plus"></i> Add Project</button>
+                    </div>
+                    <div class="items" id="projectsList"></div>
+                </section>
+
+                <section id="tab-certificates" role="tabpanel" class="hidden">
+                    <div class="tab-bar">
+                        <p class="muted">Certificate title, issuer, date, description, photo and credential link.</p>
+                        <button type="button" class="primary-btn" id="addCertBtn"><i class="fas fa-plus"></i> Add Certificate</button>
+                    </div>
+                    <div class="items" id="certsList"></div>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <!-- Editor modal -->
+    <div class="modal-backdrop hidden" id="modalBackdrop">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <div class="modal-head">
+                <h2 id="modalTitle">Edit</h2>
+                <button type="button" class="icon-btn" id="modalClose" aria-label="Close"><i class="fas fa-xmark"></i></button>
+            </div>
+            <form id="itemForm" class="modal-body" novalidate>
+                <!-- Project fields -->
+                <div class="fields" id="projectFields">
+                    <div class="field">
+                        <label for="p-title">Project title <span class="req">*</span></label>
+                        <input class="input" id="p-title" type="text" maxlength="160" required placeholder="e.g. Farmlink — Farmer-to-Buyer Marketplace">
+                    </div>
+                    <div class="field-grid">
+                        <div class="field">
+                            <label for="p-category">Category</label>
+                            <select class="input" id="p-category">
+                                <option value="web">Web / Full-Stack</option>
+                                <option value="ai">AI &amp; Data</option>
+                                <option value="backend">Backend</option>
+                                <option value="research">Research</option>
+                                <option value="hackathon">Hackathons</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="p-tech">Tech tags</label>
+                            <input class="input" id="p-tech" type="text" placeholder="React, Node.js, MongoDB">
+                            <small>Comma separated — shown as chips on the card.</small>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="p-points">Highlights / bullet points</label>
+                        <textarea class="input" id="p-points" rows="4" placeholder="One bullet point per line&#10;Built a real-time marketplace&#10;Integrated secure payments"></textarea>
+                        <small>One point per line.</small>
+                    </div>
+                    <div class="field">
+                        <label>Project photo / cover</label>
+                        <div class="image-picker">
+                            <div class="image-preview" id="p-cover-preview"><i class="fas fa-image"></i></div>
+                            <div class="image-controls">
+                                <label class="file-label"><i class="fas fa-upload"></i> Choose image <input type="file" id="p-cover-file" accept="image/png,image/jpeg,image/webp,image/gif"></label>
+                                <span class="image-note" id="p-cover-note">PNG, JPG, WEBP or GIF · up to 5 MB</span>
+                                <button type="button" class="link-replace hidden" id="p-cover-remove">Remove photo</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field-grid">
+                        <div class="field">
+                            <label for="p-github">GitHub link</label>
+                            <input class="input" id="p-github" type="url" placeholder="https://github.com/samarthdarak24-cpu/project">
+                            <small>Leave empty to show “Code coming soon”.</small>
+                        </div>
+                        <div class="field">
+                            <label for="p-live">Live demo link</label>
+                            <input class="input" id="p-live" type="url" placeholder="https://your-demo.onrender.com">
+                            <small>Optional — adds a “Live Demo” button.</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Certificate fields -->
+                <div class="fields hidden" id="certFields">
+                    <div class="field">
+                        <label for="c-title">Certificate title <span class="req">*</span></label>
+                        <input class="input" id="c-title" type="text" maxlength="200" placeholder="e.g. Full Stack Web Development Certificate">
+                    </div>
+                    <div class="field-grid">
+                        <div class="field">
+                            <label for="c-issuer">Issuer / Organisation</label>
+                            <input class="input" id="c-issuer" type="text" maxlength="160" placeholder="e.g. Coursera, VIT Pune, NPTEL">
+                        </div>
+                        <div class="field">
+                            <label for="c-date">Date / Year</label>
+                            <input class="input" id="c-date" type="text" maxlength="60" placeholder="e.g. 2026 or Mar 2026">
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="c-description">Description</label>
+                        <textarea class="input" id="c-description" rows="3" maxlength="1000" placeholder="Short description shown on the certificate card (optional)"></textarea>
+                    </div>
+                    <div class="field">
+                        <label>Certificate photo</label>
+                        <div class="image-picker">
+                            <div class="image-preview" id="c-image-preview"><i class="fas fa-award"></i></div>
+                            <div class="image-controls">
+                                <label class="file-label"><i class="fas fa-upload"></i> Choose image <input type="file" id="c-image-file" accept="image/png,image/jpeg,image/webp,image/gif"></label>
+                                <span class="image-note" id="c-image-note">PNG, JPG, WEBP or GIF · up to 5 MB · optional</span>
+                                <button type="button" class="link-replace hidden" id="c-image-remove">Remove photo</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="c-credential">Credential / certificate link</label>
+                        <input class="input" id="c-credential" type="url" placeholder="https://verify.coursera.org/... or https://drive.google.com/...">
+                        <small>Where visitors go when they click “View Certificate”.</small>
+                    </div>
+                </div>
+
+                <div class="modal-foot">
+                    <button type="button" class="ghost-btn" id="cancelBtn">Cancel</button>
+                    <button type="submit" class="primary-btn" id="saveItemBtn"><i class="fas fa-floppy-disk"></i> <span>Save</span></button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"><i class="fas fa-circle-check"></i><span id="toastText"></span></div>
+    <div class="busy hidden" id="busyOverlay"><div class="spinner"></div><span id="busyText">Saving…</span></div>
+
+    <script>
+        (function () {
+            "use strict";
+
+            /* Backend URL. Override for local development with ?api=http://localhost:4000 */
+            var DEFAULT_API_BASE = "https://samarth-portfolio-api.onrender.com";
+            var params = new URLSearchParams(location.search);
+            var API_BASE = (params.get("api") || localStorage.getItem("portfolio_api_base") || DEFAULT_API_BASE).replace(/\/+$/, "");
+
+            var CATEGORY_NAMES = { web: "Web / Full-Stack", ai: "AI & Data", backend: "Backend", research: "Research", hackathon: "Hackathons" };
+            var TOKEN_KEY = "portfolio_admin_token";
+            var MAX_IMAGE_BYTES = 5 * 1024 * 1024;
+
+            var token = sessionStorage.getItem(TOKEN_KEY) || "";
+            var state = { projects: [], certificates: [], tab: "projects" };
+            var editing = null; // { type: 'project'|'certificate', index: number|null }
+            var formImages = { project: { pendingDataUrl: null, current: "" }, certificate: { pendingDataUrl: null, current: "" } };
+            var toastTimer = null;
+            var submitting = false;
+
+            function $(sel, root) { return (root || document).querySelector(sel); }
+            function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+            function el(tag, cls, text) {
+                var n = document.createElement(tag);
+                if (cls) n.className = cls;
+                if (text !== undefined && text !== null) n.textContent = text;
+                return n;
+            }
+            function icon(name) {
+                var i = document.createElement("i");
+                i.className = "fas fa-" + name;
+                return i;
+            }
+            function show(node) { node.classList.remove("hidden"); }
+            function hide(node) { node.classList.add("hidden"); }
+
+            function showToast(message, type) {
+                var toast = $("#toast");
+                var text = $("#toastText");
+                var ic = toast.querySelector("i");
+                text.textContent = message;
+                toast.classList.remove("ok", "error");
+                ic.className = type === "error" ? "fas fa-circle-exclamation" : (type === "ok" ? "fas fa-circle-check" : "fas fa-circle-info");
+                if (type) toast.classList.add(type);
+                toast.classList.add("show");
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(function () { toast.classList.remove("show"); }, type === "error" ? 6000 : 4500);
+            }
+
+            function showBusy(text) {
+                $("#busyText").textContent = text || "Saving…";
+                show($("#busyOverlay"));
+            }
+            function hideBusy() { hide($("#busyOverlay")); }
+
+            function safeImageSrc(src) {
+                if (!src || typeof src !== "string") return "";
+                var s = src.trim();
+                if (/^\s*(javascript|data:text\/html|vbscript):/i.test(s)) return "";
+                return s;
+            }
+
+            function request(path, options) {
+                options = options || {};
+                var method = options.method || "GET";
+                var body = options.body;
+                var timeout = options.timeout || 90000;
+                var controller = new AbortController();
+                var timer = setTimeout(function () { controller.abort(); }, timeout);
+                var headers = {};
+                if (body !== undefined) headers["Content-Type"] = "application/json";
+                if (options.auth !== false && token) headers["Authorization"] = "Bearer " + token;
+                return fetch(API_BASE + path, {
+                    method: method,
+                    headers: headers,
+                    body: body !== undefined ? JSON.stringify(body) : undefined,
+                    signal: controller.signal,
+                    cache: "no-store"
+                }).then(function (res) {
+                    return res.json().catch(function () { return null; }).then(function (data) {
+                        if (res.status === 401 && options.auth !== false) {
+                            endSession("Your session expired. Please log in again.");
+                            throw new Error("Session expired. Please log in again.");
+                        }
+                        if (!res.ok || (data && data.ok === false)) {
+                            throw new Error((data && data.error) || ("Request failed (HTTP " + res.status + ")"));
+                        }
+                        return data;
+                    });
+                }).catch(function (err) {
+                    if (err && err.name === "AbortError") {
+                        throw new Error("The backend took too long to respond. Free Render services can take up to a minute to wake up — please try again.");
+                    }
+                    if (err instanceof TypeError) {
+                        throw new Error("Could not reach the backend. Check your connection and try again.");
+                    }
+                    throw err;
+                }).finally(function () { clearTimeout(timer); });
+            }
+
+            /* ---------------- Session / views ---------------- */
+            function showLogin(message) {
+                hide($("#dashView"));
+                hide($("#logoutBtn"));
+                show($("#loginView"));
+                var box = $("#loginError");
+                if (message) {
+                    box.textContent = message;
+                    show(box);
+                } else {
+                    hide(box);
+                }
+            }
+
+            function endSession(message) {
+                token = "";
+                sessionStorage.removeItem(TOKEN_KEY);
+                showLogin(message || "");
+            }
+
+            function showDashboard() {
+                hide($("#loginView"));
+                show($("#dashView"));
+                show($("#logoutBtn"));
+            }
+
+            function loginRequest(password) {
+                var btn = $("#loginBtn");
+                var label = btn.querySelector("span");
+                var hint = $("#loginHint");
+                var originalHint = hint.textContent;
+                btn.disabled = true;
+                label.textContent = "Signing in…";
+                hint.textContent = "Connecting to the backend… (if it was asleep, this can take 30–60 seconds)";
+                hide($("#loginError"));
+                return request("/api/admin/login", { method: "POST", body: { password: password }, auth: false })
+                    .then(function (data) {
+                        token = data.token;
+                        sessionStorage.setItem(TOKEN_KEY, token);
+                        return loadContent(true);
+                    })
+                    .then(function () {
+                        $("#password").value = "";
+                    })
+                    .catch(function (err) {
+                        var box = $("#loginError");
+                        box.textContent = err.message || "Login failed";
+                        show(box);
+                    })
+                    .finally(function () {
+                        btn.disabled = false;
+                        label.textContent = "Log in";
+                        hint.textContent = originalHint;
+                    });
+            }
+
+            function loadContent(afterLogin) {
+                showBusy("Loading content…");
+                return request("/api/admin/portfolio")
+                    .then(function (data) {
+                        state.projects = Array.isArray(data.projects) ? data.projects : [];
+                        state.certificates = Array.isArray(data.certificates) ? data.certificates : [];
+                        showDashboard();
+                        renderAll();
+                        if (afterLogin) showToast("Welcome back! Content loaded.", "ok");
+                    })
+                    .catch(function (err) {
+                        if (token) showToast(err.message || "Could not load content", "error");
+                        throw err;
+                    })
+                    .finally(hideBusy);
+            }
+
+            function checkHealth() {
+                var badge = $("#storageBadge");
+                var pill = $("#storagePill");
+                request("/api/health", { auth: false, timeout: 75000 })
+                    .then(function (data) {
+                        var mode = data.storage === "github" ? "GitHub repo storage" : "Local file storage (dev)";
+                        badge.textContent = "Backend online · " + mode;
+                        if (pill) pill.lastElementChild.textContent = data.storage === "github" ? "GitHub storage" : "Local storage";
+                    })
+                    .catch(function () {
+                        badge.textContent = "Backend asleep / unreachable — will wake on login";
+                    });
+            }
+
+            /* ---------------- Rendering lists ---------------- */
+            function renderAll() {
+                $("#projCount").textContent = state.projects.length;
+                $("#certCount").textContent = state.certificates.length;
+                renderProjects();
+                renderCertificates();
+                var isProjects = state.tab === "projects";
+                $$(".tab").forEach(function (t) {
+                    var active = t.dataset.tab === state.tab;
+                    t.classList.toggle("active", active);
+                    t.setAttribute("aria-selected", active ? "true" : "false");
+                });
+                $("#tab-projects").classList.toggle("hidden", !isProjects);
+                $("#tab-certificates").classList.toggle("hidden", isProjects);
+            }
+
+            function emptyState(title, text, iconName) {
+                var box = el("div", "empty-state");
+                box.appendChild(icon(iconName || "folder-open"));
+                box.appendChild(el("strong", "", title));
+                box.appendChild(el("span", "", text));
+                return box;
+            }
+
+            function actionButtons(type, index, total, title) {
+                var wrap = el("div", "item-actions");
+                var up = el("button", "icon-btn"); up.type = "button"; up.title = "Move up"; up.setAttribute("aria-label", "Move " + title + " up"); up.appendChild(icon("arrow-up"));
+                up.disabled = index === 0;
+                up.addEventListener("click", function () { moveItem(type, index, -1); });
+                var down = el("button", "icon-btn"); down.type = "button"; down.title = "Move down"; down.setAttribute("aria-label", "Move " + title + " down"); down.appendChild(icon("arrow-down"));
+                down.disabled = index === total - 1;
+                down.addEventListener("click", function () { moveItem(type, index, 1); });
+                var edit = el("button", "ghost-btn small"); edit.type = "button"; edit.appendChild(icon("pen")); edit.appendChild(document.createTextNode(" Edit"));
+                edit.addEventListener("click", function () { openEditor(type, index); });
+                var del = el("button", "danger-btn small"); del.type = "button"; del.appendChild(icon("trash"));
+                del.addEventListener("click", function () { deleteItem(type, index); });
+                wrap.appendChild(up); wrap.appendChild(down); wrap.appendChild(edit); wrap.appendChild(del);
+                return wrap;
+            }
+
+            function renderProjects() {
+                var list = $("#projectsList");
+                list.innerHTML = "";
+                if (!state.projects.length) {
+                    list.appendChild(emptyState("No projects yet", "Click “Add Project” to add your first project with a photo, links and highlights.", "diagram-project"));
+                    return;
+                }
+                state.projects.forEach(function (p, index) {
+                    var row = el("div", "item");
+                    var thumb = el("div", "item-thumb");
+                    var cover = safeImageSrc(p.cover);
+                    if (cover) {
+                        var img = document.createElement("img");
+                        img.src = cover; img.alt = "";
+                        img.addEventListener("error", function () { thumb.innerHTML = ""; thumb.appendChild(icon("image")); });
+                        thumb.appendChild(img);
+                    } else {
+                        thumb.appendChild(icon("image"));
+                    }
+                    row.appendChild(thumb);
+
+                    var main = el("div", "item-main");
+                    main.appendChild(el("div", "item-title", p.title || "Untitled project"));
+                    var meta = el("div", "item-meta");
+                    meta.appendChild(el("span", "pill", CATEGORY_NAMES[p.category] || p.category || "Web"));
+                    var techCount = Array.isArray(p.tech) ? p.tech.length : 0;
+                    meta.appendChild(el("span", "pill gray", techCount + (techCount === 1 ? " tech tag" : " tech tags")));
+                    if (p.githubUrl) meta.appendChild(el("span", "pill green", "GitHub linked"));
+                    if (p.liveUrl) meta.appendChild(el("span", "pill green", "Live demo linked"));
+                    if (!p.cover) meta.appendChild(el("span", "pill gray", "No photo"));
+                    main.appendChild(meta);
+                    if (p.points && p.points.length) {
+                        main.appendChild(el("div", "muted", (p.points.length === 1 ? "1 highlight" : p.points.length + " highlights")));
+                    }
+                    row.appendChild(main);
+                    row.appendChild(actionButtons("project", index, state.projects.length, p.title || "project"));
+                    list.appendChild(row);
+                });
+            }
+
+            function renderCertificates() {
+                var list = $("#certsList");
+                list.innerHTML = "";
+                if (!state.certificates.length) {
+                    list.appendChild(emptyState("No certificates yet", "Click “Add Certificate” to add a certificate with its photo and credential link.", "award"));
+                    return;
+                }
+                state.certificates.forEach(function (c, index) {
+                    var row = el("div", "item");
+                    var thumb = el("div", "item-thumb");
+                    var image = safeImageSrc(c.image);
+                    if (image) {
+                        var img = document.createElement("img");
+                        img.src = image; img.alt = "";
+                        img.addEventListener("error", function () { thumb.innerHTML = ""; thumb.appendChild(icon("award")); });
+                        thumb.appendChild(img);
+                    } else {
+                        thumb.appendChild(icon("award"));
+                    }
+                    row.appendChild(thumb);
+
+                    var main = el("div", "item-main");
+                    main.appendChild(el("div", "item-title", c.title || "Untitled certificate"));
+                    var meta = el("div", "item-meta");
+                    if (c.issuer) meta.appendChild(el("span", "pill", c.issuer));
+                    if (c.date) meta.appendChild(el("span", "pill gray", c.date));
+                    if (c.credentialUrl) meta.appendChild(el("span", "pill green", "Credential link added"));
+                    if (!c.image) meta.appendChild(el("span", "pill gray", "No photo"));
+                    main.appendChild(meta);
+                    if (c.description) main.appendChild(el("div", "muted", c.description));
+                    row.appendChild(main);
+                    row.appendChild(actionButtons("certificate", index, state.certificates.length, c.title || "certificate"));
+                    list.appendChild(row);
+                });
+            }
+
+            /* ---------------- Persisting ---------------- */
+            function payloadFromState() {
+                return {
+                    projects: state.projects,
+                    certificates: state.certificates
+                };
+            }
+
+            function savePortfolio(message) {
+                showBusy("Saving changes…");
+                return request("/api/admin/portfolio", { method: "PUT", body: payloadFromState() })
+                    .then(function (data) {
+                        state.projects = Array.isArray(data.projects) ? data.projects : [];
+                        state.certificates = Array.isArray(data.certificates) ? data.certificates : [];
+                        renderAll();
+                        showToast(message || "Saved! GitHub Pages will update in about a minute.", "ok");
+                    })
+                    .catch(function (err) {
+                        showToast(err.message || "Could not save changes", "error");
+                        throw err;
+                    })
+                    .finally(hideBusy);
+            }
+
+            function moveItem(type, index, delta) {
+                var arr = type === "project" ? state.projects : state.certificates;
+                var target = index + delta;
+                if (target < 0 || target >= arr.length) return;
+                var tmp = arr[index];
+                arr[index] = arr[target];
+                arr[target] = tmp;
+                renderAll();
+                savePortfolio("Order updated! GitHub Pages will update shortly.").catch(function () {
+                    // Reload server state on failure so UI never drifts from storage.
+                    loadContent().catch(function () {});
+                });
+            }
+
+            function deleteItem(type, index) {
+                var arr = type === "project" ? state.projects : state.certificates;
+                var item = arr[index];
+                if (!item) return;
+                var ok = window.confirm("Delete \"" + (item.title || "this item") + "\"?\n\nThis removes it from your live portfolio.");
+                if (!ok) return;
+                arr.splice(index, 1);
+                renderAll();
+                savePortfolio("Deleted. GitHub Pages will update shortly.").catch(function () {
+                    loadContent().catch(function () {});
+                });
+            }
+
+            /* ---------------- Editor modal ---------------- */
+            function resetImagePreview(type) {
+                var prefix = type === "project" ? "p-cover" : "c-image";
+                var preview = $("#" + prefix + "-preview");
+                var note = $("#" + prefix + "-note");
+                var removeBtn = $("#" + prefix + "-remove");
+                var fileInput = $("#" + prefix + "-file");
+                fileInput.value = "";
+                preview.innerHTML = "";
+                var src = formImages[type].pendingDataUrl || safeImageSrc(formImages[type].current);
+                if (src) {
+                    var img = document.createElement("img");
+                    img.src = src; img.alt = "Preview";
+                    img.addEventListener("error", function () { preview.innerHTML = ""; preview.appendChild(icon("image")); });
+                    preview.appendChild(img);
+                    note.textContent = formImages[type].pendingDataUrl ? "New image selected — it will upload when you save." : "Current image — choose a file to replace it.";
+                    show(removeBtn);
+                } else {
+                    preview.appendChild(icon(type === "project" ? "image" : "award"));
+                    note.textContent = "PNG, JPG, WEBP or GIF · up to 5 MB";
+                    hide(removeBtn);
+                }
+            }
+
+            function bindImagePicker(type, prefix) {
+                $("#" + prefix + "-file").addEventListener("change", function (ev) {
+                    var file = ev.target.files && ev.target.files[0];
+                    if (!file) return;
+                    if (!/^image\/(png|jpeg|webp|gif)$/i.test(file.type)) {
+                        showToast("Please choose a PNG, JPG, WEBP or GIF image.", "error");
+                        ev.target.value = "";
+                        return;
+                    }
+                    if (file.size > MAX_IMAGE_BYTES) {
+                        showToast("Image is too large (max 5 MB). Please compress it and try again.", "error");
+                        ev.target.value = "";
+                        return;
+                    }
+                    var reader = new FileReader();
+                    reader.onload = function () {
+                        formImages[type].pendingDataUrl = String(reader.result);
+                        resetImagePreview(type);
+                    };
+                    reader.onerror = function () { showToast("Could not read that image file.", "error"); };
+                    reader.readAsDataURL(file);
+                });
+                $("#" + prefix + "-remove").addEventListener("click", function () {
+                    formImages[type].pendingDataUrl = null;
+                    formImages[type].current = "";
+                    resetImagePreview(type);
+                });
+            }
+            bindImagePicker("project", "p-cover");
+            bindImagePicker("certificate", "c-image");
+
+            function openEditor(type, index) {
+                editing = { type: type, index: index };
+                var isProject = type === "project";
+                var item = index === null || index === undefined ? {} : (isProject ? state.projects[index] : state.certificates[index]);
+                $("#modalTitle").textContent = (index === null || index === undefined ? "Add " : "Edit ") + (isProject ? "Project" : "Certificate");
+                $("#projectFields").classList.toggle("hidden", !isProject);
+                $("#certFields").classList.toggle("hidden", isProject);
+                $("#saveItemBtn").querySelector("span").textContent = isProject ? "Save Project" : "Save Certificate";
+
+                if (isProject) {
+                    $("#p-title").value = item.title || "";
+                    $("#p-category").value = ["web", "ai", "backend", "research", "hackathon"].indexOf(item.category) >= 0 ? item.category : "web";
+                    $("#p-tech").value = Array.isArray(item.tech) ? item.tech.join(", ") : (item.tech || "");
+                    $("#p-points").value = Array.isArray(item.points) ? item.points.join("\n") : (item.points || "");
+                    $("#p-github").value = item.githubUrl || "";
+                    $("#p-live").value = item.liveUrl || "";
+                    formImages.project = { pendingDataUrl: null, current: item.cover || "" };
+                    resetImagePreview("project");
+                } else {
+                    $("#c-title").value = item.title || "";
+                    $("#c-issuer").value = item.issuer || "";
+                    $("#c-date").value = item.date || "";
+                    $("#c-description").value = item.description || "";
+                    $("#c-credential").value = item.credentialUrl || "";
+                    formImages.certificate = { pendingDataUrl: null, current: item.image || "" };
+                    resetImagePreview("certificate");
+                }
+                show($("#modalBackdrop"));
+                setTimeout(function () { $("#p-title").focus(); }, 50);
+            }
+
+            function closeEditor() {
+                if (submitting) return;
+                hide($("#modalBackdrop"));
+                editing = null;
+            }
+
+            function uploadIfNeeded(type) {
+                var pending = formImages[type].pendingDataUrl;
+                if (!pending) return Promise.resolve(null);
+                showBusy("Uploading photo…");
+                return request("/api/admin/upload", {
+                    method: "POST",
+                    body: { kind: type === "project" ? "project-cover" : "certificate", dataUrl: pending }
+                });
+            }
+
+            function onFormSubmit(ev) {
+                ev.preventDefault();
+                if (!editing || submitting) return;
+                var type = editing.type;
+                var index = editing.index;
+                var isProject = type === "project";
+                var titleInput = isProject ? $("#p-title") : $("#c-title");
+                var title = titleInput.value.trim();
+                if (!title) {
+                    showToast(isProject ? "Please enter a project title." : "Please enter a certificate title.", "error");
+                    titleInput.focus();
+                    return;
+                }
+                var existing = index === null || index === undefined ? {} : (isProject ? state.projects[index] : state.certificates[index]);
+                var item;
+                if (isProject) {
+                    item = {
+                        id: existing.id || undefined,
+                        title: title,
+                        category: $("#p-category").value,
+                        tech: $("#p-tech").value.split(",").map(function (t) { return t.trim(); }).filter(Boolean),
+                        points: $("#p-points").value.split("\n").map(function (t) { return t.trim(); }).filter(Boolean),
+                        cover: formImages.project.current,
+                        coverAlt: existing.coverAlt || "",
+                        githubUrl: $("#p-github").value.trim(),
+                        liveUrl: $("#p-live").value.trim()
+                    };
+                } else {
+                    item = {
+                        id: existing.id || undefined,
+                        title: title,
+                        issuer: $("#c-issuer").value.trim(),
+                        date: $("#c-date").value.trim(),
+                        description: $("#c-description").value.trim(),
+                        image: formImages.certificate.current,
+                        credentialUrl: $("#c-credential").value.trim()
+                    };
+                }
+
+                var submitBtn = $("#saveItemBtn");
+                submitting = true;
+                submitBtn.disabled = true;
+                uploadIfNeeded(type)
+                    .then(function (uploaded) {
+                        if (uploaded && uploaded.path) {
+                            if (isProject) item.cover = uploaded.path;
+                            else item.image = uploaded.path;
+                        }
+                        var arr = isProject ? state.projects.slice() : state.certificates.slice();
+                        if (index === null || index === undefined) arr.push(item);
+                        else arr[index] = item;
+                        state[isProject ? "projects" : "certificates"] = arr;
+                        resetFormImages(type);
+                        renderAll();
+                        submitting = false;
+                        hide($("#modalBackdrop"));
+                        editing = null;
+                        return savePortfolio(isProject ? "Project saved! GitHub Pages will update in about a minute." : "Certificate saved! GitHub Pages will update in about a minute.");
+                    })
+                    .catch(function (err) {
+                        // If save failed after upload, reload server content to stay consistent.
+                        showToast(err.message || "Could not save. Please try again.", "error");
+                        loadContent().catch(function () {});
+                    })
+                    .finally(function () {
+                        submitting = false;
+                        submitBtn.disabled = false;
+                        hideBusy();
+                    });
+            }
+
+            function resetFormImages(type) {
+                if (type === "project") formImages.project = { pendingDataUrl: null, current: "" };
+                else formImages.certificate = { pendingDataUrl: null, current: "" };
+            }
+
+            /* ---------------- Event wiring ---------------- */
+            $("#loginForm").addEventListener("submit", function (ev) {
+                ev.preventDefault();
+                var pw = $("#password").value;
+                if (!pw) {
+                    var box = $("#loginError");
+                    box.textContent = "Please enter the admin password.";
+                    show(box);
+                    return;
+                }
+                loginRequest(pw);
+            });
+            $("#pwToggle").addEventListener("click", function () {
+                var input = $("#password");
+                var isPw = input.type === "password";
+                input.type = isPw ? "text" : "password";
+                this.querySelector("i").className = isPw ? "fas fa-eye-slash" : "fas fa-eye";
+                this.setAttribute("aria-label", isPw ? "Hide password" : "Show password");
+            });
+
+            $("#logoutBtn").addEventListener("click", function () { endSession(""); });
+            $("#reloadBtn").addEventListener("click", function () { loadContent().catch(function () {}); });
+
+            $$(".tab").forEach(function (tab) {
+                tab.addEventListener("click", function () {
+                    state.tab = tab.dataset.tab;
+                    renderAll();
+                });
+            });
+
+            $("#addProjectBtn").addEventListener("click", function () { openEditor("project", null); });
+            $("#addCertBtn").addEventListener("click", function () { openEditor("certificate", null); });
+            $("#modalClose").addEventListener("click", closeEditor);
+            $("#cancelBtn").addEventListener("click", closeEditor);
+            $("#modalBackdrop").addEventListener("click", function (ev) { if (ev.target === this) closeEditor(); });
+            document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && !submitting) closeEditor(); });
+            $("#itemForm").addEventListener("submit", onFormSubmit);
+
+            /* ---------------- Boot ---------------- */
+            checkHealth();
+            if (token) {
+                loadContent().catch(function () { /* endSession already called on 401; other errors land on login view */ });
+            } else {
+                showLogin("");
+            }
+        })();
+    </script>
+</body>
+</html>
