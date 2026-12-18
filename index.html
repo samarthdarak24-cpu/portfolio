@@ -329,6 +329,13 @@
         .project:hover a.p-link.live i { transform: translate(3px, -3px); }
         .p-link.live i { font-size: .82em; }
         .projects-empty, .certs-empty { grid-column: 1 / -1; color: var(--muted); padding: 24px 0; }
+        .projects-more { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 46px; text-align: center; }
+        .projects-more small { color: var(--muted); font-size: .84rem; }
+        .project[data-href] { cursor: pointer; }
+        .p-title a { color: inherit; text-decoration: none; transition: color .3s; }
+        .project:hover .p-title a { color: var(--accent); }
+        /* Home page shows only the first 3 projects (static fallback included); the full list lives on projects.html */
+        #projects .projects-grid > .project:nth-child(n+4) { display: none; }
 
         /* CERTIFICATES */
         .cert-list { border-top: 1px solid var(--line-2); }
@@ -663,19 +670,7 @@
         <div class="container">
             <span class="section-label">What I've built</span>
             <h2 class="section-title">Projects</h2>
-            <p class="section-desc" data-reveal="up">A focused set of products, prototypes and research builds. Status is shown on every card.</p>
-
-            <div data-reveal="up">
-                <div class="filters">
-                    <span class="filter-indicator"></span>
-                    <button class="filter active" data-filter="all">All</button>
-                    <button class="filter" data-filter="web">Web / Full-Stack</button>
-                    <button class="filter" data-filter="ai">AI &amp; Data</button>
-                    <button class="filter" data-filter="backend">Backend</button>
-                    <button class="filter" data-filter="research">Research</button>
-                    <button class="filter" data-filter="hackathon">Hackathons</button>
-                </div>
-            </div>
+            <p class="section-desc" data-reveal="up">A few featured builds — products, prototypes and research projects. Open the projects page to see every project with photos, live demos and GitHub links.</p>
 
             <div class="projects-grid">
                 <article class="project" data-reveal="up" data-cover="assets/projects/jewelfit-cover.svg" data-cat="research" data-tech="React, TypeScript, MediaPipe, Three.js, Express.js, PostgreSQL"><h3 class="p-title">JewelFit 3D — Virtual Jewelry Try-On</h3><ul><li>Real-time virtual try-on using facial landmarks and 3D rendering.</li><li>Live camera and photo modes with jewellery positioned on ears, nose and neck.</li><li>Research published by VIT Pune; Best Paper Presentation Award winner.</li></ul><a href="https://github.com/samarthdarak24-cpu/virtuall-jwellery-" class="p-link" target="_blank" rel="noopener">View on GitHub <i class="fas fa-arrow-right"></i></a></article>
@@ -706,6 +701,11 @@
                 <article class="project" data-reveal="up" data-cat="research" data-cover="assets/projects/sentinel-cover.svg" data-tech="Node.js, React, Vite, IoT, YOLOv8, Sensors"><h3 class="p-title">SentinelGuard — Soldier Safety System</h3><ul><li>Real-time monitoring combining IoT sensors (DHT11, MPU6050, HC-SR04, MQ) with AI vision.</li><li>YOLOv8 object detection with live webcam streaming and bounding boxes.</li><li>Dashboard with live telemetry, risk assessment, alerts and a tactical map.</li></ul><a href="https://github.com/samarthdarak24-cpu/millitry" class="p-link" target="_blank" rel="noopener">View on GitHub <i class="fas fa-arrow-right"></i></a></article>
                 <article class="project" data-reveal="up" data-cat="backend" data-cover="assets/projects/heirloom-cover.svg" data-tech="TypeScript, pnpm Workspace, Docker, Cryptography"><h3 class="p-title">Heirloom — Digital Succession Protocol</h3><ul><li>Trust-minimised protocol that passes digital assets to chosen heirs without an institution that can read them.</li><li>Guardian-based consensus model — a count is not a consensus.</li><li>Monorepo with security documentation and Docker deployment setup.</li></ul><a href="https://github.com/samarthdarak24-cpu/heirlooms" class="p-link" target="_blank" rel="noopener">View on GitHub <i class="fas fa-arrow-right"></i></a></article>
                 <article class="project" data-reveal="up" data-cat="web" data-cover="assets/projects/odop-cover.svg" data-tech="Next.js, React, Tailwind CSS, E-commerce"><h3 class="p-title">ODOP — One District One Product</h3><ul><li>Digital marketplace promoting local artisans and district-specific products.</li><li>District-based catalog, artisan profiles and complete online shopping experience.</li><li>Order management and nationwide reach for local craftsmanship.</li></ul><a href="https://github.com/samarthdarak24-cpu/ODOP" class="p-link" target="_blank" rel="noopener">View on GitHub <i class="fas fa-arrow-right"></i></a></article>
+            </div>
+
+            <div class="projects-more" data-reveal="up">
+                <a href="projects.html" class="btn btn-solid">View All Projects <span id="allProjectsCount">(19)</span> <i class="fas fa-arrow-right"></i></a>
+                <small>Or click any project card above to open the full projects page.</small>
             </div>
         </div>
     </section>
@@ -881,7 +881,15 @@
             (p.dataset.tech || "").split(",").map(t => t.trim()).filter(Boolean).forEach(t => {
                 const s = document.createElement("span"); s.textContent = t; tags.appendChild(s);
             });
-            p.querySelector(".p-title").after(tags);
+            const titleEl = p.querySelector(".p-title");
+            titleEl.after(tags);
+            const fallbackLink = document.createElement("a");
+            fallbackLink.href = "projects.html";
+            fallbackLink.textContent = titleEl.textContent;
+            titleEl.textContent = "";
+            titleEl.appendChild(fallbackLink);
+            p.dataset.href = "projects.html";
+            p.addEventListener("click", e => { if (!e.target.closest("a")) location.href = "projects.html"; });
         });
 
         $$('.t-link[href="#"]').forEach(a => a.remove());
@@ -959,8 +967,12 @@
             }, 32);
         }
 
+        let projectTotal = null;
         function refreshStatTargets() {
-            $$(".stat-num").forEach(el => { el.dataset.target = $$(el.dataset.countFrom).length; });
+            $$(".stat-num").forEach(el => {
+                const sel = el.dataset.countFrom;
+                el.dataset.target = (sel === ".project" && projectTotal !== null) ? projectTotal : $$(sel).length;
+            });
         }
         refreshStatTargets();
         function animateCounter(el) {
@@ -1207,7 +1219,14 @@
                 top.appendChild(makeEl("span", "p-cat", catNames[p.category] || p.category || ""));
                 art.appendChild(top);
 
-                art.appendChild(makeEl("h3", "p-title", p.title || "Untitled project"));
+                const title = makeEl("h3", "p-title");
+                const titleLink = makeEl("a", "", p.title || "Untitled project");
+                const projectHref = "projects.html#project-" + encodeURIComponent(p.id || "");
+                titleLink.href = projectHref;
+                title.appendChild(titleLink);
+                art.appendChild(title);
+                art.dataset.href = projectHref;
+                art.addEventListener("click", e => { if (!e.target.closest("a")) location.href = projectHref; });
 
                 const techArr = (Array.isArray(p.tech) ? p.tech : String(p.tech || "").split(",")).map(t => String(t).trim()).filter(Boolean);
                 if (techArr.length) {
@@ -1338,7 +1357,13 @@
                 .then(r => r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status)))
                 .then(data => {
                     if (!data || typeof data !== "object") return;
-                    if (Array.isArray(data.projects)) renderProjects(data.projects);
+                    if (Array.isArray(data.projects)) {
+                        projectTotal = data.projects.length;
+                        const countEl = $("#allProjectsCount");
+                        if (countEl) countEl.textContent = "(" + projectTotal + ")";
+                        // Home page shows only the first 3 featured projects; all projects live on projects.html
+                        renderProjects(data.projects.slice(0, 3));
+                    }
                     if (Array.isArray(data.certificates)) renderCertificates(data.certificates);
                 })
                 .catch(() => { /* keep the static fallback content */ });
