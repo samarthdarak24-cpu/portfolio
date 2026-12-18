@@ -443,6 +443,16 @@
       "description": "",
       "image": "",
       "credentialUrl": "https://github.com/samarthdarak24-cpu/virtuall-jwellery-"
+    },
+    {
+      "id": "test-certificate-auto-removed",
+      "title": "Test Certificate — Auto Removed",
+      "issuer": "TestOrg",
+      "date": "2026",
+      "description": "Temporary live API test; will be removed automatically.",
+      "image": "",
+      "credentialUrl": "https://example.com/test"
     }
-  ]
+  ],
+  "updatedAt": "2026-12-18T07:57:33.485Z"
 }
