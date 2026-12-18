@@ -1093,7 +1093,7 @@
         "github": "https://github.com/samarthdarak24-cpu/codex48",
         "live": "https://precedent-web.onrender.com",
         "docs": "https://github.com/samarthdarak24-cpu/codex48/blob/main/README.md",
-        "api": "https://precedent-api-sny7.onrender.com",
+        "api": "https://precedent-api-sny7.onrender.com/openapi.json",
         "apiDocs": "https://precedent-api-sny7.onrender.com/docs",
         "health": "https://precedent-api-sny7.onrender.com/health"
       },
@@ -1882,7 +1882,7 @@
       "links": {
         "github": "https://github.com/samarthdarak24-cpu/1stsolo-hackathon",
         "live": "https://onestsolo-hackathon-1frontend.onrender.com",
-        "docs": "https://github.com/samarthdarak24-cpu/1stsolo-hackathon/blob/main/LOSTLINK_AI_YOUTUBE_DEMO_SCRIPT.md"
+        "docs": "https://github.com/samarthdarak24-cpu/1stsolo-hackathon/blob/master/LOSTLINK_AI_YOUTUBE_DEMO_SCRIPT.md"
       },
       "screenshots": [],
       "highlights": [
