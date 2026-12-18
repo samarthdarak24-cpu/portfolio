@@ -1219,16 +1219,17 @@
       ],
       "links": {
         "github": "https://github.com/samarthdarak24-cpu/company-inteligence-platform",
-        "live": "",
+        "live": "https://wbapp-bj2a40qdx0j4wl0n1vfeqv.apps.workbuddy.host/?sharecode=INXH5UIV4Q",
         "docs": "https://github.com/samarthdarak24-cpu/company-inteligence-platform/blob/main/README.md"
       },
       "screenshots": [],
       "highlights": [
         "Source-linked facts and evidence drawer",
         "Company comparison and change history",
-        "Corrected repository link in portfolio data"
+        "Corrected repository link in portfolio data",
+        "Live deployment verified (in-memory demo mode)"
       ],
-      "deploymentStatus": "blocked"
+      "deploymentStatus": "verified"
     },
     {
       "id": "energy-simulation",
@@ -2010,7 +2011,7 @@
       ],
       "links": {
         "github": "https://github.com/samarthdarak24-cpu/1st-problem",
-        "live": "",
+        "live": "https://wbapp-kmujmazoi5rrizcs0opsu2.apps.workbuddy.host/?sharecode=ZTT24NFX2N",
         "docs": "https://github.com/samarthdarak24-cpu/1st-problem/blob/main/onionsure-quality/README.md"
       },
       "screenshots": [
@@ -2026,9 +2027,10 @@
       "highlights": [
         "YOLOv8 onion detection",
         "Five-class quality grading",
-        "Camera-to-JSON procurement flow"
+        "Camera-to-JSON procurement flow",
+        "Live deployment verified (simulated detection fallback)"
       ],
-      "deploymentStatus": "blocked"
+      "deploymentStatus": "verified"
     },
     {
       "id": "1clg-kolam",

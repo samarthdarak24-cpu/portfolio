@@ -2,7 +2,7 @@
 
 Audit date: 2026-12-18.
 
-> **Update:** this document records the earlier GitHub-to-Render mapping pass. Four additional projects were subsequently deployed and verified (DocuTrace, Signalpost Evidence Engine, Shelter Design Studio and Kolam AI). See [`PORTFOLIO_DEPLOYMENT_REPORT.md`](PORTFOLIO_DEPLOYMENT_REPORT.md) for the current 10-LIVE / 6-BLOCKED / 2-NOT-DEPLOYABLE classification.
+> **Update:** this document records the earlier GitHub-to-Render mapping pass. Six additional projects were subsequently deployed and verified (DocuTrace, Signalpost Evidence Engine, Shelter Design Studio, Kolam AI, Signalpost Workspace and OnionSure Quality). See [`PORTFOLIO_DEPLOYMENT_REPORT.md`](PORTFOLIO_DEPLOYMENT_REPORT.md) for the current 12-LIVE / 4-BLOCKED / 2-NOT-DEPLOYABLE classification.
 
 Scope: the supplied GitHub repositories, the supplied Render URLs, the AIGuard deployment URLs documented in the `trident` README, and the existing portfolio dataset. The audit used repository README files and source trees, `render.yaml` files, frontend JavaScript bundles, rendered HTML titles, health endpoints, OpenAPI/Swagger documentation and direct browser inspection. A deployment was linked only when the deployed application identity and behaviour matched the repository implementation. Similar hostnames or project names were not treated as sufficient evidence.
 
