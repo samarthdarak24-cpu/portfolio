@@ -955,14 +955,15 @@
       ],
       "links": {
         "github": "https://github.com/samarthdarak24-cpu/verify-ai-blockchain-cp",
-        "live": "https://wbapp-yomcbkirgcfjfqjlogn0zu.apps.workbuddy.host/?sharecode=LCT75ZYPVH",
+        "live": "https://prooftrace-web.onrender.com",
         "docs": "https://github.com/samarthdarak24-cpu/verify-ai-blockchain-cp/blob/main/README.md"
       },
       "screenshots": [],
       "highlights": [
         "Files never leave the browser",
         "Real Solidity registry on Hardhat and Sepolia",
-        "Public read-only verifier is live"
+        "Public read-only verifier is live",
+        "Live deployment verified"
       ],
       "deploymentStatus": "verified"
     },
@@ -1219,7 +1220,7 @@
       ],
       "links": {
         "github": "https://github.com/samarthdarak24-cpu/company-inteligence-platform",
-        "live": "https://wbapp-bj2a40qdx0j4wl0n1vfeqv.apps.workbuddy.host/?sharecode=INXH5UIV4Q",
+        "live": "https://signalpost-workspace.onrender.com",
         "docs": "https://github.com/samarthdarak24-cpu/company-inteligence-platform/blob/main/README.md"
       },
       "screenshots": [],
@@ -1487,10 +1488,10 @@
       ],
       "links": {
         "github": "https://github.com/samarthdarak24-cpu/document-verification",
-        "live": "https://wbapp-u9vrhdddv8cl974dz3mpey.apps.workbuddy.host/?sharecode=G7UF5IRB5O",
+        "live": "https://docutrace-jf7q.onrender.com",
         "docs": "https://github.com/samarthdarak24-cpu/document-verification/blob/main/README.md",
-        "apiDocs": "https://wbapp-u9vrhdddv8cl974dz3mpey.apps.workbuddy.host/docs?sharecode=G7UF5IRB5O",
-        "health": "https://wbapp-u9vrhdddv8cl974dz3mpey.apps.workbuddy.host/api/health?sharecode=G7UF5IRB5O"
+        "apiDocs": "https://docutrace-jf7q.onrender.com/docs",
+        "health": "https://docutrace-jf7q.onrender.com/api/health"
       },
       "screenshots": [],
       "highlights": [
@@ -1621,7 +1622,7 @@
       ],
       "links": {
         "github": "https://github.com/samarthdarak24-cpu/Signalpost-Build-An-Agent-That-Finds-Company-Information",
-        "live": "https://wbapp-rrace5gykvipi0fvdlcj8e.apps.workbuddy.host/?sharecode=QVWUD7ZZAE",
+        "live": "https://signalpost-evidence-engine.onrender.com",
         "docs": "https://github.com/samarthdarak24-cpu/Signalpost-Build-An-Agent-That-Finds-Company-Information/blob/main/README.md"
       },
       "screenshots": [],
@@ -2011,7 +2012,7 @@
       ],
       "links": {
         "github": "https://github.com/samarthdarak24-cpu/1st-problem",
-        "live": "https://wbapp-kmujmazoi5rrizcs0opsu2.apps.workbuddy.host/?sharecode=ZTT24NFX2N",
+        "live": "https://onionsure-quality.onrender.com",
         "docs": "https://github.com/samarthdarak24-cpu/1st-problem/blob/main/onionsure-quality/README.md"
       },
       "screenshots": [
@@ -2156,7 +2157,7 @@
       ],
       "links": {
         "github": "https://github.com/samarthdarak24-cpu/1clg-kolam",
-        "live": "https://wbapp-o9f1dmb1zzgt2vrdsf4cz7.apps.workbuddy.host/?sharecode=WBZ7U2UGJX",
+        "live": "https://kolam-ai-gt73.onrender.com",
         "docs": "https://github.com/samarthdarak24-cpu/1clg-kolam/blob/main/KOLAM_AI_RESEARCH_DOCUMENTATION.md"
       },
       "screenshots": [],
@@ -2298,7 +2299,7 @@
       ],
       "links": {
         "github": "https://github.com/samarthdarak24-cpu/second-problem-statement",
-        "live": "https://wbapp-cnborgum0ljjlegdowzai3.apps.workbuddy.host/?sharecode=EI65ZDM2KE",
+        "live": "https://second-problem-statement-2.onrender.com",
         "docs": "https://github.com/samarthdarak24-cpu/second-problem-statement/blob/main/README.md"
       },
       "screenshots": [],
