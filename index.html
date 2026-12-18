@@ -10,15 +10,13 @@
     <meta property="og:description" content="Web, full-stack and AI projects by Samarth Darak, VIT Pune. Open to work.">
     <meta property="og:type" content="website">
     <meta property="og:image" content="image.png">
-    <meta name="theme-color" content="#5b3cf5">
+    <meta name="theme-color" content="#0d0d13">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' fill='white' stroke='%235b3cf5' stroke-width='6'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' text-anchor='middle' fill='%23121212'%3ESD%3C/text%3E%3C/svg%3E">
 
     <script>
         (function () {
-            var t = null;
-            try { t = localStorage.getItem("theme"); } catch (e) {}
-            if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-            document.documentElement.setAttribute("data-theme", t);
+            // Always open the site in the dark look (the theme button still toggles while browsing).
+            document.documentElement.setAttribute("data-theme", "dark");
         })();
     </script>
 
@@ -778,7 +776,11 @@
         document.addEventListener("keydown", e => { if (e.key === "Escape") closeResumeModal(); });
 
         const themeBtn = $(".theme-btn");
-        function setTheme(t) { document.documentElement.setAttribute("data-theme", t); try { localStorage.setItem("theme", t); } catch (e) {} }
+        function setTheme(t) {
+            document.documentElement.setAttribute("data-theme", t);
+            var m = document.querySelector('meta[name="theme-color"]');
+            if (m) m.setAttribute("content", t === "dark" ? "#0d0d13" : "#ffffff");
+        }
         themeBtn.addEventListener("click", e => {
             const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
             if (!document.startViewTransition || reduceMotion) { setTheme(next); return; }
