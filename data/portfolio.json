@@ -1,5 +1,316 @@
 {
-  "projects": [],
+  "projects": [
+    {
+      "id": "trident",
+      "title": "Trident",
+      "category": "web",
+      "tech": [
+        "Next.js",
+        "React",
+        "TypeScript"
+      ],
+      "points": [
+        "Web platform",
+        "Agent system"
+      ],
+      "githubUrl": "https://github.com/samarthdarak24-cpu/trident",
+      "liveUrl": ""
+    },
+    {
+      "id": "edi-sem-project",
+      "title": "EDI Semester Project",
+      "category": "web",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "points": [
+        "Educational project",
+        "Semester requirement"
+      ],
+      "githubUrl": "https://github.com/samarthdarak24-cpu/edi-sem-project",
+      "liveUrl": ""
+    },
+    {
+      "id": "we-duo",
+      "title": "WeDuo",
+      "category": "web",
+      "tech": [
+        "React",
+        "Node.js",
+        "Express"
+      ],
+      "points": [
+        "Full-stack application",
+        "Real-time features"
+      ],
+      "githubUrl": "https://github.com/samarthdarak24-cpu/we-duo",
+      "liveUrl": ""
+    },
+    {
+      "id": "mobile-app",
+      "title": "Mobile App",
+      "category": "web",
+      "tech": [
+        "React Native",
+        "Flutter"
+      ],
+      "points": [
+        "Mobile application",
+        "Cross-platform"
+      ],
+      "githubUrl": "https://github.com/samarthdarak24-cpu/mobile-app",
+      "liveUrl": ""
+    },
+    {
+      "id": "jwelleryfit",
+      "title": "JewelFit",
+      "category": "web",
+      "tech": [
+        "React",
+        "Three.js",
+        "Tailwind CSS"
+      ],
+      "points": [
+        "Virtual try-on",
+        "3D rendering"
+      ],
+      "githubUrl": "https://github.com/samarthdarak24-cpu/jwelleryfit",
+      "liveUrl": ""
+    },
+    {
+      "id": "snackshield",
+      "title": "SnackShield",
+      "category": "web",
+      "tech": [
+        "React",
+        "Node.js",
+        "MongoDB"
+      ],
+      "points": [
+        "Anti-counterfeit",
+        "Supply chain"
+      ],
+      "githubUrl": "https://github.com/samarthdarak24-cpu/snackshield",
+      "liveUrl": ""
+    },
+    {
+      "id": "verify-ai-blockchain-cp",
+      "title": "AI-Blockchain Verification",
+      "category": "ai",
+      "tech": [
+        "AI",
+        "Blockchain",
+        "Smart Contracts"
+      ],
+      "points": [
+        "Verification system",
+        "Decentralized"
+      ],
+      "githubUrl": "https://github.com/samarthdarak24-cpu/verify-ai-blockchain-cp",
+      "liveUrl": ""
+    },
+    {
+      "id": "codex48",
+      "title": "Codex48",
+      "category": "ai",
+      "tech": [
+        "GPT-4",
+        "LangChain"
+      ],
+      "points": [
+        "AI assistant",
+        "Code generation"
+      ],
+      "githubUrl": "https://github.com/samarthdarak24-cpu/codex48",
+      "liveUrl": ""
+    },
+    {
+      "id": "company-intelligence-platform",
+      "title": "Company Intelligence Platform",
+      "category": "ai",
+      "tech": [
+        "NLP",
+        "Data Mining"
+      ],
+      "points": [
+        "Business intelligence",
+        "Company analysis"
+      ],
+      "githubUrl": "https://github.com/samarthdarak24-cpu/company-intelligence-platform",
+      "liveUrl": ""
+    },
+    {
+      "id": "ai-blockchain-verification",
+      "title": "AI-Blockchain Verification",
+      "category": "ai",
+      "tech": [
+        "Solidity",
+        "Ethereum"
+      ],
+      "points": [
+        "Verification",
+        "Smart contracts"
+      ],
+      "githubUrl": "https://github.com/samarthdarak24-cpu/verify-ai-blockchain-cp",
+      "liveUrl": ""
+    },
+    {
+      "id": "energy-simulation",
+      "title": "Energy Simulation",
+      "category": "backend",
+      "tech": [
+        "Python",
+        "Flask",
+        "NumPy"
+      ],
+      "points": [
+        "Simulation model",
+        "Energy optimization"
+      ],
+      "githubUrl": "https://github.com/samarthdarak24-cpu/energy-simulation",
+      "liveUrl": ""
+    },
+    {
+      "id": "document-verification",
+      "title": "Document Verification",
+      "category": "backend",
+      "tech": [
+        "Python",
+        "OpenCV"
+      ],
+      "points": [
+        "Document analysis",
+        "OTP verification"
+      ],
+      "githubUrl": "https://github.com/samarthdarak24-cpu/document-verification",
+      "liveUrl": ""
+    },
+    {
+      "id": "signalpost-build-agent",
+      "title": "Signalpost Build Agent",
+      "category": "backend",
+      "tech": [
+        "Python",
+        "NLP"
+      ],
+      "points": [
+        "Agent system",
+        "Company information"
+      ],
+      "githubUrl": "https://github.com/samarthdarak24-cpu/Signalpost-Build-An-Agent-That-Finds-Company-Information",
+      "liveUrl": ""
+    },
+    {
+      "id": "heirlooms",
+      "title": "Heirlooms",
+      "category": "backend",
+      "tech": [
+        "Node.js",
+        "SQL"
+      ],
+      "points": [
+        "Digital succession",
+        "Estate planning"
+      ],
+      "githubUrl": "https://github.com/samarthdarak24-cpu/heirlooms",
+      "liveUrl": ""
+    },
+    {
+      "id": "bit-ans-build-2nd",
+      "title": "Bit-ans Build 2nd",
+      "category": "backend",
+      "tech": [
+        "Go",
+        "PostgreSQL"
+      ],
+      "points": [
+        "Build system",
+        "CI/CD"
+      ],
+      "githubUrl": "https://github.com/samarthdarak24-cpu/bit-ans-build-2nd",
+      "liveUrl": ""
+    },
+    {
+      "id": "1stsolo-hackathon",
+      "title": "1st Solo Hackathon",
+      "category": "hackathon",
+      "tech": [
+        "React",
+        "Node.js"
+      ],
+      "points": [
+        "Hackathon project",
+        "First place"
+      ],
+      "githubUrl": "https://github.com/samarthdarak24-cpu/1stsolo-hackathon",
+      "liveUrl": ""
+    },
+    {
+      "id": "1st-problem",
+      "title": "1st Problem",
+      "category": "hackathon",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JS"
+      ],
+      "points": [
+        "Hackathon solution",
+        "Problem solving"
+      ],
+      "githubUrl": "https://github.com/samarthdarak24-cpu/1st-problem",
+      "liveUrl": ""
+    },
+    {
+      "id": "1clg-kolam",
+      "title": "1clg Kolam",
+      "category": "hackathon",
+      "tech": [
+        "HTML",
+        "CSS",
+        "JS"
+      ],
+      "points": [
+        "Traditional art",
+        "Digital recreation"
+      ],
+      "githubUrl": "https://github.com/samarthdarak24-cpu/1clg-kolam",
+      "liveUrl": ""
+    },
+    {
+      "id": "second-problem-statement",
+      "title": "Second Problem Statement",
+      "category": "hackathon",
+      "tech": [
+        "Python",
+        "React"
+      ],
+      "points": [
+        "Hackathon project",
+        "Team solution"
+      ],
+      "githubUrl": "https://github.com/samarthdarak24-cpu/second-problem-statement",
+      "liveUrl": ""
+    },
+    {
+      "id": "razorpay",
+      "title": "Razorpay Integration",
+      "category": "hackathon",
+      "tech": [
+        "React",
+        "Node.js",
+        "Payment Gateway"
+      ],
+      "points": [
+        "Payment integration",
+        "E-commerce"
+      ],
+      "githubUrl": "https://github.com/samarthdarak24-cpu/Razorpay",
+      "liveUrl": ""
+    }
+  ],
   "certificates": [
     {
       "id": "best-paper-presentation-award",
@@ -101,5 +412,5 @@
       "credentialUrl": "https://github.com/samarthdarak24-cpu/Farmlink"
     }
   ],
-  "updatedAt": "2026-12-18T09:11:58.273Z"
+  "updatedAt": "2026-12-18T09:19:27.134Z"
 }
