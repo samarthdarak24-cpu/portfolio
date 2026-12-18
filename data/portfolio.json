@@ -139,14 +139,23 @@
       "links": {
         "github": "https://github.com/samarthdarak24-cpu/trident",
         "live": "https://aiguard-web-gw5v.onrender.com",
-        "docs": "https://github.com/samarthdarak24-cpu/trident/blob/master/README.md"
+        "docs": "https://github.com/samarthdarak24-cpu/trident/blob/master/README.md",
+        "api": "https://aiguard-api-6f3i.onrender.com",
+        "apiDocs": "https://aiguard-api-6f3i.onrender.com/api/docs",
+        "health": "https://aiguard-api-6f3i.onrender.com/api/v1/system/health"
       },
-      "screenshots": [],
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/samarthdarak24-cpu/trident/master/docs/assets/aiguard-demo-thumbnail.jpg",
+          "alt": "AIGuard hackathon demonstration thumbnail from the repository"
+        }
+      ],
       "highlights": [
         "Fail-closed ALLOW / DENY / REQUIRE_APPROVAL gateway",
         "Hash-chained tamper-evident audit logs",
         "Live Render deployment with health endpoint"
-      ]
+      ],
+      "deploymentStatus": "verified"
     },
     {
       "id": "edi-sem-project",
@@ -289,7 +298,8 @@
         "Explainable fair-price engine",
         "LSTM + XGBoost demand forecasting",
         "Multilingual voice-first PWA"
-      ]
+      ],
+      "deploymentStatus": "not-deployed"
     },
     {
       "id": "we-duo",
@@ -427,14 +437,16 @@
       "links": {
         "github": "https://github.com/samarthdarak24-cpu/we-duo",
         "live": "https://we-duo-65t8.onrender.com",
-        "docs": "https://github.com/samarthdarak24-cpu/we-duo/blob/master/README.md"
+        "docs": "https://github.com/samarthdarak24-cpu/we-duo/blob/master/README.md",
+        "health": "https://we-duo-65t8.onrender.com/api/v1/health/ready"
       },
       "screenshots": [],
       "highlights": [
         "3D damage hotspots on a real GLB model",
         "Evidence-cited AI investigations",
         "Live Render deployment verified"
-      ]
+      ],
+      "deploymentStatus": "verified"
     },
     {
       "id": "mobile-app",
@@ -553,7 +565,8 @@
         "Cross-platform Flutter UI",
         "Flashcard, quiz and result flow",
         "Provider-managed authentication"
-      ]
+      ],
+      "deploymentStatus": "not-deployed"
     },
     {
       "id": "jwelleryfit",
@@ -678,7 +691,8 @@
         "MediaPipe landmark tracking",
         "3D jewellery overlays with Three.js",
         "Preserved JewelFit product identity"
-      ]
+      ],
+      "deploymentStatus": "not-deployed"
     },
     {
       "id": "snackshield",
@@ -814,7 +828,8 @@
         "QR-based customer verification",
         "Solidity registry with Hardhat",
         "Four-role supply-chain workflow"
-      ]
+      ],
+      "deploymentStatus": "not-deployed"
     },
     {
       "id": "verify-ai-blockchain-cp",
@@ -948,7 +963,8 @@
         "Files never leave the browser",
         "Real Solidity registry on Hardhat and Sepolia",
         "Public read-only verifier is live"
-      ]
+      ],
+      "deploymentStatus": "verified"
     },
     {
       "id": "codex48",
@@ -1076,14 +1092,18 @@
       "links": {
         "github": "https://github.com/samarthdarak24-cpu/codex48",
         "live": "https://precedent-web.onrender.com",
-        "docs": "https://github.com/samarthdarak24-cpu/codex48/blob/main/README.md"
+        "docs": "https://github.com/samarthdarak24-cpu/codex48/blob/main/README.md",
+        "api": "https://precedent-api-sny7.onrender.com",
+        "apiDocs": "https://precedent-api-sny7.onrender.com/docs",
+        "health": "https://precedent-api-sny7.onrender.com/health"
       },
       "screenshots": [],
       "highlights": [
         "Cited evidence for every finding",
         "Version-based approvals and expiring exceptions",
         "Live Render deployment verified"
-      ]
+      ],
+      "deploymentStatus": "verified"
     },
     {
       "id": "company-intelligence-platform",
@@ -1207,124 +1227,8 @@
         "Source-linked facts and evidence drawer",
         "Company comparison and change history",
         "Corrected repository link in portfolio data"
-      ]
-    },
-    {
-      "id": "ai-blockchain-verification",
-      "name": "ProofTrace — Web3 Flow",
-      "subtitle": "Sepolia and MetaMask provenance verification",
-      "category": "ai",
-      "tagline": "The same ProofTrace registry, shown through its public wallet workflow.",
-      "description": "This second portfolio entry documents the Web3 mode of the ProofTrace repository: a static frontend connected directly to the Sepolia testnet contract, where MetaMask signs registration transactions and any visitor can verify a file's hash without an application backend.",
-      "problem": "A browser-only verifier needs to prove file provenance without relying on a server-held wallet or private API.",
-      "solution": "Use a public EVM testnet contract and wallet-signed transactions, with the frontend hashing files locally and reading contract state directly through Ethers.js.",
-      "users": "Creators with a Web3 wallet and public verifiers.",
-      "useCase": "A creator connects MetaMask, switches to Sepolia, registers a file hash and shares the record; a verifier checks the same file in the public build.",
-      "features": [
-        {
-          "title": "MetaMask connection",
-          "detail": "EIP-1193 wallet connection with Sepolia network switching."
-        },
-        {
-          "title": "Direct contract reads",
-          "detail": "The public build reads register, getRecord, getRecords and getStats without an API."
-        },
-        {
-          "title": "Wallet-signed registration",
-          "detail": "Transactions are approved in MetaMask and appear on Sepolia Etherscan."
-        },
-        {
-          "title": "Local hashing",
-          "detail": "Web Crypto SHA-256 keeps the original file on the device."
-        },
-        {
-          "title": "On-chain verification",
-          "detail": "A re-hashed file is compared with the stored fingerprint."
-        }
       ],
-      "techStack": {
-        "frontend": [
-          "React 19",
-          "TypeScript",
-          "Vite",
-          "Custom CSS"
-        ],
-        "backend": [],
-        "languages": [
-          "TypeScript",
-          "Solidity"
-        ],
-        "database": [
-          "Sepolia contract state"
-        ],
-        "aiMl": [],
-        "apis": [
-          "MetaMask EIP-1193",
-          "Sepolia RPC",
-          "Ethers.js v6"
-        ],
-        "tools": [
-          "Hardhat 3",
-          "Vite public mode"
-        ],
-        "deployment": [
-          "Static public verifier",
-          "Sepolia testnet"
-        ]
-      },
-      "architecture": {
-        "components": [
-          {
-            "name": "Static frontend",
-            "role": "Public verifier UI with Web3 panel."
-          },
-          {
-            "name": "Web Crypto",
-            "role": "Hashes the selected file in the browser."
-          },
-          {
-            "name": "MetaMask",
-            "role": "Signs registration transactions on Sepolia."
-          },
-          {
-            "name": "Solidity registry",
-            "role": "Stores fingerprints and provenance metadata on chain."
-          },
-          {
-            "name": "Sepolia Etherscan",
-            "role": "Public record of transactions and contract state."
-          }
-        ],
-        "flow": [
-          "Creator",
-          "Static verifier UI",
-          "Browser SHA-256",
-          "MetaMask approval",
-          "Sepolia contract",
-          "Public record",
-          "Verifier",
-          "Hash comparison"
-        ],
-        "explanation": "This is the no-backend mode of ProofTrace. The wallet is the signing boundary and the public chain is the source of truth; the original file is never uploaded."
-      },
-      "howItWorks": [
-        "Open the public verifier and connect MetaMask.",
-        "Switch the wallet to Sepolia and enter the registry contract address.",
-        "Select a file; the browser computes its SHA-256 fingerprint.",
-        "Approve the registration transaction in MetaMask.",
-        "Any verifier can select the same file and read the matching on-chain record."
-      ],
-      "links": {
-        "github": "https://github.com/samarthdarak24-cpu/verify-ai-blockchain-cp",
-        "live": "https://wbapp-yomcbkirgcfjfqjlogn0zu.apps.workbuddy.host/?sharecode=LCT75ZYPVH",
-        "docs": "https://github.com/samarthdarak24-cpu/verify-ai-blockchain-cp/blob/main/README.md"
-      },
-      "screenshots": [],
-      "highlights": [
-        "Wallet-signed Sepolia registration",
-        "No-backend public verifier",
-        "Duplicate repository entry documented honestly"
-      ]
+      "deploymentStatus": "not-deployed"
     },
     {
       "id": "energy-simulation",
@@ -1332,7 +1236,7 @@
       "subtitle": "Self-healing microgrid digital twin",
       "category": "ai",
       "tagline": "Predict imbalance, reallocate assets, verify critical-load recovery.",
-      "description": "GridHeal is a predictive microgrid digital twin. Its interface presents a recovery lab for energy imbalances: the system predicts faults or shortages, autonomously reallocates available assets and verifies that critical loads recover. The repository contains a React/Vite frontend, an optional FastAPI backend and tests.",
+      "description": "GridHeal is a full-stack microgrid digital twin. The deployed frontend runs the recovery lab interface and connects to the GridHeal API for telemetry, simulation and WebSocket updates. The same repository also ships a local-mode frontend build; both deployments show the same product and are documented as one project.",
       "problem": "Microgrid operators need to anticipate imbalance and prove that critical loads recover, rather than reacting after a failure.",
       "solution": "A digital-twin interface that combines prediction, autonomous reallocation and verified recovery reporting in one workflow.",
       "users": "Microgrid operators, energy researchers and demonstrators of resilient power systems.",
@@ -1397,7 +1301,9 @@
           "tsx"
         ],
         "deployment": [
-          "Local Vite and FastAPI run; deployment guide uses placeholder URLs only"
+          "Render static frontend",
+          "Render Python / FastAPI backend",
+          "Same-repo local-mode frontend build"
         ]
       },
       "architecture": {
@@ -1443,15 +1349,19 @@
       ],
       "links": {
         "github": "https://github.com/samarthdarak24-cpu/energy-simulation",
-        "live": "",
-        "docs": "https://github.com/samarthdarak24-cpu/energy-simulation/blob/main/README.md"
+        "live": "https://gridheal-frontend.onrender.com",
+        "docs": "https://github.com/samarthdarak24-cpu/energy-simulation/blob/main/README.md",
+        "alternateLive": "https://energy-simulation.onrender.com",
+        "api": "https://simulation-energy.onrender.com",
+        "apiDocs": "https://simulation-energy.onrender.com/docs"
       },
       "screenshots": [],
       "highlights": [
         "Predictive self-healing workflow",
         "Digital-twin recovery lab UI",
         "React frontend with optional FastAPI backend"
-      ]
+      ],
+      "deploymentStatus": "verified"
     },
     {
       "id": "document-verification",
@@ -1584,7 +1494,8 @@
         "14 algorithms implemented from first principles",
         "Explainable validation and duplicate verdicts",
         "309 backend tests documented"
-      ]
+      ],
+      "deploymentStatus": "not-deployed"
     },
     {
       "id": "signalpost-build-agent",
@@ -1714,7 +1625,8 @@
         "Proof-of-ownership gate",
         "Evidence quote on every fact",
         "Delta log with change detection"
-      ]
+      ],
+      "deploymentStatus": "not-deployed"
     },
     {
       "id": "heirlooms",
@@ -1722,7 +1634,7 @@
       "subtitle": "Trust-minimised digital succession protocol",
       "category": "backend",
       "tagline": "Three approvals from one organisation are not three independent witnesses.",
-      "description": "Heirloom is a digital succession protocol that releases encrypted assets to a chosen beneficiary only after independent evidence, key thresholds, cooling periods and veto checks are satisfied. Security decisions live in one canonical protocol package that the API, worker, readiness view and contracts all reuse.",
+      "description": "Heirloom is a digital succession protocol that releases encrypted assets only after independent evidence, key thresholds, cooling periods and veto checks are satisfied. The repository bit-ans-build-2nd contains the same implementation and is documented as a duplicate rather than shown as a second portfolio card.",
       "problem": "Counting approvals without checking source independence lets one compromised organisation appear to satisfy a multi-party recovery policy.",
       "solution": "Group evidence by independence domain, split keys with Shamir secret sharing, seal shares to guardian public keys and gate release behind a single canonical protocol function.",
       "users": "Individuals planning digital succession and teams evaluating recovery protocols.",
@@ -1847,127 +1759,8 @@
         "Evidence diversity over raw approval counts",
         "Shamir threshold key splitting",
         "Single canonical security decision point"
-      ]
-    },
-    {
-      "id": "bit-ans-build-2nd",
-      "name": "Heirloom — Protocol Console",
-      "subtitle": "Web console and verification harness for Heirloom",
-      "category": "web",
-      "tagline": "Browser-side encryption with a protocol-driven recovery console.",
-      "description": "This portfolio entry documents the web-console aspect of the Heirloom repository. The same codebase provides the Next.js interface, NestJS API, worker and verification scripts that expose the succession protocol to guardians and beneficiaries. It is a second entry for the same verified repository, not a separate product.",
-      "problem": "A recovery protocol needs an interface that cannot skip a gate or show a decision different from the backend's decision.",
-      "solution": "Render the protocol's answers directly in the web console and let verification scripts compare the browser, API and contract views.",
-      "users": "Guardians, beneficiaries and protocol evaluators.",
-      "useCase": "A guardian opens the console, sees why a case is blocked, and the browser recomputes the audit chain to confirm the server's answer.",
-      "features": [
-        {
-          "title": "Browser encryption",
-          "detail": "The Next.js client encrypts assets locally and never exposes plaintext to the server."
-        },
-        {
-          "title": "Readable blocking reasons",
-          "detail": "The readiness view presents findings rather than a naked score."
-        },
-        {
-          "title": "Shared protocol package",
-          "detail": "UI and API derive decisions from the same pure engine."
-        },
-        {
-          "title": "Audit chain verification",
-          "detail": "The browser recomputes audit rows and compares them with the API."
-        },
-        {
-          "title": "Workspace scripts",
-          "detail": "pnpm scripts run dev, build, typecheck, tests and end-to-end claims."
-        }
       ],
-      "techStack": {
-        "frontend": [
-          "Next.js 16",
-          "React",
-          "TypeScript",
-          "Browser Web Crypto"
-        ],
-        "backend": [
-          "NestJS",
-          "FastAPI",
-          "BullMQ"
-        ],
-        "languages": [
-          "TypeScript",
-          "Python"
-        ],
-        "database": [
-          "Prisma",
-          "PostgreSQL"
-        ],
-        "aiMl": [],
-        "apis": [
-          "REST API",
-          "Socket.IO"
-        ],
-        "tools": [
-          "pnpm",
-          "Foundry",
-          "Docker Compose"
-        ],
-        "deployment": [
-          "Local Docker stack; no verified public deployment"
-        ]
-      },
-      "architecture": {
-        "components": [
-          {
-            "name": "Next.js console",
-            "role": "Guardian and beneficiary interface with local encryption."
-          },
-          {
-            "name": "API",
-            "role": "HTTP surface of the canonical protocol engine."
-          },
-          {
-            "name": "Protocol engine",
-            "role": "Single source of security decisions."
-          },
-          {
-            "name": "Worker",
-            "role": "Time-based transitions and chain anchoring."
-          },
-          {
-            "name": "Verification scripts",
-            "role": "End-to-end claims and single-trust-root experiment."
-          }
-        ],
-        "flow": [
-          "Guardian / Beneficiary",
-          "Next.js console",
-          "NestJS API",
-          "Protocol engine",
-          "Worker + audit chain",
-          "Readiness view",
-          "User interface"
-        ],
-        "explanation": "The console is a projection of the protocol engine, not an independent decision maker. That is why a blocked case cannot be advanced from the UI."
-      },
-      "howItWorks": [
-        "A user opens the console and authenticates in the demo environment.",
-        "The API asks the protocol engine for the current case state and blocking reasons.",
-        "The UI renders those reasons and recomputes audit rows in the browser.",
-        "Time-based transitions are handled by the worker.",
-        "A case advances only when the protocol gate agrees."
-      ],
-      "links": {
-        "github": "https://github.com/samarthdarak24-cpu/bit-ans-build-2nd",
-        "live": "",
-        "docs": "https://github.com/samarthdarak24-cpu/bit-ans-build-2nd/blob/master/README.md"
-      },
-      "screenshots": [],
-      "highlights": [
-        "Browser-side encryption",
-        "Protocol-derived readiness view",
-        "Duplicate repository entry documented honestly"
-      ]
+      "deploymentStatus": "not-deployed"
     },
     {
       "id": "1stsolo-hackathon",
@@ -2091,7 +1884,8 @@
         "Ranked AI matches with evidence",
         "Verified return with QR handover",
         "Live Render demo verified"
-      ]
+      ],
+      "deploymentStatus": "verified"
     },
     {
       "id": "1st-problem",
@@ -2215,12 +2009,22 @@
         "live": "",
         "docs": "https://github.com/samarthdarak24-cpu/1st-problem/blob/main/onionsure-quality/README.md"
       },
-      "screenshots": [],
+      "screenshots": [
+        {
+          "url": "https://raw.githubusercontent.com/samarthdarak24-cpu/1st-problem/main/2b49945c-973b-487e-9b2a-2bbf08c40dda.png",
+          "alt": "OnionSure Quality interface screenshot from the repository"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/samarthdarak24-cpu/1st-problem/main/bright_boxes_test.jpg",
+          "alt": "OnionSure detection test image from the repository"
+        }
+      ],
       "highlights": [
         "YOLOv8 onion detection",
         "Five-class quality grading",
         "Camera-to-JSON procurement flow"
-      ]
+      ],
+      "deploymentStatus": "not-deployed"
     },
     {
       "id": "1clg-kolam",
@@ -2354,7 +2158,8 @@
         "Eulerian one-stroke validation",
         "Dot-lattice reconstruction",
         "Kolam genome and SVG chalk guide"
-      ]
+      ],
+      "deploymentStatus": "not-deployed"
     },
     {
       "id": "second-problem-statement",
@@ -2494,7 +2299,8 @@
         "Explainable climate-to-design pipeline",
         "Gated XGBoost surrogate",
         "Five-site Climate Response Lab"
-      ]
+      ],
+      "deploymentStatus": "not-deployed"
     },
     {
       "id": "razorpay",
@@ -2624,7 +2430,8 @@
         "Signed Razorpay payment verification",
         "Customer, seller and admin roles",
         "Complete catalog-to-invoice flow"
-      ]
+      ],
+      "deploymentStatus": "not-deployed"
     }
   ],
   "certificates": [
@@ -2728,5 +2535,5 @@
       "credentialUrl": "https://github.com/samarthdarak24-cpu/Farmlink"
     }
   ],
-  "updatedAt": "2026-12-18T09:54:24.012Z"
+  "updatedAt": "2026-12-18T10:21:47.287Z"
 }
