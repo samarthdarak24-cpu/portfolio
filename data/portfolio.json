@@ -409,6 +409,87 @@
   ],
   "certificates": [
     {
+      "id": "best-paper-presentation-award",
+      "title": "Best Paper Presentation Award",
+      "issuer": "Real-Time AR Jewelry Try-On System",
+      "date": "2026",
+      "description": "",
+      "image": "",
+      "credentialUrl": "https://github.com/samarthdarak24-cpu/virtuall-jwellery-"
+    },
+    {
+      "id": "coursera-jpg1",
+      "title": "Professional Certificate",
+      "issuer": "Coursera",
+      "date": "2026",
+      "description": "Completed professional coursework",
+      "credentialUrl": "https://wecodecoders.in/verify/CX48-N9C878",
+      "image": ""
+    },
+    {
+      "id": "coursera-jpg2",
+      "title": "Professional Certificate",
+      "issuer": "Coursera",
+      "date": "2026",
+      "description": "Completed professional coursework",
+      "credentialUrl": "",
+      "image": ""
+    },
+    {
+      "id": "coursera-jpg3",
+      "title": "Research Publication",
+      "issuer": "VIT Pune",
+      "date": "2026",
+      "description": "Published research paper",
+      "credentialUrl": "https://ictactjournals.in/IJIVP/ArticleDetails?id=23704",
+      "image": ""
+    },
+    {
+      "id": "coursera-pdf1",
+      "title": "Coursera Certificate",
+      "issuer": "Coursera",
+      "date": "2026",
+      "description": "Completed online course",
+      "credentialUrl": "",
+      "image": ""
+    },
+    {
+      "id": "coursera-pdf2",
+      "title": "Coursera Certificate",
+      "issuer": "Coursera",
+      "date": "2026",
+      "description": "Completed online course",
+      "credentialUrl": "",
+      "image": ""
+    },
+    {
+      "id": "ictact-paper",
+      "title": "Research Paper",
+      "issuer": "ICT Act Journals",
+      "date": "2026",
+      "description": "Published article",
+      "credentialUrl": "https://ictactjournals.in/IJIVP/ArticleDetails?id=23704",
+      "image": ""
+    },
+    {
+      "id": "research-publication-recognition",
+      "title": "Research Publication Recognition",
+      "issuer": "Dept. of Computer Engineering, VIT Pune",
+      "date": "2026",
+      "description": "",
+      "image": "",
+      "credentialUrl": "https://github.com/samarthdarak24-cpu/virtuall-jwellery-"
+    },
+    {
+      "id": "wecode-verify",
+      "title": "CodeVerifier Certificate",
+      "issuer": "WeCode Coders",
+      "date": "2026",
+      "description": "Verified certificate",
+      "credentialUrl": "https://wecodecoders.in/verify/CX48-N9C878",
+      "image": ""
+    },
+    {
       "id": "winner-isih-2026",
       "title": "Winner — ISIH 2026",
       "issuer": "VIT Pune",
@@ -425,25 +506,7 @@
       "description": "",
       "image": "",
       "credentialUrl": "https://github.com/samarthdarak24-cpu/Farmlink"
-    },
-    {
-      "id": "best-paper-presentation-award",
-      "title": "Best Paper Presentation Award",
-      "issuer": "Real-Time AR Jewelry Try-On System",
-      "date": "2026",
-      "description": "",
-      "image": "",
-      "credentialUrl": "https://github.com/samarthdarak24-cpu/virtuall-jwellery-"
-    },
-    {
-      "id": "research-publication-recognition",
-      "title": "Research Publication Recognition",
-      "issuer": "Dept. of Computer Engineering, VIT Pune",
-      "date": "2026",
-      "description": "",
-      "image": "",
-      "credentialUrl": "https://github.com/samarthdarak24-cpu/virtuall-jwellery-"
     }
   ],
-  "updatedAt": "2026-12-18T07:57:35.514Z"
+  "updatedAt": "2026-12-18T08:24:01.913Z"
 }
