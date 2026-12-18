@@ -347,6 +347,9 @@
         .project:hover .p-title a { color: var(--accent); }
         /* Home page shows only the first 3 projects (static fallback included); the full list lives on projects.html */
         #projects .projects-grid > .project:nth-child(n+4) { display: none; }
+        /* Home page shows only the first 3 certificates; the full list lives on certificates.html */
+        #certifications .certs-grid > .cert-card:nth-child(n+4),
+        #certifications .cert-list > .cert:nth-child(n+4) { display: none; }
 
         /* CERTIFICATES */
         .cert-list { border-top: 1px solid var(--line-2); }
@@ -512,7 +515,7 @@
                 <li><a href="#skills">Skills</a></li>
                 <li><a href="#experience">Leadership</a></li>
                 <li><a href="#projects">Projects</a></li>
-                <li><a href="#certifications">Certificates</a></li>
+                <li><a href="certificates.html">Certificates</a></li>
             </ul>
             <div class="nav-actions">
                 <button class="theme-btn" aria-label="Switch light or dark theme" title="Switch theme">
@@ -738,10 +741,15 @@
             <p class="section-desc" data-reveal="up">Certifications, hackathon wins, research recognition and best-paper honours — with credential links.</p>
 
             <div class="cert-list">
-                <a class="cert" data-reveal="up" href="https://github.com/samarthdarak24-cpu/virtuall-jwellery-" target="_blank" rel="noopener"><span class="c-num"></span><span class="c-name">Winner — ISIH 2026</span><span class="c-issuer">VIT Pune · 2026</span><i class="fas fa-arrow-right"></i></a>
-                <a class="cert" data-reveal="up" href="https://github.com/samarthdarak24-cpu/Farmlink" target="_blank" rel="noopener"><span class="c-num"></span><span class="c-name">Winner — MVPM Heera Hackathon</span><span class="c-issuer">Heera Software Startup Hackathon · 2025</span><i class="fas fa-arrow-right"></i></a>
-                <a class="cert" data-reveal="up" href="https://github.com/samarthdarak24-cpu/virtuall-jwellery-" target="_blank" rel="noopener"><span class="c-num"></span><span class="c-name">Best Paper Presentation Award</span><span class="c-issuer">Real-Time AR Jewelry Try-On System · 2026</span><i class="fas fa-arrow-right"></i></a>
-                <a class="cert" data-reveal="up" href="https://github.com/samarthdarak24-cpu/virtuall-jwellery-" target="_blank" rel="noopener"><span class="c-num"></span><span class="c-name">Research Publication Recognition</span><span class="c-issuer">Dept. of Computer Engineering, VIT Pune · 2026</span><i class="fas fa-arrow-right"></i></a>
+                <a class="cert" data-reveal="up" href="certificates.html"><span class="c-num"></span><span class="c-name">Best Paper Award</span><span class="c-issuer">ICETCISM 2026 · 2026</span><i class="fas fa-arrow-right"></i></a>
+                <a class="cert" data-reveal="up" href="certificates.html"><span class="c-num"></span><span class="c-name">Startup Connect Coordinator</span><span class="c-issuer">E-Cell, VIT Pune · 2025–26</span><i class="fas fa-arrow-right"></i></a>
+                <a class="cert" data-reveal="up" href="certificates.html"><span class="c-num"></span><span class="c-name">Winner — Internal Smart India Hackathon 2026</span><span class="c-issuer">VIT Pune · 2026</span><i class="fas fa-arrow-right"></i></a>
+                <a class="cert" data-reveal="up" href="certificates.html"><span class="c-num"></span><span class="c-name">Research Publication</span><span class="c-issuer">ICT Act Journals · 2026</span><i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <div class="projects-more" data-reveal="up">
+                <a href="certificates.html" class="btn btn-solid">View All Certificates <span id="allCertificatesCount">(18)</span> <i class="fas fa-arrow-right"></i></a>
+                <small>Or click any certificate above to open the full certificates page.</small>
             </div>
         </div>
     </section>
@@ -1391,7 +1399,11 @@
                         // Home page shows only the first 3 featured projects; all projects live on projects.html
                         renderProjects(data.projects.slice(0, 3));
                     }
-                    if (Array.isArray(data.certificates)) renderCertificates(data.certificates);
+                    if (Array.isArray(data.certificates)) {
+                        const certCountEl = $("#allCertificatesCount");
+                        if (certCountEl) certCountEl.textContent = "(" + data.certificates.length + ")";
+                        renderCertificates(data.certificates);
+                    }
                 })
                 .catch(() => { /* keep the static fallback content */ });
         })();

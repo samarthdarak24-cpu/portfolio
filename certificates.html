@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificates | Samarth Darak</title>
+    <meta name="description" content="Verified certificates, awards and research recognition earned by Samarth Darak.">
+    <meta name="author" content="Samarth Darak">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' fill='white' stroke='%235b3cf5' stroke-width='6'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' text-anchor='middle' fill='%23121212'%3ESD%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --accent: #5b3cf5;
+            --accent-soft: #efebff;
+            --on-accent: #ffffff;
+            --ink: #121212;
+            --ink-2: #333640;
+            --muted: #666b78;
+            --line: #ececf1;
+            --line-2: #e3e3ea;
+            --bg: #ffffff;
+            --bg-alt: #f8f8fb;
+            --card: #ffffff;
+            --nav-bg: rgba(255,255,255,.88);
+            --shadow: 18,18,40;
+            --ease: cubic-bezier(.2,.65,.3,1);
+            --bounce: cubic-bezier(.34,1.56,.64,1);
+            color-scheme: light;
+        }
+        :root[data-theme="dark"] {
+            --accent: #7c63ff;
+            --accent-soft: rgba(124,99,255,.14);
+            --ink: #f2f2f7;
+            --ink-2: #d4d5de;
+            --muted: #9fa2b2;
+            --line: #262634;
+            --line-2: #2d2d3d;
+            --bg: #0d0d13;
+            --bg-alt: #13131b;
+            --card: #181822;
+            --nav-bg: rgba(13,13,19,.85);
+            --shadow: 0,0,0;
+            color-scheme: dark;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { min-height: 100vh; display: flex; flex-direction: column; font-family: 'Inter','Segoe UI',sans-serif; color: var(--ink); background: var(--bg); line-height: 1.65; overflow-x: hidden; transition: background-color .4s, color .4s; }
+        main { flex: 1; }
+        h1, h2, h3, .logo { font-family: 'Poppins',sans-serif; line-height: 1.2; }
+        a { color: inherit; }
+        img { display: block; max-width: 100%; }
+        ::selection { background: var(--accent); color: var(--on-accent); }
+        .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 13px 22px; font: 600 .94rem 'Inter',sans-serif; border: 2px solid var(--accent); border-radius: 2px; text-decoration: none; cursor: pointer; background: transparent; color: var(--accent); transition: background .3s, color .3s, transform .3s; }
+        .btn:hover { background: var(--accent); color: var(--on-accent); transform: translateY(-2px); }
+        .btn-solid { background: var(--accent); color: var(--on-accent); }
+        .btn-solid:hover { background: transparent; color: var(--accent); }
+        .btn-sm { padding: 9px 15px; font-size: .84rem; }
+
+        .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 18px 0; background: var(--nav-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); transition: padding .3s, box-shadow .3s; }
+        .nav.scrolled { padding: 10px 0; box-shadow: 0 6px 30px rgba(var(--shadow),.08); }
+        .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+        .logo { display: grid; place-items: center; width: 52px; height: 52px; border: 3px solid var(--accent); font-size: 1.3rem; font-weight: 700; text-decoration: none; color: var(--ink); transition: background .3s, color .3s, transform .4s var(--bounce); }
+        .logo:hover { background: var(--accent); color: var(--on-accent); transform: rotate(-6deg) scale(1.04); }
+        .nav-links { display: flex; gap: 28px; list-style: none; }
+        .nav-links a { position: relative; text-decoration: none; font-weight: 500; color: var(--ink-2); transition: color .3s; }
+        .nav-links a::after { content: ''; position: absolute; left: 0; bottom: -6px; width: 100%; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: right; transition: transform .35s var(--ease); }
+        .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+        .nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); transform-origin: left; }
+        .nav-actions { display: flex; align-items: center; gap: 12px; }
+        .theme-btn { width: 44px; height: 44px; border: 1px solid var(--line-2); background: transparent; color: var(--ink); cursor: pointer; position: relative; overflow: hidden; font-size: 1rem; }
+        .theme-btn:hover { border-color: var(--accent); color: var(--accent); }
+        .theme-btn i { position: absolute; inset: 0; display: grid; place-items: center; transition: transform .5s var(--bounce), opacity .35s; }
+        .theme-btn .fa-sun { transform: translateY(120%) rotate(90deg); opacity: 0; }
+        [data-theme="dark"] .theme-btn .fa-moon { transform: translateY(-120%) rotate(-90deg); opacity: 0; }
+        [data-theme="dark"] .theme-btn .fa-sun { transform: none; opacity: 1; }
+        .hamburger { display: none; background: none; border: none; cursor: pointer; padding: 6px; }
+        .hamburger span { display: block; width: 26px; height: 2px; margin: 6px 0; background: var(--ink); transition: transform .35s, opacity .35s; }
+        .hamburger.active span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+        .page-hero { position: relative; padding: 150px 0 14px; overflow: hidden; }
+        .page-hero::before { content: ''; position: absolute; top: -220px; right: -160px; width: 560px; height: 560px; border-radius: 50%; background: radial-gradient(circle,var(--accent-soft),transparent 68%); pointer-events: none; }
+        .page-hero .container { position: relative; z-index: 1; }
+        .back-link { display: flex; width: fit-content; align-items: center; gap: 8px; margin-bottom: 26px; color: var(--muted); font-size: .88rem; font-weight: 500; text-decoration: none; }
+        .back-link:hover { color: var(--accent); gap: 12px; }
+        .section-label { display: inline-flex; align-items: center; gap: 12px; color: var(--accent); font-weight: 600; font-size: .78rem; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 12px; }
+        .section-label::before { content: ''; width: 34px; height: 2px; background: var(--accent); }
+        .section-title { font-size: clamp(2.4rem,5vw,3.5rem); font-weight: 700; margin-bottom: 16px; }
+        .section-desc { color: var(--muted); max-width: 720px; }
+
+        .certs-section { padding: 36px 0 100px; }
+        .projects-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; margin-bottom: 30px; }
+        .filters { display: inline-flex; flex-wrap: wrap; gap: 6px; padding: 6px; border: 1px solid var(--line-2); }
+        .filter { padding: 9px 16px; border: none; background: transparent; color: var(--ink-2); font: 500 .9rem 'Inter',sans-serif; cursor: pointer; border-radius: 2px; transition: background .3s, color .3s; }
+        .filter:hover { color: var(--accent); }
+        .filter.active { background: var(--accent); color: var(--on-accent); }
+        .filter sup { font-size: .68rem; margin-left: 4px; opacity: .8; }
+        .filter-result { color: var(--muted); font-size: .88rem; }
+        .filter-result strong { color: var(--ink); }
+
+        .certs-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(310px,1fr)); gap: 22px; }
+        .cert-card { position: relative; display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); overflow: hidden; transition: transform .4s var(--ease), border-color .4s, box-shadow .4s; }
+        .cert-card:hover { transform: translateY(-8px); border-color: var(--accent); box-shadow: 0 30px 55px -28px rgba(var(--shadow),.32); }
+        .cert-thumb { position: relative; display: block; width: 100%; aspect-ratio: 16/10; overflow: hidden; background: var(--bg-alt); border: 0; border-bottom: 1px solid var(--line); padding: 0; cursor: pointer; }
+        .cert-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s var(--ease); }
+        .cert-card:hover .cert-thumb img { transform: scale(1.05); }
+        .cert-thumb img.rotated { width: 70.6%; height: 160%; object-fit: cover; transform: rotate(-90deg); transform-origin: center center; }
+        .cert-card:hover .cert-thumb img.rotated { transform: rotate(-90deg) scale(1.05); }
+        .cert-body { display: flex; flex-direction: column; gap: 10px; padding: 24px; flex-grow: 1; }
+        .cert-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--accent); font-size: .76rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1.2px; }
+        .cert-meta .dot { width: 4px; height: 4px; border-radius: 50%; background: currentColor; opacity: .55; }
+        .cert-category { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border: 1px solid var(--accent); border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: .68rem; letter-spacing: 1px; }
+        .cert-category::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+        .cert-cat-award::before { background: #E0A83B; }
+        .cert-cat-certification::before { background: #6C4BD8; }
+        .cert-cat-publication::before { background: #3E8FB5; }
+        .cert-cat-hackathon::before { background: #D46B8A; }
+        .cert-cat-leadership::before { background: #2F9E76; }
+        .cert-card h3 { font-size: 1.12rem; line-height: 1.4; }
+        .cert-card p { color: var(--muted); font-size: .92rem; flex-grow: 1; }
+        .cert-open { align-self: flex-start; }
+
+        footer { border-top: 1px solid var(--line); padding: 34px 0; background: var(--bg-alt); }
+        .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+        .footer-inner p { color: var(--muted); font-size: .88rem; }
+        .footer-link { color: var(--accent); text-decoration: none; font-weight: 500; }
+        .socials { display: flex; gap: 10px; }
+        .socials a { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--line-2); color: var(--ink-2); text-decoration: none; }
+        .socials a:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+        .to-top { position: fixed; right: 22px; bottom: 22px; width: 50px; height: 50px; border: none; border-radius: 50%; background: var(--card); color: var(--accent); box-shadow: 0 10px 30px rgba(var(--shadow),.18); cursor: pointer; z-index: 999; display: grid; place-items: center; opacity: 0; visibility: hidden; transform: translateY(18px); transition: opacity .3s, visibility .3s, transform .3s; }
+        .to-top.show { opacity: 1; visibility: visible; transform: none; }
+
+        .modal-backdrop { position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center; padding: 24px; background: rgba(10,10,16,.72); opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
+        .modal-backdrop.open { opacity: 1; visibility: visible; }
+        .modal { position: relative; display: grid; grid-template-columns: minmax(0,1.3fr) minmax(280px,.7fr); max-width: 1000px; width: 100%; max-height: 88vh; overflow: hidden; background: var(--card); border: 1px solid var(--line); box-shadow: 0 40px 90px rgba(0,0,0,.35); }
+        .modal-figure { background: var(--bg-alt); display: grid; place-items: center; min-height: 360px; overflow: hidden; }
+        .modal-figure img { width: 100%; height: 100%; max-height: 88vh; object-fit: contain; }
+        .modal-figure img.rotated { width: 100%; height: 100%; transform: rotate(-90deg) scale(.92); object-fit: contain; }
+        .modal-content { padding: 40px 34px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+        .modal-close { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border: 1px solid var(--line-2); background: var(--card); color: var(--ink); cursor: pointer; font-size: 1rem; z-index: 2; }
+        .modal-close:hover { border-color: var(--accent); color: var(--accent); }
+        .modal-category { color: var(--accent); font-weight: 700; font-size: .74rem; letter-spacing: 2px; text-transform: uppercase; }
+        .modal-content h2 { font-size: 1.65rem; }
+        .modal-meta { color: var(--muted); font-size: .9rem; }
+        .modal-desc { color: var(--ink-2); font-size: .95rem; }
+
+        @media (max-width: 820px) {
+            .hamburger { display: block; }
+            .nav-links { position: absolute; top: 100%; left: 0; right: 0; display: none; flex-direction: column; gap: 18px; padding: 24px; background: var(--nav-bg); backdrop-filter: blur(12px); }
+            .nav-links.active { display: flex; }
+            .nav-cta { display: none; }
+            .modal { grid-template-columns: 1fr; max-height: 92vh; overflow-y: auto; }
+            .modal-figure { min-height: 280px; }
+            .modal-content { padding: 28px 24px; }
+        }
+        @media (max-width: 560px) {
+            .page-hero { padding-top: 126px; }
+            .certs-grid { grid-template-columns: 1fr; }
+            .filter { padding: 8px 11px; font-size: .82rem; }
+        }
+    </style>
+</head>
+<body>
+    <header class="nav">
+        <div class="container nav-inner">
+            <a href="index.html" class="logo" aria-label="Home">SD</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="certificates.html" class="active" aria-current="page">Certificates</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="theme-btn" aria-label="Switch light or dark theme" title="Switch theme"><i class="fas fa-moon"></i><i class="fas fa-sun"></i></button>
+                <a href="index.html#contact" class="btn btn-solid btn-sm nav-cta">Hire Me</a>
+                <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-hero">
+            <div class="container">
+                <a href="index.html#certifications" class="back-link"><i class="fas fa-arrow-left"></i> Back to portfolio</a>
+                <span class="section-label">Verified achievements</span>
+                <h1 class="section-title">Certificates &amp; Achievements</h1>
+                <p class="section-desc">Course certificates, awards, hackathon wins and research recognition. Open any card to view the certificate or verification record.</p>
+            </div>
+        </section>
+
+        <section class="certs-section">
+            <div class="container">
+                <div class="projects-toolbar">
+                    <div class="filters" id="filters" role="group" aria-label="Filter certificates by category"></div>
+                    <p class="filter-result" id="filterResult" aria-live="polite"></p>
+                </div>
+                <div class="certs-grid" id="certsGrid" aria-busy="true">
+                    <p class="empty-state"><i class="fas fa-spinner fa-spin"></i> Loading certificates…</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-inner">
+            <a href="index.html" class="logo" aria-label="Home">SD</a>
+            <p>&copy; <span id="year">2026</span> Samarth Darak · <a href="index.html" class="footer-link">Back to portfolio</a></p>
+            <div class="socials">
+                <a href="https://github.com/samarthdarak24-cpu" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/samarth-darak" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="mailto:daraksamarth00@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <button class="to-top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+
+    <div class="modal-backdrop" id="modalBackdrop" role="presentation">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <button class="modal-close" id="modalClose" aria-label="Close certificate viewer"><i class="fas fa-xmark"></i></button>
+            <div class="modal-figure"><img id="modalImage" alt=""></div>
+            <div class="modal-content">
+                <span class="modal-category" id="modalCategory"></span>
+                <h2 id="modalTitle"></h2>
+                <p class="modal-meta" id="modalMeta"></p>
+                <p class="modal-desc" id="modalDescription"></p>
+                <a href="#" id="modalLink" class="btn btn-solid" target="_blank" rel="noopener">Open Certificate <i class="fas fa-arrow-up-right-from-square"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            "use strict";
+            var $ = function (s, r) { return (r || document).querySelector(s); };
+            var categoryOrder = ["Certification", "Award", "Publication", "Hackathon", "Leadership"];
+            var certificates = [];
+            var activeFilter = "all";
+            var lastFocus = null;
+
+            function esc(v) {
+                return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
+                    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+                });
+            }
+            function safeUrl(u) {
+                if (!u || typeof u !== "string") return "";
+                try {
+                    var url = new URL(u.trim(), location.href);
+                    return (url.protocol === "http:" || url.protocol === "https:") ? url.href : "";
+                } catch (e) { return ""; }
+            }
+            function el(tag, cls, text) {
+                var n = document.createElement(tag);
+                if (cls) n.className = cls;
+                if (text !== undefined && text !== null) n.textContent = text;
+                return n;
+            }
+            function slug(v) {
+                return String(v || "certificate").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+            }
+
+            try {
+                var savedTheme = localStorage.getItem("theme");
+                if (savedTheme === "dark" || savedTheme === "light") document.documentElement.setAttribute("data-theme", savedTheme);
+            } catch (e) {}
+            var themeBtn = $(".theme-btn");
+            themeBtn.addEventListener("click", function () {
+                var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+                document.documentElement.setAttribute("data-theme", next);
+                try { localStorage.setItem("theme", next); } catch (e) {}
+                var m = $('meta[name="theme-color"]');
+                if (m) m.setAttribute("content", next === "dark" ? "#0d0d13" : "#ffffff");
+            });
+            $("#year").textContent = new Date().getFullYear();
+
+            var nav = $(".nav"), navLinks = $(".nav-links"), hamburger = $(".hamburger");
+            hamburger.addEventListener("click", function () {
+                hamburger.classList.toggle("active");
+                navLinks.classList.toggle("active");
+            });
+            Array.prototype.forEach.call(navLinks.querySelectorAll("a"), function (a) {
+                a.addEventListener("click", function () { hamburger.classList.remove("active"); navLinks.classList.remove("active"); });
+            });
+            var toTop = $(".to-top");
+            window.addEventListener("scroll", function () {
+                nav.classList.toggle("scrolled", window.scrollY > 40);
+                toTop.classList.toggle("show", window.scrollY > 500);
+            }, { passive: true });
+            toTop.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+
+            function renderFilters() {
+                var bar = $("#filters");
+                bar.innerHTML = "";
+                var all = el("button", "filter active", "All Certificates");
+                all.type = "button";
+                all.dataset.filter = "all";
+                all.appendChild(el("sup", "", String(certificates.length)));
+                bar.appendChild(all);
+                categoryOrder.forEach(function (cat) {
+                    var n = certificates.filter(function (c) { return c.category === cat; }).length;
+                    if (!n) return;
+                    var b = el("button", "filter", cat);
+                    b.type = "button";
+                    b.dataset.filter = cat;
+                    b.appendChild(el("sup", "", String(n)));
+                    bar.appendChild(b);
+                });
+                Array.prototype.forEach.call(bar.querySelectorAll(".filter"), function (b) {
+                    b.addEventListener("click", function () {
+                        activeFilter = b.dataset.filter;
+                        Array.prototype.forEach.call(bar.querySelectorAll(".filter"), function (x) { x.classList.toggle("active", x === b); });
+                        renderCards();
+                    });
+                });
+            }
+
+            function openModal(c) {
+                lastFocus = document.activeElement;
+                var image = safeUrl(c.image);
+                var link = safeUrl(c.credentialUrl) || image;
+                var modalImage = $("#modalImage");
+                modalImage.src = image;
+                modalImage.alt = c.title || "Certificate";
+                modalImage.className = c.rotate ? "rotated" : "";
+                $("#modalCategory").textContent = c.category || "Certificate";
+                $("#modalTitle").textContent = c.title || "Certificate";
+                var parts = [];
+                if (c.issuer) parts.push(c.issuer);
+                if (c.date) parts.push(c.date);
+                $("#modalMeta").textContent = parts.join(" · ");
+                $("#modalDescription").textContent = c.description || "";
+                $("#modalLink").href = link;
+                $("#modalBackdrop").classList.add("open");
+                document.body.style.overflow = "hidden";
+                $("#modalClose").focus();
+            }
+            function closeModal() {
+                $("#modalBackdrop").classList.remove("open");
+                document.body.style.overflow = "";
+                if (lastFocus) lastFocus.focus();
+            }
+            $("#modalClose").addEventListener("click", closeModal);
+            $("#modalBackdrop").addEventListener("click", function (e) { if (e.target === $("#modalBackdrop")) closeModal(); });
+            document.addEventListener("keydown", function (e) {
+                if (e.key === "Escape" && $("#modalBackdrop").classList.contains("open")) closeModal();
+            });
+
+            function renderCards() {
+                var grid = $("#certsGrid");
+                grid.innerHTML = "";
+                var list = activeFilter === "all" ? certificates : certificates.filter(function (c) { return c.category === activeFilter; });
+                list.forEach(function (c) {
+                    var card = el("article", "cert-card");
+                    var thumb = el("button", "cert-thumb");
+                    thumb.type = "button";
+                    thumb.setAttribute("aria-label", "View " + (c.title || "certificate"));
+                    var img = document.createElement("img");
+                    img.src = safeUrl(c.image);
+                    img.alt = c.title || "Certificate";
+                    img.loading = "lazy";
+                    if (c.rotate) img.className = "rotated";
+                    thumb.appendChild(img);
+                    thumb.addEventListener("click", function () { openModal(c); });
+                    card.appendChild(thumb);
+
+                    var body = el("div", "cert-body");
+                    var meta = el("div", "cert-meta");
+                    meta.appendChild(el("span", "cert-category cert-cat-" + slug(c.category), c.category || "Certificate"));
+                    if (c.issuer) { meta.appendChild(el("span", "dot")); meta.appendChild(el("span", "", c.issuer)); }
+                    if (c.date) { meta.appendChild(el("span", "dot")); meta.appendChild(el("span", "", c.date)); }
+                    body.appendChild(meta);
+                    body.appendChild(el("h3", "", c.title || "Certificate"));
+                    if (c.description) body.appendChild(el("p", "", c.description));
+                    var btn = el("button", "btn btn-sm cert-open", "View Certificate");
+                    btn.type = "button";
+                    btn.addEventListener("click", function () { openModal(c); });
+                    body.appendChild(btn);
+                    card.appendChild(body);
+                    grid.appendChild(card);
+                });
+                $("#filterResult").innerHTML = "Showing <strong>" + list.length + "</strong> of " + certificates.length + " certificates";
+                grid.setAttribute("aria-busy", "false");
+            }
+
+            fetch("data/portfolio.json?t=" + Date.now(), { cache: "no-store" })
+                .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status)); })
+                .then(function (data) {
+                    certificates = Array.isArray(data.certificates) ? data.certificates : [];
+                    renderFilters();
+                    renderCards();
+                })
+                .catch(function () {
+                    $("#certsGrid").innerHTML = '<p class="empty-state">Certificate data could not be loaded. Please refresh the page.</p>';
+                    $("#certsGrid").setAttribute("aria-busy", "false");
+                });
+        })();
+    </script>
+</body>
+</html>
