@@ -1,0 +1,18 @@
+{
+  "name": "samarth-portfolio-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Backend API for Samarth Darak's portfolio: stores projects and certificates, serves them to the admin panel, and persists content (default: GitHub repo contents API; local JSON file in development).",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
