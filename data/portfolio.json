@@ -2441,6 +2441,142 @@
         "Complete catalog-to-invoice flow"
       ],
       "deploymentStatus": "not-deployable"
+    },
+    {
+      "id": "google-collab-editor",
+      "name": "CollabDocs — Collaborative Editor",
+      "subtitle": "Real-time collaborative document editor",
+      "category": "web",
+      "tagline": "Write together with live cursors, smart history and in-document chat.",
+      "description": "CollabDocs is a real-time collaborative document engine with live multi-user editing, synchronized cursors, a smart history system with automated change summaries, version snapshots, comments, notifications and in-document chat. The client is a React + Quill editor backed by an Express/Socket.IO server and MongoDB.",
+      "problem": "Teams need to co-author documents in real time without overwriting each other, losing earlier versions, or leaving conversation outside the document.",
+      "solution": "A Socket.IO collaboration server keeps document state, cursors and presence in sync; a custom DocumentEngine uses tries, segment trees, skip lists and persistent snapshots for history, search and conflict tracking, while MongoDB persists users, documents and versions.",
+      "users": "Teams, students and writers who need shared documents with live presence, history and chat.",
+      "useCase": "Two users open the same shared document, edit simultaneously with coloured cursors, review automated change summaries and snapshots in the history sidebar, and discuss changes in in-document chat.",
+      "features": [
+        {
+          "title": "Live multi-user editing",
+          "detail": "Concurrent edits sync through Socket.IO with user presence and coloured cursors."
+        },
+        {
+          "title": "Smart history and change summaries",
+          "detail": "Edits are tracked with an ordered version history and automated summaries of what changed."
+        },
+        {
+          "title": "Version snapshots",
+          "detail": "Persistent snapshots let users inspect and restore earlier document states."
+        },
+        {
+          "title": "In-document chat and comments",
+          "detail": "Chat, comments and notifications keep discussion attached to the document."
+        },
+        {
+          "title": "Secure sharing",
+          "detail": "JWT authentication plus share links and permission-based access for collaborators and viewers."
+        },
+        {
+          "title": "Auto-save and rich text",
+          "detail": "Quill-based rich text editing with automatic persistence and a responsive interface."
+        }
+      ],
+      "techStack": {
+        "frontend": [
+          "React 18",
+          "Quill / react-quill",
+          "Socket.IO Client",
+          "Axios",
+          "CSS"
+        ],
+        "backend": [
+          "Node.js",
+          "Express",
+          "Socket.IO",
+          "JWT",
+          "bcryptjs"
+        ],
+        "languages": [
+          "JavaScript",
+          "HTML5",
+          "CSS3"
+        ],
+        "database": [
+          "MongoDB",
+          "Mongoose"
+        ],
+        "aiMl": [
+          "Automated change summaries (algorithmic DocumentEngine: Trie, Segment Tree, Skip List, Persistent Segment Tree, Huffman, Suffix Array)"
+        ],
+        "apis": [
+          "Socket.IO WebSockets",
+          "REST API",
+          "JWT Auth"
+        ],
+        "tools": [
+          "Jest",
+          "Supertest",
+          "Babel",
+          "npm"
+        ],
+        "deployment": [
+          "Render Docker web service",
+          "Embedded MongoDB",
+          "GitHub"
+        ]
+      },
+      "architecture": {
+        "components": [
+          {
+            "name": "React + Quill client",
+            "role": "Editor UI, cursor rendering, history sidebar, chat, sharing and auth screens."
+          },
+          {
+            "name": "Socket.IO layer",
+            "role": "Real-time document sync, cursor presence and chat events."
+          },
+          {
+            "name": "Express REST API",
+            "role": "Auth, document CRUD, sharing, snapshots and history endpoints."
+          },
+          {
+            "name": "DocumentEngine",
+            "role": "In-memory data structures for edit tracking, version history, search and conflict regions."
+          },
+          {
+            "name": "MongoDB",
+            "role": "Persists users, documents, edit history and snapshots."
+          }
+        ],
+        "flow": [
+          "User signs in (JWT)",
+          "React + Quill editor",
+          "Socket.IO connection",
+          "Document sync + cursor presence",
+          "Express API + DocumentEngine",
+          "MongoDB persistence",
+          "History snapshots + chat"
+        ],
+        "explanation": "Edits flow from the Quill editor over Socket.IO to the collaboration server, which updates the DocumentEngine and persists state in MongoDB. History, chat and sharing use the same authenticated API and socket connection."
+      },
+      "howItWorks": [
+        "A user registers or logs in; the server returns a JWT stored by the client.",
+        "The user creates or opens a shared document in the Quill-based editor.",
+        "Socket.IO broadcasts edits, cursor positions and presence to every connected collaborator.",
+        "The DocumentEngine records versions and change summaries and MongoDB persists documents and snapshots.",
+        "Collaborators review history, restore snapshots and chat without leaving the document."
+      ],
+      "links": {
+        "github": "https://github.com/samarthdarak24-cpu/Google-collab-editor-",
+        "live": "https://collab-doc-editor-57uw.onrender.com",
+        "docs": "https://github.com/samarthdarak24-cpu/Google-collab-editor-/blob/main/README.md"
+      },
+      "screenshots": [],
+      "highlights": [
+        "Live synchronized cursors and multi-user editing",
+        "Smart history with automated change summaries",
+        "Version snapshots, comments and in-document chat",
+        "Live deployment verified on Render (client + API + MongoDB)"
+      ],
+      "deploymentStatus": "verified"
     }
   ],
   "certificates": [
@@ -2638,5 +2774,5 @@
       "credentialUrl": "https://wecodecoders.in/verify/CX48-N9C878"
     }
   ],
-  "updatedAt": "2026-12-18T10:21:47.287Z"
+  "updatedAt": "2026-12-18T14:26:19.853Z"
 }

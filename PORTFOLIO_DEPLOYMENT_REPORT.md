@@ -2,13 +2,13 @@
 
 **Date:** 2026-12-18  
 **Portfolio:** https://samarthdarak24-cpu.github.io/portfolio/  
-**Scope:** All 18 unique portfolio project cards and their source repositories.
+**Scope:** All 19 unique portfolio project cards and their source repositories.
 
 ## Executive summary
 
 | Classification | Count |
 |---|---:|
-| LIVE | 12 |
+| LIVE | 13 |
 | NEEDS DEPLOYMENT | 0 |
 | DEPLOYMENT FAILED | 0 |
 | BLOCKED | 4 |
@@ -37,6 +37,7 @@ Six deployments were already verified in the previous deployment audit. Four add
 | OnionSure Quality | [1st-problem](https://github.com/samarthdarak24-cpu/1st-problem) | WorkBuddy Sites Python HTTP service (simulated detection fallback) | https://onionsure-quality.onrender.com | LIVE |
 | Kolam AI | [1clg-kolam](https://github.com/samarthdarak24-cpu/1clg-kolam) | WorkBuddy Sites static web page | https://kolam-ai-gt73.onrender.com | LIVE |
 | Shelter Design Studio | [second-problem-statement](https://github.com/samarthdarak24-cpu/second-problem-statement) | WorkBuddy Sites static web page | https://second-problem-statement-2.onrender.com | LIVE |
+| CollabDocs — Collaborative Editor | [Google-collab-editor-](https://github.com/samarthdarak24-cpu/Google-collab-editor-) | Render Docker web service (React client + Express/Socket.IO API + MongoDB) | https://collab-doc-editor-57uw.onrender.com | LIVE |
 | Razorpay E-Commerce Platform | [Razorpay](https://github.com/samarthdarak24-cpu/Razorpay) | — | — | NOT DEPLOYABLE |
 
 ## Render deployment pass
