@@ -1314,12 +1314,12 @@
                     });
                     thumb.appendChild(img);
                 } else {
-                    thumb = makeEl(link ? "a" : "div", "cert-thumb placeholder");
+                    thumb = makeEl(link ? "a" : "div", "cert-thumb");
                     if (link) {
                         thumb.href = link; thumb.target = "_blank"; thumb.rel = "noopener";
                         thumb.setAttribute("aria-label", (c.title || "Certificate") + " — view certificate");
                     }
-                    thumb.innerHTML = '<i class="fas fa-award"></i>';
+                    thumb.innerHTML = "";
                 }
                 card.appendChild(thumb);
 
