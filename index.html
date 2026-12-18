@@ -319,6 +319,21 @@
         .p-link i { transition: transform .35s var(--ease); }
         .project:hover a.p-link { color: var(--accent); }
         .project:hover a.p-link i { transform: translateX(6px) rotate(-45deg); }
+
+        /* Project info box - shows project name at bottom */
+        .project .p-title { 
+            position: absolute; 
+            bottom: 8px; 
+            width: 100%; 
+            text-align: center; 
+            background: rgba(0,0,0,0.7); 
+            color: var(--on-accent); 
+            padding: 4px 0; 
+            font-size: .85rem; 
+            white-space: nowrap; 
+            overflow: hidden; 
+            text-overflow: ellipsis; 
+        }
         .p-link.soon { color: var(--muted); font-weight: 500; font-size: .92rem; }
         .p-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: auto; }
         .p-link.live { color: var(--accent); }
