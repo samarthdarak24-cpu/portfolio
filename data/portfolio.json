@@ -2437,102 +2437,125 @@
   "certificates": [
     {
       "id": "best-paper-presentation-award",
-      "title": "Best Paper Presentation Award",
-      "issuer": "Real-Time AR Jewelry Try-On System",
+      "category": "Award",
+      "title": "Best Paper Award",
+      "issuer": "ICETCISM 2026 · MET Institute of Computer Science",
       "date": "2026",
-      "description": "",
-      "image": "",
-      "credentialUrl": "https://github.com/samarthdarak24-cpu/virtuall-jwellery-"
+      "description": "Awarded for JewelFit 3D: A Dual-Mode Real-Time Virtual Jewelry Try-On System using MediaPipe landmark detection and physically based 3D rendering.",
+      "image": "assets/certificates/icetcism-2026-best-paper.jpeg",
+      "credentialUrl": "assets/certificates/icetcism-2026-best-paper.jpeg"
     },
     {
       "id": "coursera-jpg1",
+      "category": "Certification",
       "title": "Professional Certificate",
       "issuer": "Coursera",
       "date": "2026",
       "description": "Completed professional coursework",
       "credentialUrl": "https://wecodecoders.in/verify/CX48-N9C878",
-      "image": ""
+      "image": "assets/certificates/coursera-jpg1.svg"
     },
     {
       "id": "coursera-jpg2",
+      "category": "Certification",
       "title": "Professional Certificate",
       "issuer": "Coursera",
       "date": "2026",
       "description": "Completed professional coursework",
       "credentialUrl": "",
-      "image": ""
+      "image": "assets/certificates/coursera-jpg2.svg"
     },
     {
       "id": "coursera-jpg3",
+      "category": "Publication",
       "title": "Research Publication",
       "issuer": "VIT Pune",
       "date": "2026",
       "description": "Published research paper",
       "credentialUrl": "https://ictactjournals.in/IJIVP/ArticleDetails?id=23704",
-      "image": ""
+      "image": "assets/certificates/coursera-jpg3.svg"
     },
     {
       "id": "coursera-pdf1",
-      "title": "Coursera Certificate",
-      "issuer": "Coursera",
-      "date": "2026",
-      "description": "Completed online course",
-      "credentialUrl": "",
-      "image": ""
+      "category": "Certification",
+      "title": "Financial Accounting Fundamentals",
+      "issuer": "University of Virginia · Coursera",
+      "date": "Sep 2026",
+      "description": "Completed the University of Virginia online course offered through Coursera.",
+      "image": "assets/certificates/coursera1-pages/page-0001.jpg",
+      "rotate": -90,
+      "credentialUrl": "assets/certificates/coursera1-pages/page-0001.jpg"
     },
     {
       "id": "coursera-pdf2",
-      "title": "Coursera Certificate",
-      "issuer": "Coursera",
-      "date": "2026",
-      "description": "Completed online course",
-      "credentialUrl": "",
-      "image": ""
+      "category": "Certification",
+      "title": "Skills for Working as an AWS Cloud Consultant",
+      "issuer": "Amazon Web Services · Coursera",
+      "date": "Oct 2026",
+      "description": "Completed the AWS online course offered through Coursera.",
+      "image": "assets/certificates/coursera2-pages/page-0001.jpg",
+      "rotate": -90,
+      "credentialUrl": "assets/certificates/coursera2-pages/page-0001.jpg"
     },
     {
       "id": "ictact-paper",
+      "category": "Publication",
       "title": "Research Paper",
       "issuer": "ICT Act Journals",
       "date": "2026",
-      "description": "Published article",
+      "description": "Published article on the Intelligent Journal of Information Technology and Physical Sciences.",
       "credentialUrl": "https://ictactjournals.in/IJIVP/ArticleDetails?id=23704",
-      "image": ""
+      "image": "assets/certificates/ictact-paper.svg"
     },
     {
       "id": "research-publication-recognition",
+      "category": "Publication",
       "title": "Research Publication Recognition",
       "issuer": "Dept. of Computer Engineering, VIT Pune",
       "date": "2026",
       "description": "",
-      "image": "",
+      "image": "assets/certificates/research-publication-recognition.svg",
       "credentialUrl": "https://github.com/samarthdarak24-cpu/virtuall-jwellery-"
     },
     {
       "id": "wecode-verify",
+      "category": "Certification",
       "title": "CodeVerifier Certificate",
       "issuer": "WeCode Coders",
       "date": "2026",
-      "description": "Verified certificate",
+      "description": "Verified certificate issued through the WeCode verification portal.",
       "credentialUrl": "https://wecodecoders.in/verify/CX48-N9C878",
-      "image": ""
+      "image": "assets/certificates/wecode-verify.svg"
     },
     {
       "id": "winner-isih-2026",
-      "title": "Winner — ISIH 2026",
-      "issuer": "VIT Pune",
+      "category": "Hackathon",
+      "title": "Winner — Internal Smart India Hackathon 2026",
+      "issuer": "Vishwakarma Institute of Technology, Pune",
       "date": "2026",
-      "description": "",
-      "image": "",
-      "credentialUrl": "https://github.com/samarthdarak24-cpu/virtuall-jwellery-"
+      "description": "Awarded to the AgriBridge team at the internal Smart India Hackathon 2026 held at VIT Pune.",
+      "image": "assets/certificates/smart-india-hackathon-2026-winner.jpeg",
+      "credentialUrl": "assets/certificates/smart-india-hackathon-2026-winner.jpeg"
     },
     {
       "id": "winner-mvpm-heera-hackathon",
+      "category": "Hackathon",
       "title": "Winner — MVPM Heera Hackathon",
       "issuer": "Heera Software Startup Hackathon",
       "date": "2025",
       "description": "",
-      "image": "",
+      "image": "assets/certificates/winner-mvpm-heera-hackathon.svg",
       "credentialUrl": "https://github.com/samarthdarak24-cpu/Farmlink"
+    },
+    {
+      "id": "edc-startup-connect-coordinator",
+      "category": "Leadership",
+      "title": "Certificate of Appreciation — Startup Connect Coordinator",
+      "issuer": "Entrepreneurship Development Cell, VIT Pune",
+      "date": "2025–26",
+      "description": "Recognised as Startup Connect Coordinator for promoting the E-Cell and inspiring innovation and entrepreneurship.",
+      "image": "assets/certificates/edc-startup-connect-coordinator.jpeg",
+      "credentialUrl": "assets/certificates/edc-startup-connect-coordinator.jpeg"
     }
   ],
   "updatedAt": "2026-12-18T10:21:47.287Z"
