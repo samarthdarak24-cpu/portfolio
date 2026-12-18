@@ -2,313 +2,2629 @@
   "projects": [
     {
       "id": "trident",
-      "title": "Trident",
-      "category": "web",
-      "tech": [
-        "Next.js",
-        "React",
-        "TypeScript"
+      "name": "AIGuard",
+      "subtitle": "Security gateway for governed AI agent execution",
+      "category": "ai",
+      "tagline": "The AI proposes actions. AIGuard independently decides whether they execute.",
+      "description": "AIGuard is a full-stack agent-governance platform where a live language model plans a task but cannot execute a protected tool on its own. Every proposed call is checked by a deterministic, fail-closed server-side gateway before it runs, with human approvals and a tamper-evident audit trail.",
+      "problem": "Autonomous agents with tool access can leak records or trigger unauthorized side effects through prompt injection, hallucinated arguments or over-privileged tools. A model's own judgement is not an enforcement boundary.",
+      "solution": "Separate planning from enforcement: an agent runtime proposes tool calls, and an independent gateway validates schema, tenant policy and approval state before allowing exactly one execution with a signed receipt.",
+      "users": "Security teams, platform engineers and evaluators who need to run AI agents with auditable controls.",
+      "useCase": "A user asks the agent to research a public GitHub repository. The agent proposes github_repo_info; the gateway returns ALLOW, DENY or REQUIRE_APPROVAL, and the decision is recorded in the audit chain.",
+      "features": [
+        {
+          "title": "Deterministic security gateway",
+          "detail": "JSON-Schema validation, tenant-scoped policy checks, hard-deny precedence and fail-closed defaults decide ALLOW / DENY / REQUIRE_APPROVAL without asking the model."
+        },
+        {
+          "title": "Human-in-the-loop approvals",
+          "detail": "Sensitive actions are bound to an exact-argument SHA-256 hash with a 15-minute TTL; approvals are single-use and replay returns 409."
+        },
+        {
+          "title": "Verified tool execution",
+          "detail": "Real GitHub REST API tools, admin-approved local MCP tools, synthetic lab tools and optional Playwright automation produce execution receipts."
+        },
+        {
+          "title": "Tamper-evident audit chain",
+          "detail": "Append-only SHA-256 hash-chained events can be verified through POST /api/v1/audit/verify and exported as JSON or CSV."
+        },
+        {
+          "title": "Security Test Lab",
+          "detail": "13 automated scenarios exercise prohibited exports, approvals, tenant isolation and gateway decisions."
+        },
+        {
+          "title": "Multi-tenant RBAC",
+          "detail": "Argon2id password hashing, hashed sessions and strict org_id isolation across tenant resources."
+        }
       ],
-      "points": [
-        "Web platform",
-        "Agent system"
+      "techStack": {
+        "frontend": [
+          "React 18",
+          "Vite 6",
+          "Tailwind CSS",
+          "React Router",
+          "Framer Motion",
+          "Lucide React"
+        ],
+        "backend": [
+          "FastAPI",
+          "Uvicorn",
+          "SQLAlchemy 2.x",
+          "Alembic",
+          "Pydantic v2",
+          "HTTPX"
+        ],
+        "languages": [
+          "TypeScript",
+          "Python"
+        ],
+        "database": [
+          "PostgreSQL (Render)",
+          "SQLite (local)"
+        ],
+        "aiMl": [
+          "OpenRouter free tier",
+          "Local Ollama qwen3.5:4b",
+          "Optional Gemini",
+          "Deterministic sandbox"
+        ],
+        "apis": [
+          "GitHub REST API",
+          "OpenRouter / Ollama / Gemini",
+          "Optional Playwright browser tools"
+        ],
+        "tools": [
+          "Docker",
+          "pytest",
+          "Vite build",
+          "Alembic"
+        ],
+        "deployment": [
+          "Render static site",
+          "Render Docker web service",
+          "Render PostgreSQL"
+        ]
+      },
+      "architecture": {
+        "components": [
+          {
+            "name": "React console",
+            "role": "Dashboard for runs, gateway, policies, approvals, tools and audit history."
+          },
+          {
+            "name": "FastAPI backend",
+            "role": "Authentication, RBAC, tenant scoping, REST endpoints and SSE events."
+          },
+          {
+            "name": "Agent runtime",
+            "role": "Orchestrator and planner that convert a natural-language task into proposed tool calls."
+          },
+          {
+            "name": "Provider manager",
+            "role": "Routes inference to OpenRouter, Ollama, Gemini or the labelled sandbox."
+          },
+          {
+            "name": "Security Gateway",
+            "role": "Independent fail-closed policy decision, approval binding and single-use execution."
+          },
+          {
+            "name": "PostgreSQL / audit chain",
+            "role": "Persistent tenant data and hash-chained, verifiable audit events."
+          },
+          {
+            "name": "External tools",
+            "role": "GitHub REST API and optional MCP or browser adapters, reached only through the gateway."
+          }
+        ],
+        "flow": [
+          "User",
+          "React console",
+          "FastAPI + RBAC",
+          "Agent runtime / LLM planner",
+          "Security Gateway",
+          "Approval check",
+          "Verified tool execution",
+          "Receipt + hash-chained audit",
+          "User interface"
+        ],
+        "explanation": "The model never calls a protected tool directly. It emits a structured proposal; the gateway is the only component allowed to execute, and every decision is persisted as an audit event."
+      },
+      "howItWorks": [
+        "Sign in and submit a task in the Agent Runs console.",
+        "The planner selects a provider and produces structured tool calls with arguments.",
+        "The gateway validates schema, policy and tenant scope, then returns ALLOW, DENY or REQUIRE_APPROVAL.",
+        "If approval is required, an authorized user approves the exact argument hash; replay is rejected.",
+        "The tool executes once with a receipt, and the result is streamed back with an audit-chain entry."
       ],
-      "githubUrl": "https://github.com/samarthdarak24-cpu/trident",
-      "liveUrl": ""
+      "links": {
+        "github": "https://github.com/samarthdarak24-cpu/trident",
+        "live": "https://aiguard-web-gw5v.onrender.com",
+        "docs": "https://github.com/samarthdarak24-cpu/trident/blob/master/README.md"
+      },
+      "screenshots": [],
+      "highlights": [
+        "Fail-closed ALLOW / DENY / REQUIRE_APPROVAL gateway",
+        "Hash-chained tamper-evident audit logs",
+        "Live Render deployment with health endpoint"
+      ]
     },
     {
       "id": "edi-sem-project",
-      "title": "EDI Semester Project",
+      "name": "KisanNexus",
+      "subtitle": "AI-driven farmer, FPO and buyer marketplace",
       "category": "web",
-      "tech": [
-        "HTML",
-        "CSS",
-        "JavaScript"
+      "tagline": "Fair prices, demand forecasts and a multilingual voice assistant for agricultural trade.",
+      "description": "KisanNexus connects farmers, Farmer Producer Organizations and buyers in one marketplace, adding demand forecasting, explainable fair pricing, multilingual assistance, quality grading and a trust ledger. The repository contains the full-stack platform, ML service and implementation documentation.",
+      "problem": "Indian farmers often receive only a fraction of the consumer price because of middlemen, weak market access, price volatility and limited real-time information.",
+      "solution": "A role-based marketplace with forecast and pricing models, verified profiles, escrow-style settlement, quality grading and a voice-first interface for low-literacy users.",
+      "users": "Farmers, FPO managers, buyers and platform administrators.",
+      "useCase": "A farmer lists produce, an FPO aggregates inventory, and a buyer submits an RFQ; the platform suggests a fair price with an explanation and records the order and settlement.",
+      "features": [
+        {
+          "title": "Marketplace and RFQ flow",
+          "detail": "Verified profiles, produce listings, search, quote requests and order tracking across farmer, FPO and buyer roles."
+        },
+        {
+          "title": "Demand and price forecasting",
+          "detail": "LSTM and XGBoost ensemble over historical mandi data, weather and festival signals, with clearly labelled simulated history."
+        },
+        {
+          "title": "Explainable fair pricing",
+          "detail": "MSP, APMC mandi rate, forecast adjustment and quality premium combined with SHAP explanations."
+        },
+        {
+          "title": "Multilingual voice assistant",
+          "detail": "Intent classification and voice interaction in Hindi, Marathi, Kannada, Telugu, Tamil and Punjabi."
+        },
+        {
+          "title": "Quality grading",
+          "detail": "ResNet-50 / TFLite grading path intended for Raspberry Pi or phone photos, with synthetic training data explicitly disclosed."
+        },
+        {
+          "title": "Trust and safety",
+          "detail": "Escrow workflow, hash-chain ledger, isolation-forest fraud detection, grievance handling and DPDP consent controls."
+        }
       ],
-      "points": [
-        "Educational project",
-        "Semester requirement"
+      "techStack": {
+        "frontend": [
+          "React",
+          "Vite PWA",
+          "Tailwind CSS",
+          "Offline outbox",
+          "Voice UI"
+        ],
+        "backend": [
+          "FastAPI modular monolith",
+          "Express demo UI",
+          "nginx gateway"
+        ],
+        "languages": [
+          "Python",
+          "TypeScript",
+          "JavaScript"
+        ],
+        "database": [
+          "PostgreSQL",
+          "MongoDB",
+          "Redis",
+          "MinIO / S3",
+          "MQTT"
+        ],
+        "aiMl": [
+          "LSTM",
+          "XGBoost",
+          "ResNet-50 / TFLite",
+          "MuRIL",
+          "SHAP",
+          "Isolation Forest"
+        ],
+        "apis": [
+          "data.gov.in mandi data",
+          "Open-Meteo / IMD"
+        ],
+        "tools": [
+          "Docker Compose",
+          "JWT / RBAC",
+          "Playwright",
+          "Newman"
+        ],
+        "deployment": [
+          "Docker Compose",
+          "Local demo stack; no verified public deployment"
+        ]
+      },
+      "architecture": {
+        "components": [
+          {
+            "name": "React PWA",
+            "role": "Role-specific farmer, FPO, buyer and admin interfaces with offline queue and voice input."
+          },
+          {
+            "name": "nginx + FastAPI",
+            "role": "TLS, rate limiting, JWT authentication and RBAC for the core services."
+          },
+          {
+            "name": "Core services",
+            "role": "Marketplace, RFQ, orders, payments, inventory, ledger, grievance and notifications."
+          },
+          {
+            "name": "ML service",
+            "role": "Forecasting, fair price, advisory, quality grading and fraud detection."
+          },
+          {
+            "name": "Data layer",
+            "role": "PostgreSQL, MongoDB, Redis, object storage and MQTT events."
+          },
+          {
+            "name": "External sources",
+            "role": "Mandi price feeds and weather providers."
+          }
+        ],
+        "flow": [
+          "Farmer / FPO / Buyer",
+          "React PWA",
+          "nginx + JWT / RBAC",
+          "FastAPI services",
+          "ML service (forecast, price, quality)",
+          "PostgreSQL / MongoDB / Redis",
+          "Order + ledger response",
+          "Role dashboards"
+        ],
+        "explanation": "The web client talks to a gateway-protected API; business services persist trade data while the ML service produces forecasts, price explanations and quality verdicts. Documentation labels simulated data and unconnected providers explicitly."
+      },
+      "howItWorks": [
+        "A user signs in with a role and creates or browses produce listings.",
+        "Buyers submit RFQs; FPOs manage inventory and logistics.",
+        "The ML service forecasts demand and computes a fair price with a SHAP explanation.",
+        "Orders use an escrow workflow and are recorded in the hash-chain ledger.",
+        "Voice and offline queues keep low-bandwidth users able to participate."
       ],
-      "githubUrl": "https://github.com/samarthdarak24-cpu/edi-sem-project",
-      "liveUrl": ""
+      "links": {
+        "github": "https://github.com/samarthdarak24-cpu/edi-sem-project",
+        "live": "",
+        "docs": "https://github.com/samarthdarak24-cpu/edi-sem-project/blob/main/README.md"
+      },
+      "screenshots": [],
+      "highlights": [
+        "Explainable fair-price engine",
+        "LSTM + XGBoost demand forecasting",
+        "Multilingual voice-first PWA"
+      ]
     },
     {
       "id": "we-duo",
-      "title": "WeDuo",
+      "name": "TrustDrive",
+      "subtitle": "Used-car verification marketplace with 3D damage evidence",
       "category": "web",
-      "tech": [
-        "React",
-        "Node.js",
-        "Express"
+      "tagline": "One shared vehicle database, one verification engine, and evidence for every claim.",
+      "description": "TrustDrive is a seller and buyer platform for used vehicles. Sellers register vehicles and evidence; buyers investigate history, inspect damage hotspots on a 3D model, compare listings and receive verification reports. A separate Python intelligence service provides OCR, damage detection, mileage analysis and grounded AI investigations.",
+      "problem": "Used-car buyers cannot easily verify documents, mileage and undisclosed damage, while sellers lack a trustworthy way to present evidence.",
+      "solution": "A shared SQLite-backed system of record with role-based seller, buyer and admin workflows, plus an intelligence service whose findings cite evidence IDs and name the active adapter.",
+      "users": "Vehicle sellers, buyers, security staff and administrators.",
+      "useCase": "A buyer opens a listing, reviews uploaded documents, sees detected damage on a 3D vehicle and downloads a PDF verification report with a QR share link.",
+      "features": [
+        {
+          "title": "Seller and buyer portals",
+          "detail": "Vehicle registration wizard, document upload, listing management, buyer inquiries, saved vehicles and 2-4 vehicle comparison."
+        },
+        {
+          "title": "Document OCR pipeline",
+          "detail": "RapidOCR, PaddleOCR and PDF text-layer adapters extract fields from vehicle documents with explicit engine status."
+        },
+        {
+          "title": "3D damage evidence",
+          "detail": "React Three Fiber renders a real GLB vehicle with DB-backed damage hotspots and before/after review."
+        },
+        {
+          "title": "Mileage and fraud analysis",
+          "detail": "XGBoost mileage anomaly model and fraud-signal detectors; the repository states there is no labelled fraud corpus for supervised training."
+        },
+        {
+          "title": "Grounded investigations",
+          "detail": "A conditional-node investigator produces explanations with evidence IDs and reports unsupported claims."
+        },
+        {
+          "title": "Reports and audit",
+          "detail": "PDF reports, QR verification links, SHA-256 record chains and admin integration health."
+        }
       ],
-      "points": [
-        "Full-stack application",
-        "Real-time features"
+      "techStack": {
+        "frontend": [
+          "Next.js 14 App Router",
+          "React 18",
+          "TypeScript",
+          "Tailwind CSS",
+          "React Three Fiber",
+          "Three.js",
+          "Recharts",
+          "Zustand",
+          "Zod"
+        ],
+        "backend": [
+          "Next.js REST routes",
+          "FastAPI",
+          "SQLAlchemy 2.x",
+          "Alembic",
+          "BullMQ-style worker"
+        ],
+        "languages": [
+          "TypeScript",
+          "Python"
+        ],
+        "database": [
+          "node:sqlite",
+          "Shared SQLite file"
+        ],
+        "aiMl": [
+          "OCR adapters",
+          "YOLO damage adapter",
+          "XGBoost mileage model",
+          "LangChain-style retrieval helpers",
+          "LLM evaluation metrics"
+        ],
+        "apis": [
+          "Internal REST API",
+          "QR verification",
+          "Optional SMTP / S3 / SMS adapters"
+        ],
+        "tools": [
+          "Playwright",
+          "Vitest",
+          "pytest",
+          "Docker"
+        ],
+        "deployment": [
+          "Render Docker web service",
+          "10 GB persistent disk in production blueprint"
+        ]
+      },
+      "architecture": {
+        "components": [
+          {
+            "name": "Next.js frontend",
+            "role": "System of record, UI and REST endpoints with JWT / scrypt authentication and RBAC."
+          },
+          {
+            "name": "Shared SQLite database",
+            "role": "One file read by both runtimes so the web app and intelligence service never drift."
+          },
+          {
+            "name": "FastAPI service",
+            "role": "OCR, damage, mileage, verification, reports, QR and admin endpoints."
+          },
+          {
+            "name": "AI adapters",
+            "role": "Pluggable OCR, YOLO, XGBoost and retrieval/LLM helpers that report their active provider."
+          },
+          {
+            "name": "3D viewer",
+            "role": "Renders DB-backed damage positions on a GLB model."
+          },
+          {
+            "name": "Worker",
+            "role": "Background jobs and integrity checks."
+          }
+        ],
+        "flow": [
+          "Seller / Buyer",
+          "Next.js UI",
+          "Next.js REST + RBAC",
+          "Shared SQLite",
+          "FastAPI intelligence",
+          "OCR / CV / ML adapters",
+          "Evidence + trust score",
+          "PDF report / QR / 3D view"
+        ],
+        "explanation": "Both runtimes share one database and one user model. Missing providers degrade to explicit statuses rather than fabricated verification results, and AI findings must cite stored evidence."
+      },
+      "howItWorks": [
+        "A seller registers a vehicle and uploads documents and history records.",
+        "The intelligence service extracts document fields and analyses mileage and damage.",
+        "The buyer explores listings, opens the 3D model and reviews evidence-linked findings.",
+        "Verification produces a trust score, PDF report and QR verification link.",
+        "Inquiries and custody records remain in the shared database for audit."
       ],
-      "githubUrl": "https://github.com/samarthdarak24-cpu/we-duo",
-      "liveUrl": ""
+      "links": {
+        "github": "https://github.com/samarthdarak24-cpu/we-duo",
+        "live": "https://we-duo-65t8.onrender.com",
+        "docs": "https://github.com/samarthdarak24-cpu/we-duo/blob/master/README.md"
+      },
+      "screenshots": [],
+      "highlights": [
+        "3D damage hotspots on a real GLB model",
+        "Evidence-cited AI investigations",
+        "Live Render deployment verified"
+      ]
     },
     {
       "id": "mobile-app",
-      "title": "Mobile App",
+      "name": "AI Micro Learning",
+      "subtitle": "Flutter lessons, flashcards and quizzes",
       "category": "web",
-      "tech": [
-        "React Native",
-        "Flutter"
+      "tagline": "A cross-platform mobile learning flow from lesson setup to results.",
+      "description": "A Flutter application with authentication, lesson setup and viewing, flashcard review, quizzes, results and lesson history. Authentication state is managed with Provider and persisted locally with SharedPreferences; HTTP services connect the app to a backend.",
+      "problem": "Learners need a compact mobile workflow for reviewing short lessons and testing recall without a desktop app.",
+      "solution": "A single Dart codebase for Android and iOS with explicit screens for login, registration, lesson setup, lesson viewing, flashcards, quiz, result and history.",
+      "users": "Mobile learners who want short, structured revision sessions.",
+      "useCase": "A learner signs in, configures a lesson, reviews flashcards, takes a quiz and checks the result and history.",
+      "features": [
+        {
+          "title": "Authentication",
+          "detail": "Login and registration screens with Provider-managed auth state."
+        },
+        {
+          "title": "Lesson setup and viewing",
+          "detail": "Learners configure a lesson and open its content on mobile."
+        },
+        {
+          "title": "Flashcard review",
+          "detail": "A dedicated review screen supports spaced revision of lesson material."
+        },
+        {
+          "title": "Quizzes and results",
+          "detail": "Quiz and result screens capture assessment outcomes."
+        },
+        {
+          "title": "Lesson history",
+          "detail": "Past activity is available in a dedicated history screen."
+        },
+        {
+          "title": "Local persistence",
+          "detail": "SharedPreferences stores client-side state across sessions."
+        }
       ],
-      "points": [
-        "Mobile application",
-        "Cross-platform"
+      "techStack": {
+        "frontend": [
+          "Flutter",
+          "Material widgets",
+          "Cupertino icons"
+        ],
+        "backend": [
+          "HTTP REST integration"
+        ],
+        "languages": [
+          "Dart"
+        ],
+        "database": [
+          "SharedPreferences (local)"
+        ],
+        "aiMl": [],
+        "apis": [
+          "HTTP package"
+        ],
+        "tools": [
+          "Flutter SDK",
+          "Android Studio",
+          "Xcode"
+        ],
+        "deployment": [
+          "Android / iOS builds; no verified public app store listing"
+        ]
+      },
+      "architecture": {
+        "components": [
+          {
+            "name": "Flutter app",
+            "role": "Cross-platform UI for Android and iOS."
+          },
+          {
+            "name": "Provider state",
+            "role": "Authentication state shared across screens."
+          },
+          {
+            "name": "HTTP services",
+            "role": "Client communication with a backend API."
+          },
+          {
+            "name": "SharedPreferences",
+            "role": "Local persistence for session data."
+          },
+          {
+            "name": "Screens",
+            "role": "Login, registration, setup, lesson, flashcards, quiz, result and history."
+          }
+        ],
+        "flow": [
+          "Learner",
+          "Flutter login / register",
+          "Provider auth state",
+          "Lesson setup",
+          "Lesson + flashcards",
+          "Quiz",
+          "Result + history",
+          "SharedPreferences"
+        ],
+        "explanation": "A single Flutter codebase drives both iOS and Android. Provider coordinates authentication while HTTP services handle backend communication and SharedPreferences keeps local state."
+      },
+      "howItWorks": [
+        "The learner registers or signs in.",
+        "Provider updates the authenticated state and opens the home screen.",
+        "The learner configures a lesson and reviews its content and flashcards.",
+        "A quiz records answers and shows the result.",
+        "Lesson history and local preferences persist for the next session."
       ],
-      "githubUrl": "https://github.com/samarthdarak24-cpu/mobile-app",
-      "liveUrl": ""
+      "links": {
+        "github": "https://github.com/samarthdarak24-cpu/mobile-app",
+        "live": "",
+        "docs": "https://github.com/samarthdarak24-cpu/mobile-app/blob/main/README.md"
+      },
+      "screenshots": [],
+      "highlights": [
+        "Cross-platform Flutter UI",
+        "Flashcard, quiz and result flow",
+        "Provider-managed authentication"
+      ]
     },
     {
       "id": "jwelleryfit",
-      "title": "JewelFit",
-      "category": "web",
-      "tech": [
-        "React",
-        "Three.js",
-        "Tailwind CSS"
+      "name": "JewelFit",
+      "subtitle": "Real-time virtual jewellery try-on",
+      "category": "ai",
+      "tagline": "See earrings and necklaces on your own face before buying.",
+      "description": "JewelFit is a Next.js virtual try-on application. MediaPipe face landmarks locate facial features from a webcam or photo, and a Three.js scene overlays 3D jewellery at the matched position. A Python try-on workspace and background-removal tooling support the visual pipeline.",
+      "problem": "Online jewellery shoppers cannot judge fit, scale or appearance without physically trying items on.",
+      "solution": "Combine browser-based facial landmark detection with real-time 3D rendering so shoppers can preview jewellery on their own face.",
+      "users": "Online jewellery shoppers and e-commerce stores offering virtual previews.",
+      "useCase": "A shopper opens the catalog, enables the camera, selects a pair of earrings and sees them positioned on facial landmarks.",
+      "features": [
+        {
+          "title": "Live face landmark tracking",
+          "detail": "MediaPipe Face Mesh, Hands and Pose packages supply landmarks for accurate placement."
+        },
+        {
+          "title": "3D jewellery rendering",
+          "detail": "Three.js with React Three Fiber and Drei renders accessories over the live view."
+        },
+        {
+          "title": "Background removal",
+          "detail": "@imgly/background-removal supports cleaner subject isolation in the try-on flow."
+        },
+        {
+          "title": "Catalog experience",
+          "detail": "Next.js pages present multiple jewellery styles with responsive layouts."
+        },
+        {
+          "title": "Photo capture",
+          "detail": "Users can capture and review a styled look."
+        },
+        {
+          "title": "Testing setup",
+          "detail": "Jest and Playwright are configured for unit and end-to-end checks."
+        }
       ],
-      "points": [
-        "Virtual try-on",
-        "3D rendering"
+      "techStack": {
+        "frontend": [
+          "Next.js 14",
+          "React 18",
+          "TypeScript",
+          "Tailwind CSS",
+          "Framer Motion"
+        ],
+        "backend": [
+          "Next.js API routes",
+          "Python try-on workspace"
+        ],
+        "languages": [
+          "TypeScript",
+          "Python"
+        ],
+        "database": [],
+        "aiMl": [
+          "MediaPipe Face Mesh",
+          "MediaPipe Hands / Pose",
+          "Background removal model"
+        ],
+        "apis": [
+          "Next.js API routes",
+          "Webcam / image input"
+        ],
+        "tools": [
+          "Jest",
+          "Playwright",
+          "pnpm workspaces"
+        ],
+        "deployment": [
+          "Local Next.js run; no verified public deployment"
+        ]
+      },
+      "architecture": {
+        "components": [
+          {
+            "name": "Next.js web app",
+            "role": "Catalog, camera interface and try-on pages."
+          },
+          {
+            "name": "MediaPipe",
+            "role": "Detects facial landmarks used as jewellery anchor points."
+          },
+          {
+            "name": "Placement logic",
+            "role": "Maps landmark coordinates to 3D accessory transforms."
+          },
+          {
+            "name": "Three.js scene",
+            "role": "Renders 3D jewellery on top of the camera or photo view."
+          },
+          {
+            "name": "Background removal",
+            "role": "Improves the composite image for preview."
+          }
+        ],
+        "flow": [
+          "Shopper",
+          "Camera / photo",
+          "MediaPipe landmarks",
+          "Placement calculator",
+          "Three.js jewellery scene",
+          "Preview + capture",
+          "Shopper interface"
+        ],
+        "explanation": "Landmarks are computed in the browser and converted to 3D transforms; the rendered result is returned to the shopper immediately rather than requiring a server round trip."
+      },
+      "howItWorks": [
+        "The shopper grants camera access or uploads a photo.",
+        "MediaPipe detects facial landmarks in real time.",
+        "The selected jewellery model is positioned relative to those landmarks.",
+        "Three.js renders the composite with responsive controls.",
+        "The shopper captures or reviews the look."
       ],
-      "githubUrl": "https://github.com/samarthdarak24-cpu/jwelleryfit",
-      "liveUrl": ""
+      "links": {
+        "github": "https://github.com/samarthdarak24-cpu/jwelleryfit",
+        "live": "",
+        "docs": "https://github.com/samarthdarak24-cpu/jwelleryfit/blob/main/README.md"
+      },
+      "screenshots": [],
+      "highlights": [
+        "MediaPipe landmark tracking",
+        "3D jewellery overlays with Three.js",
+        "Preserved JewelFit product identity"
+      ]
     },
     {
       "id": "snackshield",
-      "title": "SnackShield",
+      "name": "SnackShield",
+      "subtitle": "Blockchain-backed product authentication",
       "category": "web",
-      "tech": [
-        "React",
-        "Node.js",
-        "MongoDB"
+      "tagline": "Track a product from manufacturer to customer and verify it by QR code.",
+      "description": "SnackShield is a MERN application with a Solidity contracts workspace. Manufacturers register batches, generate QR codes and write product fingerprints on chain; distributors and retailers transfer batches; customers scan a QR code to inspect the journey and verification result.",
+      "problem": "Counterfeit products enter supply chains when records can be edited by any single party and consumers have no reliable verification path.",
+      "solution": "Combine role-based supply-chain workflows, QR verification and immutable on-chain product records with real-time alerts for suspicious activity.",
+      "users": "Manufacturers, distributors, retailers and customers.",
+      "useCase": "A customer scans a product QR code and sees its registered batch, ownership transfers and authenticity verdict.",
+      "features": [
+        {
+          "title": "Role-based dashboards",
+          "detail": "Separate workflows for manufacturers, distributors, retailers and customers."
+        },
+        {
+          "title": "QR verification",
+          "detail": "QR codes link a physical product to its batch and on-chain record."
+        },
+        {
+          "title": "Batch lifecycle",
+          "detail": "Products are grouped into batches and transferred through the supply chain with status history."
+        },
+        {
+          "title": "Solidity contracts",
+          "detail": "SnackShield.sol, access control and reward token contracts deployed with Hardhat."
+        },
+        {
+          "title": "Real-time alerts",
+          "detail": "Socket.IO notifications report suspicious product activity."
+        },
+        {
+          "title": "JWT authentication",
+          "detail": "Secure role-based login with bcrypt password hashing."
+        }
       ],
-      "points": [
-        "Anti-counterfeit",
-        "Supply chain"
+      "techStack": {
+        "frontend": [
+          "React 19",
+          "Vite 7",
+          "Tailwind CSS",
+          "React Router",
+          "Framer Motion",
+          "Socket.IO client"
+        ],
+        "backend": [
+          "Node.js",
+          "Express",
+          "Socket.IO",
+          "JWT",
+          "bcrypt"
+        ],
+        "languages": [
+          "JavaScript",
+          "Solidity"
+        ],
+        "database": [
+          "MongoDB",
+          "Mongoose"
+        ],
+        "aiMl": [
+          "Rule-based fake-product detection described in the repository"
+        ],
+        "apis": [
+          "REST API",
+          "Ethereum RPC",
+          "QR verification API"
+        ],
+        "tools": [
+          "Hardhat",
+          "OpenZeppelin",
+          "PDFKit",
+          "QRCode"
+        ],
+        "deployment": [
+          "Local Hardhat + Vite + Express; no verified public deployment"
+        ]
+      },
+      "architecture": {
+        "components": [
+          {
+            "name": "React client",
+            "role": "Role dashboards, QR scanning and verification views."
+          },
+          {
+            "name": "Express API",
+            "role": "Auth, products, batches, alerts and verification endpoints."
+          },
+          {
+            "name": "MongoDB",
+            "role": "Users, products, batches, transfers and alerts."
+          },
+          {
+            "name": "Hardhat contracts",
+            "role": "Solidity product registry, access control and reward token."
+          },
+          {
+            "name": "QR code",
+            "role": "Physical-to-digital link used by customer verification."
+          },
+          {
+            "name": "Socket.IO",
+            "role": "Real-time suspicious-activity alerts."
+          }
+        ],
+        "flow": [
+          "Manufacturer",
+          "React dashboard",
+          "Express API",
+          "MongoDB + Solidity registry",
+          "QR code",
+          "Customer scan",
+          "Verification verdict + alerts"
+        ],
+        "explanation": "Business state lives in MongoDB while product fingerprints are written to an Ethereum-style contract. The QR code connects a physical item to both records."
+      },
+      "howItWorks": [
+        "A manufacturer creates a batch and registers products.",
+        "The service generates QR codes and writes product records on chain.",
+        "Distributors and retailers receive and transfer batches.",
+        "A customer scans the QR code to read the batch journey and verification result.",
+        "Suspicious activity raises Socket.IO alerts for platform users."
       ],
-      "githubUrl": "https://github.com/samarthdarak24-cpu/snackshield",
-      "liveUrl": ""
+      "links": {
+        "github": "https://github.com/samarthdarak24-cpu/snackshield",
+        "live": "",
+        "docs": "https://github.com/samarthdarak24-cpu/snackshield/blob/main/README.md"
+      },
+      "screenshots": [],
+      "highlights": [
+        "QR-based customer verification",
+        "Solidity registry with Hardhat",
+        "Four-role supply-chain workflow"
+      ]
     },
     {
       "id": "verify-ai-blockchain-cp",
-      "title": "AI-Blockchain Verification",
-      "category": "ai",
-      "tech": [
-        "AI",
-        "Blockchain",
-        "Smart Contracts"
+      "name": "ProofTrace",
+      "subtitle": "On-chain content provenance registry",
+      "category": "backend",
+      "tagline": "Hash the file locally; seal only its fingerprint on chain.",
+      "description": "ProofTrace is an on-chain provenance registry for AI-generated and human-created digital content. The browser computes a SHA-256 fingerprint, and the fingerprint plus declared provenance is written to a Solidity contract. The original file never leaves the device.",
+      "problem": "Digital content claims can be altered after the fact, and uploading original files to prove provenance creates privacy and storage problems.",
+      "solution": "A proof-of-existence pattern: hash locally, store only a 32-byte fingerprint and metadata on an EVM chain, and let anyone re-hash a file to verify the record.",
+      "users": "Creators, verifiers and teams that need tamper-evident provenance declarations.",
+      "useCase": "A creator registers a declared AI-generated image hash on Sepolia; a verifier uploads the same image later and reads the matching on-chain record.",
+      "features": [
+        {
+          "title": "Browser-side SHA-256",
+          "detail": "Web Crypto hashes the file locally; no original file is uploaded."
+        },
+        {
+          "title": "Solidity registry",
+          "detail": "register, getRecord, getRecords, getStats and reportRecord with OpenZeppelin Ownable2Step."
+        },
+        {
+          "title": "Edit lineage",
+          "detail": "parentHash links edits and remixes back to an original fingerprint."
+        },
+        {
+          "title": "Local and Sepolia modes",
+          "detail": "A Hardhat demo uses server-held wallets; the Web3 mode uses MetaMask on Ethereum Sepolia."
+        },
+        {
+          "title": "Static public verifier",
+          "detail": "A no-backend build reads the Sepolia contract directly from the browser."
+        },
+        {
+          "title": "Verification suite",
+          "detail": "70 contract tests and 33 on-chain checks validate registry behaviour."
+        }
       ],
-      "points": [
-        "Verification system",
-        "Decentralized"
+      "techStack": {
+        "frontend": [
+          "React 19",
+          "TypeScript",
+          "Vite",
+          "Custom CSS design system"
+        ],
+        "backend": [
+          "Node.js",
+          "Express (local demo only)"
+        ],
+        "languages": [
+          "TypeScript",
+          "Solidity",
+          "JavaScript"
+        ],
+        "database": [
+          "Ethereum contract state",
+          "Local demo records"
+        ],
+        "aiMl": [],
+        "apis": [
+          "Ethers.js v6",
+          "MetaMask EIP-1193",
+          "Sepolia RPC"
+        ],
+        "tools": [
+          "Hardhat 3",
+          "Hardhat Ignition",
+          "Mocha",
+          "Chai"
+        ],
+        "deployment": [
+          "Static public verifier",
+          "Sepolia testnet contract",
+          "Local Hardhat node"
+        ]
+      },
+      "architecture": {
+        "components": [
+          {
+            "name": "React frontend",
+            "role": "File hashing, Web3 panel, registration and verification screens."
+          },
+          {
+            "name": "Web Crypto API",
+            "role": "Computes the 32-byte SHA-256 fingerprint on the user's device."
+          },
+          {
+            "name": "Express API",
+            "role": "Local demo wallets, seeding and chain deployment helpers."
+          },
+          {
+            "name": "Hardhat / Sepolia",
+            "role": "EVM network running the VerifyAIRegistry contract."
+          },
+          {
+            "name": "MetaMask",
+            "role": "Signs public-mode transactions on Sepolia."
+          },
+          {
+            "name": "Verifier",
+            "role": "Reads on-chain records and compares them with a freshly hashed file."
+          }
+        ],
+        "flow": [
+          "Creator",
+          "Browser SHA-256",
+          "MetaMask / demo wallet",
+          "Solidity registry on EVM",
+          "Fingerprint + metadata",
+          "Verifier uploads same file",
+          "Browser hash",
+          "On-chain read",
+          "Match / mismatch"
+        ],
+        "explanation": "The chain stores only a fingerprint and declared metadata. Verification re-computes the hash in the browser and compares it with the stored record, preserving privacy and keeping gas low."
+      },
+      "howItWorks": [
+        "The creator selects a file; Web Crypto computes its SHA-256 hash locally.",
+        "The creator declares provenance metadata and approves a transaction.",
+        "The registry stores the fingerprint and emits a Registered event.",
+        "A verifier selects the same file and the app recomputes its hash.",
+        "The app reads the contract record and reports whether the fingerprint matches."
       ],
-      "githubUrl": "https://github.com/samarthdarak24-cpu/verify-ai-blockchain-cp",
-      "liveUrl": ""
+      "links": {
+        "github": "https://github.com/samarthdarak24-cpu/verify-ai-blockchain-cp",
+        "live": "https://wbapp-yomcbkirgcfjfqjlogn0zu.apps.workbuddy.host/?sharecode=LCT75ZYPVH",
+        "docs": "https://github.com/samarthdarak24-cpu/verify-ai-blockchain-cp/blob/main/README.md"
+      },
+      "screenshots": [],
+      "highlights": [
+        "Files never leave the browser",
+        "Real Solidity registry on Hardhat and Sepolia",
+        "Public read-only verifier is live"
+      ]
     },
     {
       "id": "codex48",
-      "title": "Codex48",
+      "name": "Precedent",
+      "subtitle": "AI-assisted brand governance and approvals",
       "category": "ai",
-      "tech": [
-        "GPT-4",
-        "LangChain"
+      "tagline": "Every review finding cites the exact guideline passage behind it.",
+      "description": "Precedent is a brand governance platform where creators submit content and managers review it against structured brand rules. A deterministic server-side rule engine produces evidence-linked findings, approvals are tied to content versions, exceptions expire, and proposed rule changes can be simulated against stored content.",
+      "problem": "Marketing reviews rely on subjective judgement, scattered guidelines and approvals that are hard to trace back to a specific rule or content version.",
+      "solution": "A rule engine with stored source passages, role-separated dashboards, version-based decisions, scoped exceptions and an auditable simulation sandbox.",
+      "users": "Content creators, brand managers and governance leads.",
+      "useCase": "A creator submits copy with an unapproved health claim; the manager sees the finding, its rule code and the cited guideline passage before deciding.",
+      "features": [
+        {
+          "title": "Evidence-linked review",
+          "detail": "Findings cite the stored sourcePassage; unevaluable checks become Needs review rather than a pass."
+        },
+        {
+          "title": "Deterministic rule engine",
+          "detail": "Text and asset rules run server-side with a mirrored client implementation and explicit rule codes."
+        },
+        {
+          "title": "Version-based approvals",
+          "detail": "Managers approve specific content versions and record decisions in an audit trail."
+        },
+        {
+          "title": "Exception lifecycle",
+          "detail": "Scoped exceptions have expiry checks, decisions and revocation; expired exceptions cannot be approved."
+        },
+        {
+          "title": "Rule impact sandbox",
+          "detail": "Proposed rules are simulated over stored content and must be activated separately."
+        },
+        {
+          "title": "Document and asset library",
+          "detail": "PDF/DOCX guideline extraction, image uploads and approval workflows."
+        }
       ],
-      "points": [
-        "AI assistant",
-        "Code generation"
+      "techStack": {
+        "frontend": [
+          "React",
+          "TypeScript",
+          "Vite",
+          "Custom design system"
+        ],
+        "backend": [
+          "FastAPI",
+          "SQLAlchemy",
+          "Alembic",
+          "Pydantic"
+        ],
+        "languages": [
+          "TypeScript",
+          "Python"
+        ],
+        "database": [
+          "SQLite (dev)",
+          "PostgreSQL via DATABASE_URL"
+        ],
+        "aiMl": [
+          "Optional OpenAI-compatible LLM for suggestions",
+          "Deterministic engine as source of truth"
+        ],
+        "apis": [
+          "REST API",
+          "Document extraction APIs"
+        ],
+        "tools": [
+          "PyMuPDF",
+          "python-docx",
+          "pytest",
+          "Playwright"
+        ],
+        "deployment": [
+          "Render web service",
+          "Render backend API"
+        ]
+      },
+      "architecture": {
+        "components": [
+          {
+            "name": "React SPA",
+            "role": "Twelve screens split between creator and manager roles with route guards."
+          },
+          {
+            "name": "FastAPI backend",
+            "role": "RBAC, submissions, rules, exceptions, simulations, assets and audit endpoints."
+          },
+          {
+            "name": "Rule engine",
+            "role": "Deterministic text and asset checks that cite stored guideline passages."
+          },
+          {
+            "name": "Database",
+            "role": "Persists guidelines, submissions, versions, findings, decisions and audit events."
+          },
+          {
+            "name": "Optional LLM",
+            "role": "Suggests improvements only when configured; deterministic rules still decide."
+          },
+          {
+            "name": "Audit layer",
+            "role": "Append-only history and guideline health metrics derived from stored records."
+          }
+        ],
+        "flow": [
+          "Creator",
+          "React submission UI",
+          "FastAPI + RBAC",
+          "Deterministic rule engine",
+          "Findings with citations",
+          "Manager review queue",
+          "Version decision / exception",
+          "Audit trail"
+        ],
+        "explanation": "All metrics and findings are derived from persisted records. The deterministic engine is authoritative; AI suggestions are optional and cannot fabricate citations."
+      },
+      "howItWorks": [
+        "A creator submits content and asset facts through the UI.",
+        "The server rule engine evaluates text and asset rules and attaches source passages.",
+        "The manager reviews the findings with evidence and records a version-based decision.",
+        "Exceptions can be requested with a scope and expiry, then approved or revoked.",
+        "Rule changes are simulated against stored content before explicit activation."
       ],
-      "githubUrl": "https://github.com/samarthdarak24-cpu/codex48",
-      "liveUrl": ""
+      "links": {
+        "github": "https://github.com/samarthdarak24-cpu/codex48",
+        "live": "https://precedent-web.onrender.com",
+        "docs": "https://github.com/samarthdarak24-cpu/codex48/blob/main/README.md"
+      },
+      "screenshots": [],
+      "highlights": [
+        "Cited evidence for every finding",
+        "Version-based approvals and expiring exceptions",
+        "Live Render deployment verified"
+      ]
     },
     {
       "id": "company-intelligence-platform",
-      "title": "Company Intelligence Platform",
-      "category": "ai",
-      "tech": [
-        "NLP",
-        "Data Mining"
+      "name": "Signalpost Workspace",
+      "subtitle": "Evidence-backed company research product",
+      "category": "web",
+      "tagline": "Company profiles where every fact points back to a source.",
+      "description": "This repository contains the Signalpost marketing site and research workspace. Users search a Norwegian organisation number, open an evidence-backed company profile, compare companies, inspect sources and activity, and export reports. The current environment is explicitly labelled demo data.",
+      "problem": "Company research is scattered across registries, websites and news sources, making it hard to trust a value without knowing where it came from.",
+      "solution": "A structured research workspace with source-linked facts, evidence drawers, change history, comparison and export, delivered through Next.js route handlers.",
+      "users": "Analysts, researchers and teams performing company due diligence.",
+      "useCase": "An analyst searches an organisation number, opens the company profile and clicks a financial value to see its source, retrieval date and supporting evidence.",
+      "features": [
+        {
+          "title": "Company search",
+          "detail": "Search flow with research progress and organisation-number matching."
+        },
+        {
+          "title": "Tabbed company profiles",
+          "detail": "Overview, financials, people, locations, website, hiring, activity, history and sources tabs."
+        },
+        {
+          "title": "Evidence drawer",
+          "detail": "Clicking a fact reveals source URL, retrieval date, excerpt, page reference and verification status."
+        },
+        {
+          "title": "Comparison and activity",
+          "detail": "Compare multiple organisations and review recent change activity."
+        },
+        {
+          "title": "Export",
+          "detail": "JSON, CSV financial export and a printable report layout."
+        },
+        {
+          "title": "Accessible UI",
+          "detail": "Command menu, keyboard-navigable tables, themes and reduced-motion support."
+        }
       ],
-      "points": [
-        "Business intelligence",
-        "Company analysis"
+      "techStack": {
+        "frontend": [
+          "Next.js 16 App Router",
+          "React 19",
+          "TypeScript",
+          "Tailwind CSS v4"
+        ],
+        "backend": [
+          "Next.js route handlers",
+          "Repository layer with fallback"
+        ],
+        "languages": [
+          "TypeScript"
+        ],
+        "database": [
+          "PostgreSQL",
+          "Drizzle ORM",
+          "In-memory demo fallback"
+        ],
+        "aiMl": [],
+        "apis": [
+          "Internal JSON API",
+          "Demo data endpoints"
+        ],
+        "tools": [
+          "TanStack Query",
+          "Framer Motion",
+          "Lucide React",
+          "Drizzle Kit"
+        ],
+        "deployment": [
+          "Node host / Vercel-ready build; no verified public deployment"
+        ]
+      },
+      "architecture": {
+        "components": [
+          {
+            "name": "Marketing site",
+            "role": "Home, features, how-it-works, sources, about, login and signup pages."
+          },
+          {
+            "name": "Research workspace",
+            "role": "Authenticated dashboard, search, company profiles, compare, activity and settings."
+          },
+          {
+            "name": "Route handlers",
+            "role": "JSON endpoints for companies, search, compare, history, stats and export."
+          },
+          {
+            "name": "Drizzle repository",
+            "role": "PostgreSQL data access with automatic seeding and in-memory fallback."
+          },
+          {
+            "name": "Evidence UI",
+            "role": "Drawer that exposes source metadata and quotes for each fact."
+          }
+        ],
+        "flow": [
+          "Analyst",
+          "Marketing / workspace UI",
+          "Next.js route handlers",
+          "Drizzle repository / demo fallback",
+          "PostgreSQL",
+          "Evidence-backed profile",
+          "Compare + export"
+        ],
+        "explanation": "The Next.js app owns both pages and API routes. Data access falls back to a deterministic demo dataset so the workspace remains usable without PostgreSQL, and all figures are labelled as demo data."
+      },
+      "howItWorks": [
+        "The analyst signs in and searches an organisation number.",
+        "Route handlers return company facts, sources and related records.",
+        "The profile renders each value with its evidence metadata.",
+        "The analyst compares companies and inspects change history.",
+        "Results can be exported as JSON, CSV or a printable report."
       ],
-      "githubUrl": "https://github.com/samarthdarak24-cpu/company-intelligence-platform",
-      "liveUrl": ""
+      "links": {
+        "github": "https://github.com/samarthdarak24-cpu/company-inteligence-platform",
+        "live": "",
+        "docs": "https://github.com/samarthdarak24-cpu/company-inteligence-platform/blob/main/README.md"
+      },
+      "screenshots": [],
+      "highlights": [
+        "Source-linked facts and evidence drawer",
+        "Company comparison and change history",
+        "Corrected repository link in portfolio data"
+      ]
     },
     {
       "id": "ai-blockchain-verification",
-      "title": "AI-Blockchain Verification",
+      "name": "ProofTrace — Web3 Flow",
+      "subtitle": "Sepolia and MetaMask provenance verification",
       "category": "ai",
-      "tech": [
-        "Solidity",
-        "Ethereum"
+      "tagline": "The same ProofTrace registry, shown through its public wallet workflow.",
+      "description": "This second portfolio entry documents the Web3 mode of the ProofTrace repository: a static frontend connected directly to the Sepolia testnet contract, where MetaMask signs registration transactions and any visitor can verify a file's hash without an application backend.",
+      "problem": "A browser-only verifier needs to prove file provenance without relying on a server-held wallet or private API.",
+      "solution": "Use a public EVM testnet contract and wallet-signed transactions, with the frontend hashing files locally and reading contract state directly through Ethers.js.",
+      "users": "Creators with a Web3 wallet and public verifiers.",
+      "useCase": "A creator connects MetaMask, switches to Sepolia, registers a file hash and shares the record; a verifier checks the same file in the public build.",
+      "features": [
+        {
+          "title": "MetaMask connection",
+          "detail": "EIP-1193 wallet connection with Sepolia network switching."
+        },
+        {
+          "title": "Direct contract reads",
+          "detail": "The public build reads register, getRecord, getRecords and getStats without an API."
+        },
+        {
+          "title": "Wallet-signed registration",
+          "detail": "Transactions are approved in MetaMask and appear on Sepolia Etherscan."
+        },
+        {
+          "title": "Local hashing",
+          "detail": "Web Crypto SHA-256 keeps the original file on the device."
+        },
+        {
+          "title": "On-chain verification",
+          "detail": "A re-hashed file is compared with the stored fingerprint."
+        }
       ],
-      "points": [
-        "Verification",
-        "Smart contracts"
+      "techStack": {
+        "frontend": [
+          "React 19",
+          "TypeScript",
+          "Vite",
+          "Custom CSS"
+        ],
+        "backend": [],
+        "languages": [
+          "TypeScript",
+          "Solidity"
+        ],
+        "database": [
+          "Sepolia contract state"
+        ],
+        "aiMl": [],
+        "apis": [
+          "MetaMask EIP-1193",
+          "Sepolia RPC",
+          "Ethers.js v6"
+        ],
+        "tools": [
+          "Hardhat 3",
+          "Vite public mode"
+        ],
+        "deployment": [
+          "Static public verifier",
+          "Sepolia testnet"
+        ]
+      },
+      "architecture": {
+        "components": [
+          {
+            "name": "Static frontend",
+            "role": "Public verifier UI with Web3 panel."
+          },
+          {
+            "name": "Web Crypto",
+            "role": "Hashes the selected file in the browser."
+          },
+          {
+            "name": "MetaMask",
+            "role": "Signs registration transactions on Sepolia."
+          },
+          {
+            "name": "Solidity registry",
+            "role": "Stores fingerprints and provenance metadata on chain."
+          },
+          {
+            "name": "Sepolia Etherscan",
+            "role": "Public record of transactions and contract state."
+          }
+        ],
+        "flow": [
+          "Creator",
+          "Static verifier UI",
+          "Browser SHA-256",
+          "MetaMask approval",
+          "Sepolia contract",
+          "Public record",
+          "Verifier",
+          "Hash comparison"
+        ],
+        "explanation": "This is the no-backend mode of ProofTrace. The wallet is the signing boundary and the public chain is the source of truth; the original file is never uploaded."
+      },
+      "howItWorks": [
+        "Open the public verifier and connect MetaMask.",
+        "Switch the wallet to Sepolia and enter the registry contract address.",
+        "Select a file; the browser computes its SHA-256 fingerprint.",
+        "Approve the registration transaction in MetaMask.",
+        "Any verifier can select the same file and read the matching on-chain record."
       ],
-      "githubUrl": "https://github.com/samarthdarak24-cpu/verify-ai-blockchain-cp",
-      "liveUrl": ""
+      "links": {
+        "github": "https://github.com/samarthdarak24-cpu/verify-ai-blockchain-cp",
+        "live": "https://wbapp-yomcbkirgcfjfqjlogn0zu.apps.workbuddy.host/?sharecode=LCT75ZYPVH",
+        "docs": "https://github.com/samarthdarak24-cpu/verify-ai-blockchain-cp/blob/main/README.md"
+      },
+      "screenshots": [],
+      "highlights": [
+        "Wallet-signed Sepolia registration",
+        "No-backend public verifier",
+        "Duplicate repository entry documented honestly"
+      ]
     },
     {
       "id": "energy-simulation",
-      "title": "Energy Simulation",
-      "category": "backend",
-      "tech": [
-        "Python",
-        "Flask",
-        "NumPy"
+      "name": "GridHeal: Recovery Lab",
+      "subtitle": "Self-healing microgrid digital twin",
+      "category": "ai",
+      "tagline": "Predict imbalance, reallocate assets, verify critical-load recovery.",
+      "description": "GridHeal is a predictive microgrid digital twin. Its interface presents a recovery lab for energy imbalances: the system predicts faults or shortages, autonomously reallocates available assets and verifies that critical loads recover. The repository contains a React/Vite frontend, an optional FastAPI backend and tests.",
+      "problem": "Microgrid operators need to anticipate imbalance and prove that critical loads recover, rather than reacting after a failure.",
+      "solution": "A digital-twin interface that combines prediction, autonomous reallocation and verified recovery reporting in one workflow.",
+      "users": "Microgrid operators, energy researchers and demonstrators of resilient power systems.",
+      "useCase": "An operator opens the recovery lab, sees a predicted imbalance, reviews the proposed asset reallocation and checks the critical-load recovery result.",
+      "features": [
+        {
+          "title": "Imbalance prediction",
+          "detail": "The lab surfaces predicted energy imbalance scenarios in the interface."
+        },
+        {
+          "title": "Autonomous reallocation",
+          "detail": "Available assets are reallocated to respond to the predicted condition."
+        },
+        {
+          "title": "Critical-load verification",
+          "detail": "Recovery status is reported for loads designated as critical."
+        },
+        {
+          "title": "Digital-twin interface",
+          "detail": "React and Vite provide an interactive operational view with motion and data visualization."
+        },
+        {
+          "title": "Optional FastAPI backend",
+          "detail": "A Python service supports backend scenarios with its own pytest suite."
+        },
+        {
+          "title": "Google GenAI integration",
+          "detail": "The @google/genai package is present in the frontend dependency set."
+        }
       ],
-      "points": [
-        "Simulation model",
-        "Energy optimization"
+      "techStack": {
+        "frontend": [
+          "React 19",
+          "Vite 8",
+          "TypeScript",
+          "Tailwind CSS v4",
+          "GSAP",
+          "Motion",
+          "Lucide React"
+        ],
+        "backend": [
+          "FastAPI",
+          "Uvicorn",
+          "Express"
+        ],
+        "languages": [
+          "TypeScript",
+          "Python"
+        ],
+        "database": [],
+        "aiMl": [
+          "@google/genai",
+          "Predictive recovery simulation described by the application"
+        ],
+        "apis": [
+          "Internal REST API",
+          "Google GenAI SDK"
+        ],
+        "tools": [
+          "Vite",
+          "pytest",
+          "tsx"
+        ],
+        "deployment": [
+          "Local Vite and FastAPI run; deployment guide uses placeholder URLs only"
+        ]
+      },
+      "architecture": {
+        "components": [
+          {
+            "name": "React recovery lab",
+            "role": "Operator-facing digital-twin interface."
+          },
+          {
+            "name": "Prediction layer",
+            "role": "Estimates energy imbalance scenarios."
+          },
+          {
+            "name": "Reallocation logic",
+            "role": "Chooses which assets respond to the predicted condition."
+          },
+          {
+            "name": "Verification layer",
+            "role": "Reports whether critical loads recovered."
+          },
+          {
+            "name": "FastAPI backend",
+            "role": "Optional service for backend scenarios and tests."
+          }
+        ],
+        "flow": [
+          "Operator",
+          "React recovery lab",
+          "Prediction layer",
+          "Asset reallocation",
+          "Critical-load verification",
+          "Recovery report",
+          "Operator interface"
+        ],
+        "explanation": "The frontend is the primary system; the optional Python service can supply backend scenarios. No public deployment URL was found in the repository, so no live demo is shown."
+      },
+      "howItWorks": [
+        "The operator opens the recovery lab view.",
+        "The prediction layer identifies an imbalance scenario.",
+        "The reallocation layer proposes or applies asset changes.",
+        "Critical-load recovery is checked and reported.",
+        "The operator reviews the result in the digital-twin interface."
       ],
-      "githubUrl": "https://github.com/samarthdarak24-cpu/energy-simulation",
-      "liveUrl": ""
+      "links": {
+        "github": "https://github.com/samarthdarak24-cpu/energy-simulation",
+        "live": "",
+        "docs": "https://github.com/samarthdarak24-cpu/energy-simulation/blob/main/README.md"
+      },
+      "screenshots": [],
+      "highlights": [
+        "Predictive self-healing workflow",
+        "Digital-twin recovery lab UI",
+        "React frontend with optional FastAPI backend"
+      ]
     },
     {
       "id": "document-verification",
-      "title": "Document Verification",
+      "name": "DocuTrace",
+      "subtitle": "Deterministic document verification and duplicate detection",
       "category": "backend",
-      "tech": [
-        "Python",
-        "OpenCV"
+      "tagline": "Every verdict names the rule and measurement that produced it.",
+      "description": "DocuTrace extracts text from PDFs, DOCX, PNG and JPG files, normalises it, detects template fields, validates documents with deterministic rules and finds exact, content and near duplicates. Its algorithms are implemented from first principles and exposed through a FastAPI service, React frontend and an algorithm laboratory.",
+      "problem": "Document verification often depends on opaque services, making it hard to explain why a document was flagged as duplicate or inconsistent.",
+      "solution": "A local, deterministic pipeline whose scores and decisions are reproducible from code, with separate validation, duplicate and review statuses.",
+      "users": "Academic teams, registrars and developers who need explainable document checks without paid APIs.",
+      "useCase": "Six sample certificates are uploaded; the system finds byte-identical copies, one-digit edits, reordered sections and near-duplicate candidates with supporting metrics.",
+      "features": [
+        {
+          "title": "Multi-format extraction",
+          "detail": "Native PDF text, optional Tesseract OCR, DOCX, PNG and JPG ingestion."
+        },
+        {
+          "title": "Field detection",
+          "detail": "KMP and Rabin-Karp locate template field labels and value patterns in normalised text."
+        },
+        {
+          "title": "Rule engine",
+          "detail": "Deterministic R001-R008 validation rules with readable findings."
+        },
+        {
+          "title": "Staged duplicate detection",
+          "detail": "Exact hash, normalised-content hash, Jaccard candidates, LCS and edit distance."
+        },
+        {
+          "title": "Algorithm laboratory",
+          "detail": "Fourteen from-scratch algorithms with traces, complexity notes and benchmarks."
+        },
+        {
+          "title": "Reports",
+          "detail": "PDF or JSON reports include raw metrics, timings and operation counts."
+        }
       ],
-      "points": [
-        "Document analysis",
-        "OTP verification"
+      "techStack": {
+        "frontend": [
+          "React",
+          "TypeScript",
+          "Vite",
+          "Tailwind CSS",
+          "TanStack Query"
+        ],
+        "backend": [
+          "FastAPI",
+          "SQLAlchemy",
+          "Alembic",
+          "Pydantic v2"
+        ],
+        "languages": [
+          "Python",
+          "TypeScript"
+        ],
+        "database": [
+          "SQLite"
+        ],
+        "aiMl": [
+          "Optional Tesseract OCR",
+          "No black-box classifier"
+        ],
+        "apis": [
+          "38 REST endpoints across ten routers"
+        ],
+        "tools": [
+          "pytest",
+          "Alembic",
+          "Streaming SHA-256",
+          "Network-flow algorithms"
+        ],
+        "deployment": [
+          "Local FastAPI + Vite; no verified public deployment"
+        ]
+      },
+      "architecture": {
+        "components": [
+          {
+            "name": "React frontend",
+            "role": "Upload, documents, duplicates, comparisons, lab and performance pages."
+          },
+          {
+            "name": "FastAPI backend",
+            "role": "Ten routers for documents, verification, comparison, duplicates, templates and reports."
+          },
+          {
+            "name": "Processing DAG",
+            "role": "Thirteen-stage pipeline ordered by a real topological sort."
+          },
+          {
+            "name": "Algorithm layer",
+            "role": "KMP, Rabin-Karp, LCS, edit distance, SHA-256 and other from-scratch implementations."
+          },
+          {
+            "name": "SQLite store",
+            "role": "Documents, runs, findings, templates and benchmark results."
+          },
+          {
+            "name": "Report service",
+            "role": "PDF and JSON reports with raw measurements."
+          }
+        ],
+        "flow": [
+          "User",
+          "React upload UI",
+          "FastAPI pipeline",
+          "Extract + normalise",
+          "Field detection + rules",
+          "Duplicate stages",
+          "SQLite + measurements",
+          "PDF / JSON report"
+        ],
+        "explanation": "The pipeline is a real DAG and every decision names its evidence. Missing OCR support is reported as unreadable rather than silently producing a result."
+      },
+      "howItWorks": [
+        "A user uploads one or more documents through the UI.",
+        "The pipeline extracts and normalises text, then detects template fields.",
+        "Rules validate the document and hashes identify exact or content duplicates.",
+        "Near-duplicate candidates are scored with Jaccard, LCS and edit distance.",
+        "The system returns a verdict with rule IDs, measurements and an optional PDF report."
       ],
-      "githubUrl": "https://github.com/samarthdarak24-cpu/document-verification",
-      "liveUrl": ""
+      "links": {
+        "github": "https://github.com/samarthdarak24-cpu/document-verification",
+        "live": "",
+        "docs": "https://github.com/samarthdarak24-cpu/document-verification/blob/main/README.md"
+      },
+      "screenshots": [],
+      "highlights": [
+        "14 algorithms implemented from first principles",
+        "Explainable validation and duplicate verdicts",
+        "309 backend tests documented"
+      ]
     },
     {
       "id": "signalpost-build-agent",
-      "title": "Signalpost Build Agent",
-      "category": "backend",
-      "tech": [
-        "Python",
-        "NLP"
+      "name": "Signalpost Evidence Engine",
+      "subtitle": "Evidence-first company information pipeline",
+      "category": "ai",
+      "tagline": "Registry first, web second, LLM last — and no fact without a source.",
+      "description": "The Signalpost Evidence Engine takes a Norwegian organisation number and builds a company profile with source URLs, retrieval dates, verbatim evidence quotes, match proofs and confidence scores. It validates organisation numbers, consults official registries, enriches from public sources and logs changes over time.",
+      "problem": "Automated company enrichment often fills gaps with guesses, leaving users unable to check where a claim came from.",
+      "solution": "A pipeline that prefers authoritative registries, accepts a website only with proof of ownership, uses strict LLM extraction only when a quote exists on the page, and abstains when evidence is insufficient.",
+      "users": "Researchers and analysts working with Norwegian company data.",
+      "useCase": "An analyst supplies an organisation number; the engine returns a profile whose every field includes a source, evidence quote and confidence, plus a local console for browsing results.",
+      "features": [
+        {
+          "title": "Organisation-number validation",
+          "detail": "Modulus-11 validation before any registry lookup."
+        },
+        {
+          "title": "Official registry sync",
+          "detail": "Brreg client with SQLite / Parquet storage and change-event synchronisation."
+        },
+        {
+          "title": "Proof-of-ownership gate",
+          "detail": "A website is accepted only when a checksum-valid organisation number appears on the page."
+        },
+        {
+          "title": "Zero-token extraction",
+          "detail": "JSON-LD, OpenGraph, mailto, tel and social links are extracted with rules before any model call."
+        },
+        {
+          "title": "Constrained LLM gap filling",
+          "detail": "Strict schema output where the evidence quote must exist on the page."
+        },
+        {
+          "title": "Delta engine",
+          "detail": "Conditional requests and content hashes log old value, new value and detection date."
+        }
       ],
-      "points": [
-        "Agent system",
-        "Company information"
+      "techStack": {
+        "frontend": [
+          "Zero-dependency web console",
+          "Static HTML"
+        ],
+        "backend": [
+          "Python pipeline",
+          "Standard-library runner"
+        ],
+        "languages": [
+          "Python"
+        ],
+        "database": [
+          "SQLite",
+          "Parquet"
+        ],
+        "aiMl": [
+          "Optional strict-schema LLM extraction",
+          "Cross-source arbitration with abstention"
+        ],
+        "apis": [
+          "Brreg registry",
+          "GLEIF",
+          "Wikidata",
+          "Brave Search"
+        ],
+        "tools": [
+          "GNU Make wrapper",
+          "run.py",
+          "Modulus-11 validator"
+        ],
+        "deployment": [
+          "Local CLI and static console; no verified public deployment"
+        ]
+      },
+      "architecture": {
+        "components": [
+          {
+            "name": "Validator / normaliser",
+            "role": "Checks organisation numbers and harvests candidates from page text."
+          },
+          {
+            "name": "Registry client",
+            "role": "Fetches and stores official company records and change events."
+          },
+          {
+            "name": "Enrichment",
+            "role": "GLEIF and Wikidata lookups run concurrently."
+          },
+          {
+            "name": "Ownership gate",
+            "role": "Rejects websites without a checksum-valid organisation number."
+          },
+          {
+            "name": "Extractors",
+            "role": "Rule-based extraction first, constrained LLM only for gaps."
+          },
+          {
+            "name": "Verifier / delta",
+            "role": "Arbitrates sources, abstains when needed and records changes."
+          }
+        ],
+        "flow": [
+          "Analyst",
+          "Organisation number",
+          "Modulus-11 validation",
+          "Brreg registry",
+          "Website + ownership gate",
+          "Rule extraction / optional LLM",
+          "Cross-source verification",
+          "Evidence-backed profile + delta log"
+        ],
+        "explanation": "The design rule is registry first, web second, LLM last. Every fact carries source, retrieval time, quote, match proof and confidence; fields without evidence are left empty."
+      },
+      "howItWorks": [
+        "The analyst provides an organisation number in a file.",
+        "The pipeline validates it and fetches the official registry record.",
+        "Candidate websites are accepted only after the ownership gate passes.",
+        "Structured data is extracted with rules; an LLM fills gaps only with a verifiable quote.",
+        "Sources are arbitrated, changes are logged, and the local console displays the profile."
       ],
-      "githubUrl": "https://github.com/samarthdarak24-cpu/Signalpost-Build-An-Agent-That-Finds-Company-Information",
-      "liveUrl": ""
+      "links": {
+        "github": "https://github.com/samarthdarak24-cpu/Signalpost-Build-An-Agent-That-Finds-Company-Information",
+        "live": "",
+        "docs": "https://github.com/samarthdarak24-cpu/Signalpost-Build-An-Agent-That-Finds-Company-Information/blob/main/README.md"
+      },
+      "screenshots": [],
+      "highlights": [
+        "Proof-of-ownership gate",
+        "Evidence quote on every fact",
+        "Delta log with change detection"
+      ]
     },
     {
       "id": "heirlooms",
-      "title": "Heirlooms",
+      "name": "Heirloom",
+      "subtitle": "Trust-minimised digital succession protocol",
       "category": "backend",
-      "tech": [
-        "Node.js",
-        "SQL"
+      "tagline": "Three approvals from one organisation are not three independent witnesses.",
+      "description": "Heirloom is a digital succession protocol that releases encrypted assets to a chosen beneficiary only after independent evidence, key thresholds, cooling periods and veto checks are satisfied. Security decisions live in one canonical protocol package that the API, worker, readiness view and contracts all reuse.",
+      "problem": "Counting approvals without checking source independence lets one compromised organisation appear to satisfy a multi-party recovery policy.",
+      "solution": "Group evidence by independence domain, split keys with Shamir secret sharing, seal shares to guardian public keys and gate release behind a single canonical protocol function.",
+      "users": "Individuals planning digital succession and teams evaluating recovery protocols.",
+      "useCase": "A beneficiary requests access; guardians from separate independence groups approve, the cooling period ends, and only then is the encrypted envelope released.",
+      "features": [
+        {
+          "title": "Evidence diversity",
+          "detail": "Approvals are counted by distinct independenceGroupId, not by raw approval count."
+        },
+        {
+          "title": "Threshold key splitting",
+          "detail": "Shamir over GF(2^8) with shares sealed using P-256 ECDH, HKDF and AES-GCM."
+        },
+        {
+          "title": "Canonical release gate",
+          "detail": "One protocol package decides readiness, preventing the UI or API from bypassing a precondition."
+        },
+        {
+          "title": "Tamper-evident audit chain",
+          "detail": "Each event commits to its predecessor; only the head is anchored on chain."
+        },
+        {
+          "title": "Advisory-only AI",
+          "detail": "A closed tool allowlist keeps AI suggestions away from the release decision."
+        },
+        {
+          "title": "Verification suite",
+          "detail": "Protocol, crypto, contract, worker and API tests plus live end-to-end claims."
+        }
       ],
-      "points": [
-        "Digital succession",
-        "Estate planning"
+      "techStack": {
+        "frontend": [
+          "Next.js 16",
+          "Browser Web Crypto"
+        ],
+        "backend": [
+          "NestJS",
+          "BullMQ worker",
+          "FastAPI advisory service",
+          "Socket.IO"
+        ],
+        "languages": [
+          "TypeScript",
+          "Python",
+          "Solidity"
+        ],
+        "database": [
+          "Prisma",
+          "PostgreSQL",
+          "pgvector"
+        ],
+        "aiMl": [
+          "Advisory-only FastAPI service"
+        ],
+        "apis": [
+          "REST API",
+          "Socket.IO events",
+          "On-chain commitments"
+        ],
+        "tools": [
+          "Foundry",
+          "pnpm workspaces",
+          "Docker Compose"
+        ],
+        "deployment": [
+          "Local Docker stack; no verified public deployment"
+        ]
+      },
+      "architecture": {
+        "components": [
+          {
+            "name": "Protocol package",
+            "role": "Canonical state machine, policy engine, evidence diversity and release gate."
+          },
+          {
+            "name": "Crypto package",
+            "role": "AES-256-GCM, Shamir splitting, sealed shares and audit hash chain."
+          },
+          {
+            "name": "NestJS API",
+            "role": "Serves protocol decisions and relays worker events."
+          },
+          {
+            "name": "Worker",
+            "role": "Liveness, expiry, cooling, readiness sweeps and chain anchoring."
+          },
+          {
+            "name": "Next.js web",
+            "role": "Encrypts in the browser and never sees plaintext."
+          },
+          {
+            "name": "Foundry contracts",
+            "role": "On-chain commitments and state-machine edges."
+          }
+        ],
+        "flow": [
+          "Beneficiary",
+          "Next.js web",
+          "NestJS API",
+          "Canonical protocol gate",
+          "Evidence + key shares",
+          "Worker cooling / liveness",
+          "Release decision",
+          "Beneficiary receives assets"
+        ],
+        "explanation": "Every component asks the same pure protocol package for decisions. That is what lets the verification suite assert that the API, UI and contract cannot disagree."
+      },
+      "howItWorks": [
+        "An owner encrypts assets in the browser and splits the key across guardians.",
+        "Guardians submit evidence with independence group identifiers.",
+        "The protocol gate checks evidence, diversity, beneficiary, cooling, threshold, veto and dispute state.",
+        "The worker tracks liveness and expiry while the audit chain records every event.",
+        "Only when all preconditions hold are sealed shares released to the beneficiary."
       ],
-      "githubUrl": "https://github.com/samarthdarak24-cpu/heirlooms",
-      "liveUrl": ""
+      "links": {
+        "github": "https://github.com/samarthdarak24-cpu/heirlooms",
+        "live": "",
+        "docs": "https://github.com/samarthdarak24-cpu/heirlooms/blob/master/README.md"
+      },
+      "screenshots": [],
+      "highlights": [
+        "Evidence diversity over raw approval counts",
+        "Shamir threshold key splitting",
+        "Single canonical security decision point"
+      ]
     },
     {
       "id": "bit-ans-build-2nd",
-      "title": "Bit-ans Build 2nd",
-      "category": "backend",
-      "tech": [
-        "Go",
-        "PostgreSQL"
+      "name": "Heirloom — Protocol Console",
+      "subtitle": "Web console and verification harness for Heirloom",
+      "category": "web",
+      "tagline": "Browser-side encryption with a protocol-driven recovery console.",
+      "description": "This portfolio entry documents the web-console aspect of the Heirloom repository. The same codebase provides the Next.js interface, NestJS API, worker and verification scripts that expose the succession protocol to guardians and beneficiaries. It is a second entry for the same verified repository, not a separate product.",
+      "problem": "A recovery protocol needs an interface that cannot skip a gate or show a decision different from the backend's decision.",
+      "solution": "Render the protocol's answers directly in the web console and let verification scripts compare the browser, API and contract views.",
+      "users": "Guardians, beneficiaries and protocol evaluators.",
+      "useCase": "A guardian opens the console, sees why a case is blocked, and the browser recomputes the audit chain to confirm the server's answer.",
+      "features": [
+        {
+          "title": "Browser encryption",
+          "detail": "The Next.js client encrypts assets locally and never exposes plaintext to the server."
+        },
+        {
+          "title": "Readable blocking reasons",
+          "detail": "The readiness view presents findings rather than a naked score."
+        },
+        {
+          "title": "Shared protocol package",
+          "detail": "UI and API derive decisions from the same pure engine."
+        },
+        {
+          "title": "Audit chain verification",
+          "detail": "The browser recomputes audit rows and compares them with the API."
+        },
+        {
+          "title": "Workspace scripts",
+          "detail": "pnpm scripts run dev, build, typecheck, tests and end-to-end claims."
+        }
       ],
-      "points": [
-        "Build system",
-        "CI/CD"
+      "techStack": {
+        "frontend": [
+          "Next.js 16",
+          "React",
+          "TypeScript",
+          "Browser Web Crypto"
+        ],
+        "backend": [
+          "NestJS",
+          "FastAPI",
+          "BullMQ"
+        ],
+        "languages": [
+          "TypeScript",
+          "Python"
+        ],
+        "database": [
+          "Prisma",
+          "PostgreSQL"
+        ],
+        "aiMl": [],
+        "apis": [
+          "REST API",
+          "Socket.IO"
+        ],
+        "tools": [
+          "pnpm",
+          "Foundry",
+          "Docker Compose"
+        ],
+        "deployment": [
+          "Local Docker stack; no verified public deployment"
+        ]
+      },
+      "architecture": {
+        "components": [
+          {
+            "name": "Next.js console",
+            "role": "Guardian and beneficiary interface with local encryption."
+          },
+          {
+            "name": "API",
+            "role": "HTTP surface of the canonical protocol engine."
+          },
+          {
+            "name": "Protocol engine",
+            "role": "Single source of security decisions."
+          },
+          {
+            "name": "Worker",
+            "role": "Time-based transitions and chain anchoring."
+          },
+          {
+            "name": "Verification scripts",
+            "role": "End-to-end claims and single-trust-root experiment."
+          }
+        ],
+        "flow": [
+          "Guardian / Beneficiary",
+          "Next.js console",
+          "NestJS API",
+          "Protocol engine",
+          "Worker + audit chain",
+          "Readiness view",
+          "User interface"
+        ],
+        "explanation": "The console is a projection of the protocol engine, not an independent decision maker. That is why a blocked case cannot be advanced from the UI."
+      },
+      "howItWorks": [
+        "A user opens the console and authenticates in the demo environment.",
+        "The API asks the protocol engine for the current case state and blocking reasons.",
+        "The UI renders those reasons and recomputes audit rows in the browser.",
+        "Time-based transitions are handled by the worker.",
+        "A case advances only when the protocol gate agrees."
       ],
-      "githubUrl": "https://github.com/samarthdarak24-cpu/bit-ans-build-2nd",
-      "liveUrl": ""
+      "links": {
+        "github": "https://github.com/samarthdarak24-cpu/bit-ans-build-2nd",
+        "live": "",
+        "docs": "https://github.com/samarthdarak24-cpu/bit-ans-build-2nd/blob/master/README.md"
+      },
+      "screenshots": [],
+      "highlights": [
+        "Browser-side encryption",
+        "Protocol-derived readiness view",
+        "Duplicate repository entry documented honestly"
+      ]
     },
     {
       "id": "1stsolo-hackathon",
-      "title": "1st Solo Hackathon",
+      "name": "LostLink AI",
+      "subtitle": "AI-assisted lost-and-found recovery workflow",
       "category": "hackathon",
-      "tech": [
-        "React",
-        "Node.js"
+      "tagline": "Report it. Match it. Verify it. Return it.",
+      "description": "LostLink AI is a multi-tenant lost-and-found platform for schools, companies, campuses and events. Members report lost or found items, AI produces ranked candidate matches, and staff verify ownership and record a traceable return. Organization dashboards add operations, insights and people management.",
+      "problem": "Lost property is handled through scattered messages and paper forms, with no consistent matching, verification or custody record.",
+      "solution": "A role-aware recovery workflow that combines structured reports, similarity-based matches, ownership verification and an auditable handover process.",
+      "users": "Members, staff, security personnel, admins and organization owners.",
+      "useCase": "A student reports a lost backpack; a finder reports a similar one; the system proposes a match and staff verify ownership before issuing a return QR code.",
+      "features": [
+        {
+          "title": "Lost and found reporting",
+          "detail": "Guided forms capture category, photo, identifying details, place and time."
+        },
+        {
+          "title": "AI candidate matches",
+          "detail": "Visual, semantic, attribute, location and time signals produce ranked matches with confidence and evidence."
+        },
+        {
+          "title": "Ownership verification",
+          "detail": "Claimants answer verification questions and staff approve or reject before return."
+        },
+        {
+          "title": "Return workflow",
+          "detail": "Pickup QR codes and custody records track the physical handover."
+        },
+        {
+          "title": "Organization dashboards",
+          "detail": "Overview, recovery queue, claims, operations, insights and people management."
+        },
+        {
+          "title": "Role-based access",
+          "detail": "Member, staff, security, admin and owner roles limit sensitive actions."
+        }
       ],
-      "points": [
-        "Hackathon project",
-        "First place"
+      "techStack": {
+        "frontend": [
+          "React",
+          "HashRouter",
+          "MERN frontend"
+        ],
+        "backend": [
+          "Node.js",
+          "Express",
+          "AI service"
+        ],
+        "languages": [
+          "JavaScript",
+          "Python"
+        ],
+        "database": [
+          "Database-backed demo data"
+        ],
+        "aiMl": [
+          "Similarity-based lost/found matching"
+        ],
+        "apis": [
+          "REST API",
+          "AI service API"
+        ],
+        "tools": [
+          "Docker Compose",
+          "Render Blueprint"
+        ],
+        "deployment": [
+          "Render frontend, backend and AI service"
+        ]
+      },
+      "architecture": {
+        "components": [
+          {
+            "name": "React frontend",
+            "role": "Member and organization interfaces with HashRouter."
+          },
+          {
+            "name": "Express backend",
+            "role": "Auth, reports, matches, claims, returns and organization data."
+          },
+          {
+            "name": "AI service",
+            "role": "Scores candidate lost/found pairs and explains evidence."
+          },
+          {
+            "name": "Database",
+            "role": "Tenant-scoped reports, cases, decisions and custody records."
+          },
+          {
+            "name": "Organization roles",
+            "role": "Enforce staff, security, admin and owner permissions."
+          }
+        ],
+        "flow": [
+          "Member / Finder",
+          "React report forms",
+          "Express API",
+          "AI matching service",
+          "Candidate match",
+          "Staff verification",
+          "Return QR + custody record",
+          "Organization insights"
+        ],
+        "explanation": "AI prioritises cases but never releases an item by itself. Ownership verification and handover remain staff-controlled and recorded."
+      },
+      "howItWorks": [
+        "A member or staff member submits a structured lost or found report.",
+        "The AI service compares reports and produces ranked candidates.",
+        "A claimant answers ownership questions; staff review and decide.",
+        "Once verified, the organization authorises a return with a pickup QR code.",
+        "Custody and status updates feed the organization dashboards."
       ],
-      "githubUrl": "https://github.com/samarthdarak24-cpu/1stsolo-hackathon",
-      "liveUrl": ""
+      "links": {
+        "github": "https://github.com/samarthdarak24-cpu/1stsolo-hackathon",
+        "live": "https://onestsolo-hackathon-1frontend.onrender.com",
+        "docs": "https://github.com/samarthdarak24-cpu/1stsolo-hackathon/blob/main/LOSTLINK_AI_YOUTUBE_DEMO_SCRIPT.md"
+      },
+      "screenshots": [],
+      "highlights": [
+        "Ranked AI matches with evidence",
+        "Verified return with QR handover",
+        "Live Render demo verified"
+      ]
     },
     {
       "id": "1st-problem",
-      "title": "1st Problem",
+      "name": "OnionSure Quality",
+      "subtitle": "AI onion detection and grading",
       "category": "hackathon",
-      "tech": [
-        "HTML",
-        "CSS",
-        "JS"
+      "tagline": "Count, classify and grade every onion in a photo or camera frame.",
+      "description": "OnionSure Quality is a self-contained computer-vision system for onion procurement. A YOLOv8 service detects and counts onions in uploaded images or live camera frames, classifies defects, computes a quality score and grade, and returns results through an Express API to a React interface.",
+      "problem": "Manual onion quality checks are slow, inconsistent and hard to record for procurement decisions.",
+      "solution": "An end-to-end detection pipeline that returns counts, class breakdowns, defect rates, quality scores and grades with an exportable JSON record.",
+      "users": "Procurement officers, FPO managers, farmers, buyers and administrators.",
+      "useCase": "An officer captures a tray of onions with the camera and receives a GRADE A/B/C/REJECT decision with the detected class breakdown.",
+      "features": [
+        {
+          "title": "Image and camera input",
+          "detail": "Users upload a photo or capture directly from a device camera."
+        },
+        {
+          "title": "YOLOv8 detection",
+          "detail": "A Python Flask service detects and counts every onion in the frame."
+        },
+        {
+          "title": "Five-class grading",
+          "detail": "Healthy, damaged, rotten, sprouted and undersized classes feed quality scoring."
+        },
+        {
+          "title": "Quality decision",
+          "detail": "Score and defect rate thresholds produce GRADE A, B, C or REJECT."
+        },
+        {
+          "title": "JSON export",
+          "detail": "Detection results can be downloaded for procurement records."
+        },
+        {
+          "title": "Role-based workflow",
+          "detail": "The wider project includes officer, FPO, farmer, buyer and admin roles."
+        }
       ],
-      "points": [
-        "Hackathon solution",
-        "Problem solving"
+      "techStack": {
+        "frontend": [
+          "React 18",
+          "TypeScript",
+          "Vite",
+          "Tailwind CSS"
+        ],
+        "backend": [
+          "Node.js",
+          "Express",
+          "Python Flask"
+        ],
+        "languages": [
+          "TypeScript",
+          "Python",
+          "JavaScript"
+        ],
+        "database": [],
+        "aiMl": [
+          "YOLOv8 Ultralytics",
+          "OpenCV",
+          "PIL"
+        ],
+        "apis": [
+          "/api/health",
+          "/api/detect",
+          "/api/detect-base64"
+        ],
+        "tools": [
+          "Vite",
+          "Flask",
+          "Express"
+        ],
+        "deployment": [
+          "Local three-service stack; no verified public deployment"
+        ]
+      },
+      "architecture": {
+        "components": [
+          {
+            "name": "React web client",
+            "role": "Upload / camera UI and results display."
+          },
+          {
+            "name": "Express API",
+            "role": "Proxies image requests to the Python service for CORS compatibility."
+          },
+          {
+            "name": "Flask AI service",
+            "role": "Runs YOLOv8 detection and classification."
+          },
+          {
+            "name": "Grading logic",
+            "detail": "Score and defect thresholds produce a grade.",
+            "role": "Converts detections into a quality score, defect rate and grade."
+          },
+          {
+            "name": "Result export",
+            "role": "Returns JSON results for records."
+          }
+        ],
+        "flow": [
+          "Officer",
+          "Camera / upload",
+          "React client",
+          "Express proxy",
+          "Flask + YOLOv8",
+          "Class breakdown + score",
+          "Grade decision",
+          "JSON export"
+        ],
+        "explanation": "The browser never talks directly to the model service; Express proxies the request, and detection happens in memory without permanently storing images."
+      },
+      "howItWorks": [
+        "An officer captures or uploads an onion image.",
+        "The React client sends the image to the Express API.",
+        "Express forwards it to the Flask YOLOv8 service.",
+        "Detections are counted, classified and converted into score, defect rate and grade.",
+        "The result is displayed and can be exported as JSON."
       ],
-      "githubUrl": "https://github.com/samarthdarak24-cpu/1st-problem",
-      "liveUrl": ""
+      "links": {
+        "github": "https://github.com/samarthdarak24-cpu/1st-problem",
+        "live": "",
+        "docs": "https://github.com/samarthdarak24-cpu/1st-problem/blob/main/onionsure-quality/README.md"
+      },
+      "screenshots": [],
+      "highlights": [
+        "YOLOv8 onion detection",
+        "Five-class quality grading",
+        "Camera-to-JSON procurement flow"
+      ]
     },
     {
       "id": "1clg-kolam",
-      "title": "1clg Kolam",
-      "category": "hackathon",
-      "tech": [
-        "HTML",
-        "CSS",
-        "JS"
+      "name": "Kolam AI",
+      "subtitle": "Computer-vision analysis of traditional Kolam art",
+      "category": "ai",
+      "tagline": "From a photographed kolam to graph, symmetry and a one-stroke verdict.",
+      "description": "Kolam AI digitises and analyses South Indian loop art. A FastAPI backend preprocesses photographs, extracts dot grids, traces strokes into a graph, checks Eulerian one-stroke properties, classifies symmetry, quantifies complexity and generates a formal genome string plus chalk-guide instructions. A React frontend exposes these analyses.",
+      "problem": "Traditional kolam patterns are often preserved only as photographs, losing the underlying geometry and drawing procedure.",
+      "solution": "A vision and graph pipeline that converts images into structural data: dot lattice, stroke graph, symmetry group, complexity metrics and step-by-step drawing guidance.",
+      "users": "Researchers, students and cultural-heritage practitioners studying kolam geometry.",
+      "useCase": "A user uploads a kolam photo and receives a reconstructed dot grid, graph analysis, one-stroke eligibility, symmetry classification and an SVG chalk guide.",
+      "features": [
+        {
+          "title": "Image preprocessing",
+          "detail": "Adaptive thresholding, bilateral filtering and Zhang-Suen skeletonisation clean photographed drawings."
+        },
+        {
+          "title": "Dot-grid extraction",
+          "detail": "Blob and centroid detection reconstruct the pulli lattice, including missing dots."
+        },
+        {
+          "title": "Graph analysis",
+          "detail": "Junctions and strokes become a NetworkX graph with bridges and connectivity metrics."
+        },
+        {
+          "title": "One-stroke validation",
+          "detail": "Eulerian circuit and path checks determine whether the kolam can be drawn in one continuous stroke."
+        },
+        {
+          "title": "Symmetry classification",
+          "detail": "FFT and rotation correlation identify cyclic and dihedral symmetries."
+        },
+        {
+          "title": "Kolam genome and chalk guide",
+          "detail": "Syntactic encoding produces a genome ID, and SVG paths provide drawing order guidance."
+        }
       ],
-      "points": [
-        "Traditional art",
-        "Digital recreation"
+      "techStack": {
+        "frontend": [
+          "React",
+          "Zustand",
+          "Tailwind CSS",
+          "React Dropzone"
+        ],
+        "backend": [
+          "FastAPI",
+          "Python 3.10+"
+        ],
+        "languages": [
+          "Python",
+          "TypeScript"
+        ],
+        "database": [
+          "SQLite",
+          "MongoDB"
+        ],
+        "aiMl": [
+          "OpenCV",
+          "NumPy",
+          "SciPy",
+          "NetworkX",
+          "FFT analysis"
+        ],
+        "apis": [
+          "FastAPI REST endpoints"
+        ],
+        "tools": [
+          "Zhang-Suen skeletonisation",
+          "NetworkX graph algorithms",
+          "SVG export"
+        ],
+        "deployment": [
+          "Local FastAPI + React; no verified public deployment"
+        ]
+      },
+      "architecture": {
+        "components": [
+          {
+            "name": "React frontend",
+            "role": "Upload interface and visualisation of analysis results."
+          },
+          {
+            "name": "FastAPI backend",
+            "role": "Orchestrates the computer-vision and graph pipeline."
+          },
+          {
+            "name": "Preprocessing",
+            "role": "Cleans the photograph and produces a binary skeleton."
+          },
+          {
+            "name": "Dot-grid extractor",
+            "role": "Detects and reconstructs the lattice of dots."
+          },
+          {
+            "name": "Graph analyser",
+            "role": "Builds the stroke graph and evaluates Eulerian properties."
+          },
+          {
+            "name": "Genome + guide",
+            "role": "Encodes structure and exports drawing instructions."
+          }
+        ],
+        "flow": [
+          "User photo",
+          "React upload",
+          "FastAPI",
+          "Preprocess + skeletonise",
+          "Dot grid",
+          "Stroke graph",
+          "Eulerian / symmetry / complexity",
+          "Genome + SVG guide",
+          "User interface"
+        ],
+        "explanation": "The pipeline converts pixels into a discrete graph so mathematical properties such as one-stroke drawability and symmetry become testable rather than subjective."
+      },
+      "howItWorks": [
+        "A user uploads a kolam photograph.",
+        "The backend normalises lighting, removes noise and skeletons the strokes.",
+        "Dot centres and stroke paths are converted into a graph.",
+        "Eulerian, symmetry and complexity analyses run on that graph.",
+        "The app returns a genome identifier and a step-by-step drawing guide."
       ],
-      "githubUrl": "https://github.com/samarthdarak24-cpu/1clg-kolam",
-      "liveUrl": ""
+      "links": {
+        "github": "https://github.com/samarthdarak24-cpu/1clg-kolam",
+        "live": "",
+        "docs": "https://github.com/samarthdarak24-cpu/1clg-kolam/blob/main/KOLAM_AI_RESEARCH_DOCUMENTATION.md"
+      },
+      "screenshots": [],
+      "highlights": [
+        "Eulerian one-stroke validation",
+        "Dot-lattice reconstruction",
+        "Kolam genome and SVG chalk guide"
+      ]
     },
     {
       "id": "second-problem-statement",
-      "title": "Second Problem Statement",
+      "name": "Shelter Design Studio",
+      "subtitle": "AI-assisted thermal comfort shelter design",
       "category": "hackathon",
-      "tech": [
-        "Python",
-        "React"
+      "tagline": "A design tool that shows where every comfort and energy number came from.",
+      "description": "A parametric shelter-design tool for area-specific thermal comfort. Users choose a site and building type; the software classifies climate, designs an envelope, runs a heat-balance simulation, estimates cost, searches for a better design and renders the result in 3D. A Climate Response Lab compares five designs or five sites through the same pipeline.",
+      "problem": "Shelter design in different climates often relies on rules of thumb, and tools that output a score without showing the calculation cannot be trusted.",
+      "solution": "A transparent pipeline where climate, thermal, cost, optimisation and geometry stages are all visible, measured and independently inspectable.",
+      "users": "Architects, engineers, hackathon evaluators and researchers studying passive comfort.",
+      "useCase": "A user compares the same shelter type in Pune and Leh; the optimiser returns different envelopes and the interface names every parameter that changed and why.",
+      "features": [
+        {
+          "title": "Climate analysis",
+          "detail": "Eight-zone classification with dominant thermal challenge and derived design strategies."
+        },
+        {
+          "title": "Thermal comfort engine",
+          "detail": "Monthly quasi-steady heat balance with ISO 7730 PMV/PPD and ASHRAE 55 adaptive comfort."
+        },
+        {
+          "title": "Design optimisation",
+          "detail": "Coordinate descent over envelope, insulation, glazing distribution and orientation, scored on comfort, energy and cost."
+        },
+        {
+          "title": "Parametric 3D",
+          "detail": "Three.js geometry built from the same evaluated candidate as the numbers."
+        },
+        {
+          "title": "Climate Response Lab",
+          "detail": "Five building types or five sites run through the identical pipeline and drawn at size."
+        },
+        {
+          "title": "Gated ML surrogate",
+          "detail": "XGBoost surrogate is accepted only when rank correlation and MAE gates pass; otherwise the API refuses to optimise."
+        }
       ],
-      "points": [
-        "Hackathon project",
-        "Team solution"
+      "techStack": {
+        "frontend": [
+          "Next.js 14",
+          "React 18",
+          "TypeScript",
+          "Three.js",
+          "React Three Fiber",
+          "Zustand",
+          "Tailwind CSS",
+          "Recharts",
+          "Leaflet"
+        ],
+        "backend": [
+          "FastAPI",
+          "Uvicorn",
+          "SQLAlchemy",
+          "Pydantic"
+        ],
+        "languages": [
+          "TypeScript",
+          "Python"
+        ],
+        "database": [
+          "SQLite (default)",
+          "PostgreSQL (config)"
+        ],
+        "aiMl": [
+          "XGBoost surrogate",
+          "scikit-learn",
+          "NumPy",
+          "pandas"
+        ],
+        "apis": [
+          "Open-Meteo climate data",
+          "Internal FastAPI endpoints"
+        ],
+        "tools": [
+          "tsx verification harnesses",
+          "pytest",
+          "Benchmark scripts"
+        ],
+        "deployment": [
+          "Local frontend and optional backend; only placeholder deployment URLs in docs"
+        ]
+      },
+      "architecture": {
+        "components": [
+          {
+            "name": "Next.js dashboard",
+            "role": "Pipeline stages, parameter panels, nine visualisation modes and 3D viewport."
+          },
+          {
+            "name": "Climate engine",
+            "role": "Station resolution, Köppen classification and derived design inputs."
+          },
+          {
+            "name": "Thermal engine",
+            "role": "Heat balance, PMV/PPD, adaptive comfort and per-component heat flow."
+          },
+          {
+            "name": "Optimiser",
+            "role": "Searches the curated design neighbourhood using comfort, energy and cost objectives."
+          },
+          {
+            "name": "Geometry and cost",
+            "role": "Generate the 3D envelope and cost estimate from one evaluated candidate."
+          },
+          {
+            "name": "Optional FastAPI",
+            "role": "Climate caching, persistence and gated ML endpoints."
+          }
+        ],
+        "flow": [
+          "User",
+          "Site + building type",
+          "Climate classification",
+          "Thermal simulation",
+          "Cost + optimisation",
+          "Evaluated candidate",
+          "3D geometry + results",
+          "Climate Response Lab comparison"
+        ],
+        "explanation": "Nothing is derived twice: thermal results, cost and 3D geometry come from one evaluated candidate, so the visualisation cannot contradict the numbers."
+      },
+      "howItWorks": [
+        "The user selects a site and building type.",
+        "The climate engine classifies the location and proposes a design palette.",
+        "The thermal engine simulates a representative day and the optimiser searches for a better envelope.",
+        "Cost, geometry and comfort results are produced from the same candidate.",
+        "The Climate Response Lab repeats the pipeline across five variants for comparison."
       ],
-      "githubUrl": "https://github.com/samarthdarak24-cpu/second-problem-statement",
-      "liveUrl": ""
+      "links": {
+        "github": "https://github.com/samarthdarak24-cpu/second-problem-statement",
+        "live": "",
+        "docs": "https://github.com/samarthdarak24-cpu/second-problem-statement/blob/main/README.md"
+      },
+      "screenshots": [],
+      "highlights": [
+        "Explainable climate-to-design pipeline",
+        "Gated XGBoost surrogate",
+        "Five-site Climate Response Lab"
+      ]
     },
     {
       "id": "razorpay",
-      "title": "Razorpay Integration",
-      "category": "hackathon",
-      "tech": [
-        "React",
-        "Node.js",
-        "Payment Gateway"
+      "name": "Razorpay E-Commerce Platform",
+      "subtitle": "Full-stack commerce with Razorpay checkout",
+      "category": "web",
+      "tagline": "Catalog to checkout with signed payment verification and role dashboards.",
+      "description": "A full-stack e-commerce application with a React frontend and Spring Boot backend. Customers browse products, manage carts and wishlists, place orders and pay through Razorpay; sellers manage inventory and fulfilment; admins oversee users, products, orders and analytics. Payment callbacks are verified server-side with HMAC SHA-256 signatures.",
+      "problem": "Small commerce systems need a complete order and payment flow with clear role separation and verifiable payment callbacks.",
+      "solution": "A layered Spring Boot service with JWT role-based access, MySQL persistence and a React client that completes a Razorpay checkout flow.",
+      "users": "Customers, sellers and administrators.",
+      "useCase": "A customer adds products to a cart, places an order, completes Razorpay checkout and sees the order status update after signature verification.",
+      "features": [
+        {
+          "title": "Catalog and cart",
+          "detail": "Product categories, search, filtering, stock tracking and cart quantity updates."
+        },
+        {
+          "title": "Orders and wishlist",
+          "detail": "Order creation, history, status updates, cancellation and saved products."
+        },
+        {
+          "title": "Razorpay checkout",
+          "detail": "Order creation, checkout, HMAC SHA-256 signature verification and transaction history."
+        },
+        {
+          "title": "Role dashboards",
+          "detail": "Customer, seller and admin views for inventory, fulfilment, users, orders and analytics."
+        },
+        {
+          "title": "Coupons and reviews",
+          "detail": "Percentage and fixed discounts, usage limits, expiry, ratings and helpful votes."
+        },
+        {
+          "title": "Invoices and support",
+          "detail": "PDF invoices with GST calculations and a support ticket workflow."
+        }
       ],
-      "points": [
-        "Payment integration",
-        "E-commerce"
+      "techStack": {
+        "frontend": [
+          "React 18",
+          "Create React App",
+          "React Router",
+          "Axios",
+          "CSS3"
+        ],
+        "backend": [
+          "Java 11",
+          "Spring Boot 2.7",
+          "Spring Security",
+          "Spring Data JPA",
+          "Hibernate",
+          "Maven"
+        ],
+        "languages": [
+          "Java",
+          "JavaScript"
+        ],
+        "database": [
+          "MySQL 8",
+          "HikariCP"
+        ],
+        "aiMl": [],
+        "apis": [
+          "Razorpay Java SDK",
+          "REST API",
+          "JWT authentication"
+        ],
+        "tools": [
+          "BCrypt",
+          "Hibernate Validator",
+          "SLF4J / Logback"
+        ],
+        "deployment": [
+          "Local Spring Boot + React; no verified public deployment"
+        ]
+      },
+      "architecture": {
+        "components": [
+          {
+            "name": "React frontend",
+            "role": "Storefront, dashboards, cart, wishlist and checkout screens."
+          },
+          {
+            "name": "Spring Boot backend",
+            "role": "Controller, service and repository layers for business logic and data access."
+          },
+          {
+            "name": "MySQL",
+            "role": "Users, products, carts, orders, payments and related records."
+          },
+          {
+            "name": "Security layer",
+            "role": "JWT authentication, BCrypt passwords and role-based authorization."
+          },
+          {
+            "name": "Razorpay",
+            "role": "External payment gateway with server-side signature verification."
+          }
+        ],
+        "flow": [
+          "Customer",
+          "React storefront",
+          "Spring Boot REST",
+          "MySQL",
+          "Razorpay order + checkout",
+          "Payment callback",
+          "Signature verification",
+          "Order status update"
+        ],
+        "explanation": "The browser never trusts a payment response alone: the backend verifies the Razorpay signature before updating order state."
+      },
+      "howItWorks": [
+        "A customer browses products and builds a cart.",
+        "Placing an order creates a Razorpay order through the backend.",
+        "The customer completes checkout in Razorpay.",
+        "The callback is verified with HMAC SHA-256 on the server.",
+        "Order status, transaction history and invoices are updated in MySQL."
       ],
-      "githubUrl": "https://github.com/samarthdarak24-cpu/Razorpay",
-      "liveUrl": ""
+      "links": {
+        "github": "https://github.com/samarthdarak24-cpu/Razorpay",
+        "live": "",
+        "docs": "https://github.com/samarthdarak24-cpu/Razorpay/blob/main/README.md"
+      },
+      "screenshots": [],
+      "highlights": [
+        "Signed Razorpay payment verification",
+        "Customer, seller and admin roles",
+        "Complete catalog-to-invoice flow"
+      ]
     }
   ],
   "certificates": [
@@ -412,5 +2728,5 @@
       "credentialUrl": "https://github.com/samarthdarak24-cpu/Farmlink"
     }
   ],
-  "updatedAt": "2026-12-18T09:19:27.134Z"
+  "updatedAt": "2026-12-18T09:54:24.012Z"
 }
